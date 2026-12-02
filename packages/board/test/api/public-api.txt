@@ -1,0 +1,218 @@
+# The public API of @mark1russell7/board
+#
+# The names of each entry of the exports field, and the declaration of each name, without comments
+# and private members. The command `api-report check` compares this file with the built .d.ts files.
+# To accept a change of the API, start the build, then `api-report update`, and review the diff.
+
+## . (dist/index.d.ts): names
+
+ARROW_HEADS: dist/index.d.ts#ARROW_HEADS
+ArrowEnd: dist/index.d.ts#ArrowEnd
+ArrowHead: dist/index.d.ts#ArrowHead
+ArrowShape: dist/index.d.ts#ArrowShape
+BOARD_FORMAT: dist/index.d.ts#BOARD_FORMAT
+BOARD_ID: dist/index.d.ts#BOARD_ID
+BOARD_LIMITS: dist/index.d.ts#BOARD_LIMITS
+BOX_OUTLINES: dist/index.d.ts#BOX_OUTLINES
+Board: dist/index.d.ts#Board
+BoardChange: dist/index.d.ts#BoardChange
+BoardLayer: dist/index.d.ts#BoardLayer
+BoardProblem: dist/index.d.ts#BoardProblem
+BoardShape: dist/index.d.ts#BoardShape
+BoxOutline: dist/index.d.ts#BoxOutline
+BoxShape: dist/index.d.ts#BoxShape
+FIRST_LAYER: dist/index.d.ts#FIRST_LAYER
+NOTE_COLORS: dist/index.d.ts#NOTE_COLORS
+NoteColor: dist/index.d.ts#NoteColor
+NoteShape: dist/index.d.ts#NoteShape
+PROBLEMS_MAX: dist/index.d.ts#PROBLEMS_MAX
+SHAPE_KINDS: dist/index.d.ts#SHAPE_KINDS
+ShapeKind: dist/index.d.ts#ShapeKind
+TEXT_SIZES: dist/index.d.ts#TEXT_SIZES
+TextShape: dist/index.d.ts#TextShape
+TextSize: dist/index.d.ts#TextSize
+applyChanges: dist/index.d.ts#applyChanges
+arrowsOf: dist/index.d.ts#arrowsOf
+changeText: dist/index.d.ts#changeText
+diffBoards: dist/index.d.ts#diffBoards
+emptyBoard: dist/index.d.ts#emptyBoard
+isShapeEnd: dist/index.d.ts#isShapeEnd
+linkProblems: dist/index.d.ts#linkProblems
+problemText: dist/index.d.ts#problemText
+readBoard: dist/index.d.ts#readBoard
+removeShapes: dist/index.d.ts#removeShapes
+
+## Declarations
+
+### dist/index.d.ts#ARROW_HEADS
+export declare const ARROW_HEADS: readonly ArrowHead[];
+
+### dist/index.d.ts#ArrowEnd
+export type ArrowEnd = {
+  readonly shape: string;
+} | {
+  readonly at: Point;
+};
+
+### dist/index.d.ts#ArrowHead
+export type ArrowHead = "arrow" | "none" | "dot";
+
+### dist/index.d.ts#ArrowShape
+export interface ArrowShape extends ShapeBase {
+  readonly kind: "arrow";
+  readonly from: ArrowEnd;
+  readonly to: ArrowEnd;
+  readonly head: ArrowHead;
+  readonly text?: string;
+}
+
+### dist/index.d.ts#BOARD_FORMAT
+export declare const BOARD_FORMAT = "board/1";
+
+### dist/index.d.ts#BOARD_ID
+export declare const BOARD_ID: RegExp;
+
+### dist/index.d.ts#BOARD_LIMITS
+export declare const BOARD_LIMITS: {
+  readonly title: 120;
+  readonly shapes: 2000;
+  readonly layers: 20;
+  readonly layerName: 60;
+  readonly text: 2000;
+  readonly coordinate: 1_000_000;
+  readonly sizeMin: 4;
+  readonly sizeMax: 100_000;
+};
+
+### dist/index.d.ts#BOX_OUTLINES
+export declare const BOX_OUTLINES: readonly BoxOutline[];
+
+### dist/index.d.ts#Board
+export interface Board {
+  readonly format: typeof BOARD_FORMAT;
+  readonly title: string;
+  readonly layers: readonly BoardLayer[];
+  readonly shapes: readonly BoardShape[];
+}
+
+### dist/index.d.ts#BoardChange
+export type BoardChange = {
+  readonly op: "add";
+  readonly shape: BoardShape;
+  readonly index: number;
+} | {
+  readonly op: "remove";
+  readonly id: string;
+} | {
+  readonly op: "update";
+  readonly shape: BoardShape;
+} | {
+  readonly op: "order";
+  readonly ids: readonly string[];
+} | {
+  readonly op: "title";
+  readonly title: string;
+} | {
+  readonly op: "layers";
+  readonly layers: readonly BoardLayer[];
+};
+
+### dist/index.d.ts#BoardLayer
+export interface BoardLayer {
+  readonly id: string;
+  readonly name: string;
+  readonly hidden?: boolean;
+  readonly locked?: boolean;
+}
+
+### dist/index.d.ts#BoardProblem
+export interface BoardProblem {
+  readonly path: readonly (string | number)[];
+  readonly problem: string;
+}
+
+### dist/index.d.ts#BoardShape
+export type BoardShape = BoxShape | NoteShape | TextShape | ArrowShape;
+
+### dist/index.d.ts#BoxOutline
+export type BoxOutline = "rect" | "rounded" | "ellipse" | "diamond";
+
+### dist/index.d.ts#BoxShape
+export interface BoxShape extends ShapeBase {
+  readonly kind: "box";
+  readonly rect: Rect;
+  readonly outline: BoxOutline;
+  readonly text?: string;
+}
+
+### dist/index.d.ts#FIRST_LAYER
+export declare const FIRST_LAYER = "main";
+
+### dist/index.d.ts#NOTE_COLORS
+export declare const NOTE_COLORS: readonly NoteColor[];
+
+### dist/index.d.ts#NoteColor
+export type NoteColor = "yellow" | "pink" | "blue" | "green" | "orange" | "purple";
+
+### dist/index.d.ts#NoteShape
+export interface NoteShape extends ShapeBase {
+  readonly kind: "note";
+  readonly rect: Rect;
+  readonly color: NoteColor;
+  readonly text: string;
+}
+
+### dist/index.d.ts#PROBLEMS_MAX
+export declare const PROBLEMS_MAX = 20;
+
+### dist/index.d.ts#SHAPE_KINDS
+export declare const SHAPE_KINDS: readonly ShapeKind[];
+
+### dist/index.d.ts#ShapeKind
+export type ShapeKind = BoardShape["kind"];
+
+### dist/index.d.ts#TEXT_SIZES
+export declare const TEXT_SIZES: readonly TextSize[];
+
+### dist/index.d.ts#TextShape
+export interface TextShape extends ShapeBase {
+  readonly kind: "text";
+  readonly at: Point;
+  readonly size: TextSize;
+  readonly text: string;
+}
+
+### dist/index.d.ts#TextSize
+export type TextSize = "small" | "medium" | "large" | "title";
+
+### dist/index.d.ts#applyChanges
+export declare function applyChanges(board: Board, changes: readonly BoardChange[]): Result<Board, readonly BoardProblem[]>;
+
+### dist/index.d.ts#arrowsOf
+export declare function arrowsOf(board: Board, shapeId: string): readonly ArrowShape[];
+
+### dist/index.d.ts#changeText
+export declare function changeText(change: BoardChange, before: Board): string;
+
+### dist/index.d.ts#diffBoards
+export declare function diffBoards(a: Board, b: Board): readonly BoardChange[];
+
+### dist/index.d.ts#emptyBoard
+export declare function emptyBoard(title: string): Board;
+
+### dist/index.d.ts#isShapeEnd
+export declare function isShapeEnd(end: ArrowEnd): end is {
+  readonly shape: string;
+};
+
+### dist/index.d.ts#linkProblems
+export declare function linkProblems(board: Board): readonly BoardProblem[];
+
+### dist/index.d.ts#problemText
+export declare function problemText(p: BoardProblem): string;
+
+### dist/index.d.ts#readBoard
+export declare function readBoard(value: unknown): Result<Board, readonly BoardProblem[]>;
+
+### dist/index.d.ts#removeShapes
+export declare function removeShapes(board: Board, ids: readonly string[]): Board;
