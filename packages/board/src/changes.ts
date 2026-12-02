@@ -88,7 +88,7 @@ export function applyChanges(board: Board, changes: readonly BoardChange[]): Res
   return links.length > 0 ? err(links) : ok(next);
 }
 
-/** This function gives the words of a change for a person, for example `added a note` or `moved the box b1`. */
+/** This function gives the words of a change for a person, for example `added a note` or `moved a box`. */
 export function changeText(change: BoardChange, before: Board): string {
   const a = (kind: string): string => (kind === "arrow" ? "an arrow" : `a ${kind}`);
   const kindOf = (id: string): string => before.shapes.find((s) => s.id === id)?.kind ?? "shape";
