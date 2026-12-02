@@ -1,0 +1,211 @@
+/**
+ * The reader and the checks of a board document. `readBoard` gives a clean board from an unknown value, or each problem with its path.
+ *
+ * - A clean board has only the known fields, so a reader drops each unknown field.
+ * - A text keeps its spaces and its line breaks. A title has no space at its two ends.
+ * - The checks of the whole board: unique ids, a known layer for each shape, and a known shape for each arrow end.
+ * - An arrow end cannot be an arrow.
+ */
+
+import { err, ok, type Result } from "@mark1russell7/optional";
+import { isRecord, type Fields } from "@mark1russell7/optional/read";
+import type { Point, Rect } from "@mark1russell7/layout-contract";
+import {
+  ARROW_HEADS, BOARD_FORMAT, BOARD_ID, BOARD_LIMITS, BOX_OUTLINES, NOTE_COLORS, TEXT_SIZES,
+  type ArrowEnd, type Board, type BoardLayer, type BoardShape,
+} from "./document.ts";
+
+/** A problem of a board: the path of the bad field and the words of the problem. */
+export interface BoardProblem {
+  readonly path: readonly (string | number)[];
+  readonly problem: string;
+}
+
+/** The most problems that `readBoard` gives. A board with more problems gives the first ones. */
+export const PROBLEMS_MAX = 20;
+
+type Path = readonly (string | number)[];
+
+class Problems {
+  readonly list: BoardProblem[] = [];
+  add(path: Path, problem: string): undefined {
+    if (this.list.length < PROBLEMS_MAX) this.list.push({ path, problem });
+    return undefined;
+  }
+}
+
+const fieldsOf = (value: unknown, path: Path, out: Problems): Fields | undefined => (isRecord(value) ? value : out.add(path, "is not a record"));
+
+function textField(f: Fields, key: string, path: Path, out: Problems, max: number, required: boolean): string | undefined {
+  const value = f[key];
+  if (value === undefined) return required ? out.add([...path, key], "is missing") : undefined;
+  if (typeof value !== "string") return out.add([...path, key], "is not a text");
+  if (value.length > max) return out.add([...path, key], `has more than ${max} characters`);
+  return value;
+}
+
+function idField(f: Fields, key: string, path: Path, out: Problems): string | undefined {
+  const value = f[key];
+  if (typeof value !== "string" || !BOARD_ID.test(value)) return out.add([...path, key], "is not an id: 1 to 40 letters, digits, - or _");
+  return value;
+}
+
+function oneOf<T extends string>(f: Fields, key: string, values: readonly T[], path: Path, out: Problems, fallback?: T): T | undefined {
+  const value = f[key];
+  if (value === undefined && fallback !== undefined) return fallback;
+  if (typeof value === "string" && (values as readonly string[]).includes(value)) return value as T;
+  return out.add([...path, key], `is not one of ${values.join(", ")}`);
+}
+
+function coordinate(value: unknown, path: Path, out: Problems): number | undefined {
+  if (typeof value !== "number" || !Number.isFinite(value)) return out.add(path, "is not a finite number");
+  if (Math.abs(value) > BOARD_LIMITS.coordinate) return out.add(path, `is past ${BOARD_LIMITS.coordinate}`);
+  return value;
+}
+
+function pointOf(value: unknown, path: Path, out: Problems): Point | undefined {
+  const f = fieldsOf(value, path, out);
+  if (!f) return undefined;
+  const x = coordinate(f["x"], [...path, "x"], out);
+  const y = coordinate(f["y"], [...path, "y"], out);
+  return x === undefined || y === undefined ? undefined : { x, y };
+}
+
+function size(value: unknown, path: Path, out: Problems): number | undefined {
+  if (typeof value !== "number" || !Number.isFinite(value)) return out.add(path, "is not a finite number");
+  if (value < BOARD_LIMITS.sizeMin || value > BOARD_LIMITS.sizeMax) return out.add(path, `is not from ${BOARD_LIMITS.sizeMin} to ${BOARD_LIMITS.sizeMax}`);
+  return value;
+}
+
+function rectOf(value: unknown, path: Path, out: Problems): Rect | undefined {
+  // Each field is read before the return, so one read gives each bad field.
+  const at = pointOf(value, path, out);
+  if (!isRecord(value)) return undefined;
+  const w = size(value["w"], [...path, "w"], out);
+  const h = size(value["h"], [...path, "h"], out);
+  return !at || w === undefined || h === undefined ? undefined : { x: at.x, y: at.y, w, h };
+}
+
+function endOf(value: unknown, path: Path, out: Problems): ArrowEnd | undefined {
+  const f = fieldsOf(value, path, out);
+  if (!f) return undefined;
+  if (f["shape"] !== undefined && f["at"] !== undefined) return out.add(path, "has a shape and a point: give one of them");
+  if (f["shape"] !== undefined) {
+    const shape = idField(f, "shape", path, out);
+    return shape === undefined ? undefined : { shape };
+  }
+  const at = pointOf(f["at"], [...path, "at"], out);
+  return at ? { at } : undefined;
+}
+
+function layerOf(value: unknown, path: Path, out: Problems): BoardLayer | undefined {
+  const f = fieldsOf(value, path, out);
+  if (!f) return undefined;
+  const id = idField(f, "id", path, out);
+  const name = textField(f, "name", path, out, BOARD_LIMITS.layerName, true);
+  if (id === undefined || name === undefined) return undefined;
+  return { id, name, ...(f["hidden"] === true ? { hidden: true } : {}), ...(f["locked"] === true ? { locked: true } : {}) };
+}
+
+function shapeOf(value: unknown, path: Path, out: Problems): BoardShape | undefined {
+  const f = fieldsOf(value, path, out);
+  if (!f) return undefined;
+  const id = idField(f, "id", path, out);
+  const layer = idField(f, "layer", path, out);
+  const kind = oneOf(f, "kind", ["box", "note", "text", "arrow"] as const, path, out);
+  if (id === undefined || layer === undefined || kind === undefined) return undefined;
+  const max = BOARD_LIMITS.text;
+  switch (kind) {
+    case "box": {
+      const rect = rectOf(f["rect"], [...path, "rect"], out);
+      const outline = oneOf(f, "outline", BOX_OUTLINES, path, out, "rect");
+      const text = textField(f, "text", path, out, max, false);
+      if (!rect || !outline) return undefined;
+      return { id, layer, kind, rect, outline, ...(text ? { text } : {}) };
+    }
+    case "note": {
+      const rect = rectOf(f["rect"], [...path, "rect"], out);
+      const color = oneOf(f, "color", NOTE_COLORS, path, out, "yellow");
+      const text = textField(f, "text", path, out, max, false) ?? "";
+      if (!rect || !color) return undefined;
+      return { id, layer, kind, rect, color, text };
+    }
+    case "text": {
+      const at = pointOf(f["at"], [...path, "at"], out);
+      const textSize = oneOf(f, "size", TEXT_SIZES, path, out, "medium");
+      const text = textField(f, "text", path, out, max, true);
+      if (!at || !textSize || text === undefined) return undefined;
+      return { id, layer, kind, at, size: textSize, text };
+    }
+    case "arrow": {
+      const from = endOf(f["from"], [...path, "from"], out);
+      const to = endOf(f["to"], [...path, "to"], out);
+      const head = oneOf(f, "head", ARROW_HEADS, path, out, "arrow");
+      const text = textField(f, "text", path, out, max, false);
+      if (!from || !to || !head) return undefined;
+      return { id, layer, kind, from, to, head, ...(text ? { text } : {}) };
+    }
+  }
+}
+
+function listOf<T>(value: unknown, path: Path, out: Problems, max: number, item: (v: unknown, p: Path, o: Problems) => T | undefined): T[] {
+  if (!Array.isArray(value)) return out.add(path, "is not a list") ?? [];
+  if (value.length > max) return out.add(path, `has more than ${max} items`) ?? [];
+  const items: T[] = [];
+  value.forEach((v, i) => {
+    const read = item(v, [...path, i], out);
+    if (read !== undefined) items.push(read);
+  });
+  return items;
+}
+
+/** This function gives the problems of the links of a board: duplicate ids, unknown layers and bad arrow ends. */
+export function linkProblems(board: Board): readonly BoardProblem[] {
+  const out = new Problems();
+  const layers = new Set<string>();
+  board.layers.forEach((l, i) => {
+    if (layers.has(l.id)) out.add(["layers", i, "id"], `repeats the layer id ${l.id}`);
+    layers.add(l.id);
+  });
+  if (board.layers.length === 0) out.add(["layers"], "is empty: a board has one layer at least");
+  const kinds = new Map<string, string>();
+  board.shapes.forEach((s, i) => {
+    if (kinds.has(s.id)) out.add(["shapes", i, "id"], `repeats the shape id ${s.id}`);
+    kinds.set(s.id, s.kind);
+    if (!layers.has(s.layer)) out.add(["shapes", i, "layer"], `names the unknown layer ${s.layer}`);
+  });
+  board.shapes.forEach((s, i) => {
+    if (s.kind !== "arrow") return;
+    for (const side of ["from", "to"] as const) {
+      const end = s[side];
+      if (!("shape" in end)) continue;
+      const kind = kinds.get(end.shape);
+      if (kind === undefined) out.add(["shapes", i, side, "shape"], `names the unknown shape ${end.shape}`);
+      else if (kind === "arrow") out.add(["shapes", i, side, "shape"], "names an arrow: an arrow joins shapes that are not arrows");
+    }
+    if ("shape" in s.from && "shape" in s.to && s.from.shape === s.to.shape) out.add(["shapes", i], "joins a shape to itself");
+  });
+  return out.list;
+}
+
+/** This function gives a clean board from an unknown value, or the problems of the value. */
+export function readBoard(value: unknown): Result<Board, readonly BoardProblem[]> {
+  const out = new Problems();
+  const f = fieldsOf(value, [], out);
+  if (!f) return err(out.list);
+  if (f["format"] !== BOARD_FORMAT) out.add(["format"], `is not ${BOARD_FORMAT}`);
+  const title = textField(f, "title", [], out, BOARD_LIMITS.title, true)?.trim();
+  if (title === "") out.add(["title"], "is empty");
+  const layers = listOf(f["layers"], ["layers"], out, BOARD_LIMITS.layers, layerOf);
+  const shapes = listOf(f["shapes"], ["shapes"], out, BOARD_LIMITS.shapes, shapeOf);
+  if (out.list.length > 0 || title === undefined) return err(out.list);
+  const board: Board = { format: BOARD_FORMAT, title, layers, shapes };
+  const links = linkProblems(board);
+  return links.length > 0 ? err(links) : ok(board);
+}
+
+/** This function gives the words of a problem, for example `shapes[3].rect.w is not a finite number`. */
+export function problemText(p: BoardProblem): string {
+  const path = p.path.map((k, i) => (typeof k === "number" ? `[${k}]` : i === 0 ? k : `.${k}`)).join("");
+  return path === "" ? `The board ${p.problem}` : `${path} ${p.problem}`;
+}
