@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package",
   "name": "@mark1russell7/board",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A drawing board as data: shapes, arrows, text, sticky notes and layers, the reader and checks of a board, and the changes between its versions.",
   "keywords": [
     "board",
