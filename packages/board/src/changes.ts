@@ -7,9 +7,10 @@
  */
 
 import { err, ok, type Result } from "@mark1russell7/optional";
+import { isRecord } from "@mark1russell7/optional/read";
 import { canonicalJson } from "@mark1russell7/rigor-generators";
-import type { Board, BoardLayer, BoardShape } from "./document.ts";
-import { linkProblems, type BoardProblem } from "./read.ts";
+import { emptyBoard, type Board, type BoardLayer, type BoardShape } from "./document.ts";
+import { linkProblems, problemText, readBoard, type BoardProblem } from "./read.ts";
 
 /** A change of a board. */
 export type BoardChange =
@@ -110,3 +111,62 @@ export function changeText(change: BoardChange, before: Board): string {
     }
   }
 }
+
+/** The ops of a board change, in a fixed order. */
+export const BOARD_CHANGE_OPS: readonly BoardChange["op"][] = ["add", "remove", "update", "order", "title", "layers"];
+
+/**
+ * This function tells if a value has the form of a board change: a record with a known `op` and the fields of that op.
+ * It does not check a shape or a layer. `applyChanges` and `readBoard` check them.
+ */
+export function isBoardChange(value: unknown): value is BoardChange {
+  if (!isRecord(value)) return false;
+  switch (value["op"]) {
+    case "add":
+      return isRecord(value["shape"]) && Number.isSafeInteger(value["index"]);
+    case "update":
+      return isRecord(value["shape"]);
+    case "remove":
+      return typeof value["id"] === "string";
+    case "order": {
+      const ids = value["ids"];
+      return Array.isArray(ids) && ids.every((id) => typeof id === "string");
+    }
+    case "title":
+      return typeof value["title"] === "string";
+    case "layers":
+      return Array.isArray(value["layers"]);
+    default:
+      return false;
+  }
+}
+
+/** The title of the board before its first version. A board needs a title, so the empty board has this one. */
+export const EMPTY_BOARD_TITLE = "Board";
+
+/** The change algebra of a board: the form of `ChangeAlgebra<Board, BoardChange, BoardProblem>` of the entry `/versions` of `@mark1russell7/coeval`. */
+export interface BoardChanges {
+  readonly empty: () => Board;
+  readonly diff: (before: Board, after: Board) => readonly BoardChange[];
+  readonly apply: (board: Board, changes: readonly BoardChange[]) => Result<Board, readonly BoardProblem[]>;
+  readonly read: (value: unknown) => Result<Board, readonly BoardProblem[]>;
+  readonly changeText: (change: BoardChange, before: Board) => string;
+  readonly problemText: (problem: BoardProblem) => string;
+  readonly isChange: (value: unknown) => value is BoardChange;
+}
+
+/**
+ * The change algebra of a board, as a plain object. A host of versions and proposals takes it, for example the entry `/versions` of `@mark1russell7/coeval`.
+ *
+ * - `empty` gives the board before version 1. Version 1 holds the changes from it, so they give the title.
+ * - `apply(a, diff(a, b))` gives a board equal to `b`.
+ */
+export const boardChanges: BoardChanges = /* @__PURE__ */ Object.freeze({
+  empty: () => emptyBoard(EMPTY_BOARD_TITLE),
+  diff: diffBoards,
+  apply: applyChanges,
+  read: readBoard,
+  changeText,
+  problemText,
+  isChange: isBoardChange,
+});

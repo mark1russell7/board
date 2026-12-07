@@ -10,17 +10,20 @@ ARROW_HEADS: dist/index.d.ts#ARROW_HEADS
 ArrowEnd: dist/index.d.ts#ArrowEnd
 ArrowHead: dist/index.d.ts#ArrowHead
 ArrowShape: dist/index.d.ts#ArrowShape
+BOARD_CHANGE_OPS: dist/index.d.ts#BOARD_CHANGE_OPS
 BOARD_FORMAT: dist/index.d.ts#BOARD_FORMAT
 BOARD_ID: dist/index.d.ts#BOARD_ID
 BOARD_LIMITS: dist/index.d.ts#BOARD_LIMITS
 BOX_OUTLINES: dist/index.d.ts#BOX_OUTLINES
 Board: dist/index.d.ts#Board
 BoardChange: dist/index.d.ts#BoardChange
+BoardChanges: dist/index.d.ts#BoardChanges
 BoardLayer: dist/index.d.ts#BoardLayer
 BoardProblem: dist/index.d.ts#BoardProblem
 BoardShape: dist/index.d.ts#BoardShape
 BoxOutline: dist/index.d.ts#BoxOutline
 BoxShape: dist/index.d.ts#BoxShape
+EMPTY_BOARD_TITLE: dist/index.d.ts#EMPTY_BOARD_TITLE
 FIRST_LAYER: dist/index.d.ts#FIRST_LAYER
 NOTE_COLORS: dist/index.d.ts#NOTE_COLORS
 NoteColor: dist/index.d.ts#NoteColor
@@ -33,9 +36,11 @@ TextShape: dist/index.d.ts#TextShape
 TextSize: dist/index.d.ts#TextSize
 applyChanges: dist/index.d.ts#applyChanges
 arrowsOf: dist/index.d.ts#arrowsOf
+boardChanges: dist/index.d.ts#boardChanges
 changeText: dist/index.d.ts#changeText
 diffBoards: dist/index.d.ts#diffBoards
 emptyBoard: dist/index.d.ts#emptyBoard
+isBoardChange: dist/index.d.ts#isBoardChange
 isShapeEnd: dist/index.d.ts#isShapeEnd
 linkProblems: dist/index.d.ts#linkProblems
 problemText: dist/index.d.ts#problemText
@@ -65,6 +70,9 @@ export interface ArrowShape extends ShapeBase {
   readonly head: ArrowHead;
   readonly text?: string;
 }
+
+### dist/index.d.ts#BOARD_CHANGE_OPS
+export declare const BOARD_CHANGE_OPS: readonly BoardChange["op"][];
 
 ### dist/index.d.ts#BOARD_FORMAT
 export declare const BOARD_FORMAT = "board/1";
@@ -117,6 +125,17 @@ export type BoardChange = {
   readonly layers: readonly BoardLayer[];
 };
 
+### dist/index.d.ts#BoardChanges
+export interface BoardChanges {
+  readonly empty: () => Board;
+  readonly diff: (before: Board, after: Board) => readonly BoardChange[];
+  readonly apply: (board: Board, changes: readonly BoardChange[]) => Result<Board, readonly BoardProblem[]>;
+  readonly read: (value: unknown) => Result<Board, readonly BoardProblem[]>;
+  readonly changeText: (change: BoardChange, before: Board) => string;
+  readonly problemText: (problem: BoardProblem) => string;
+  readonly isChange: (value: unknown) => value is BoardChange;
+}
+
 ### dist/index.d.ts#BoardLayer
 export interface BoardLayer {
   readonly id: string;
@@ -144,6 +163,9 @@ export interface BoxShape extends ShapeBase {
   readonly outline: BoxOutline;
   readonly text?: string;
 }
+
+### dist/index.d.ts#EMPTY_BOARD_TITLE
+export declare const EMPTY_BOARD_TITLE = "Board";
 
 ### dist/index.d.ts#FIRST_LAYER
 export declare const FIRST_LAYER = "main";
@@ -191,6 +213,9 @@ export declare function applyChanges(board: Board, changes: readonly BoardChange
 ### dist/index.d.ts#arrowsOf
 export declare function arrowsOf(board: Board, shapeId: string): readonly ArrowShape[];
 
+### dist/index.d.ts#boardChanges
+export declare const boardChanges: BoardChanges;
+
 ### dist/index.d.ts#changeText
 export declare function changeText(change: BoardChange, before: Board): string;
 
@@ -199,6 +224,9 @@ export declare function diffBoards(a: Board, b: Board): readonly BoardChange[];
 
 ### dist/index.d.ts#emptyBoard
 export declare function emptyBoard(title: string): Board;
+
+### dist/index.d.ts#isBoardChange
+export declare function isBoardChange(value: unknown): value is BoardChange;
 
 ### dist/index.d.ts#isShapeEnd
 export declare function isShapeEnd(end: ArrowEnd): end is {
