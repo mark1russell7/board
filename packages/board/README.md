@@ -61,6 +61,22 @@ const next = applyChanges(before, changes);
 - `changeText(change, before)` gives the words of a change, for example `moved a box`.
 - `removeShapes(board, ids)` also removes each arrow that has one of the shapes as an end.
 
+### The change algebra
+
+`boardChanges` is the change algebra of a board, as a plain object. A host of versions and proposals takes it, for example the entry `/versions` of `@mark1russell7/coeval`.
+
+```ts
+import { boardChanges } from "@mark1russell7/board";
+import { decide, replayAt } from "@mark1russell7/coeval/versions";
+
+const board = replayAt(boardChanges, versions, 3);
+const decision = decide(boardChanges, head, proposal, [0, 2]);
+```
+
+- `boardChanges.empty()` gives the board before version 1. Its title is `EMPTY_BOARD_TITLE`, and the changes of version 1 give the real title.
+- `isBoardChange(value)` tells if a value has the form of a change. `applyChanges` and `readBoard` check the shapes and the layers.
+- The package does not import coeval. The object has the form of the type `ChangeAlgebra` of that entry.
+
 ## License
 
 MIT

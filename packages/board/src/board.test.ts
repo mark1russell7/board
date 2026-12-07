@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  BOARD_LIMITS, applyChanges, arrowsOf, changeText, diffBoards, emptyBoard, linkProblems, problemText, readBoard, removeShapes,
+  BOARD_CHANGE_OPS, BOARD_LIMITS, EMPTY_BOARD_TITLE, applyChanges, arrowsOf, boardChanges, changeText, diffBoards, emptyBoard, isBoardChange, linkProblems,
+  problemText, readBoard, removeShapes,
   type Board, type BoardShape,
 } from "./index.ts";
 
@@ -120,5 +121,46 @@ describe("diffBoards and applyChanges", () => {
   it("puts the shapes that an order does not name after the named shapes", () => {
     const r = applyChanges(boardOf(box("a"), box("b"), box("c")), [{ op: "order", ids: ["c", "a"] }]);
     expect(okValue(r).shapes.map((s) => s.id)).toEqual(["c", "a", "b"]);
+  });
+});
+
+describe("boardChanges", () => {
+  const a = boardOf(box("a"), box("b"), note("n"), arrow("x", "a", "b"));
+
+  it("has an empty board that the reader accepts", () => {
+    const empty = boardChanges.empty();
+    expect(empty).toEqual(emptyBoard(EMPTY_BOARD_TITLE));
+    expect(okValue(boardChanges.read(empty))).toEqual(empty);
+  });
+
+  it("rebuilds a board from the empty board with the changes of its first version", () => {
+    const first = boardChanges.diff(boardChanges.empty(), a);
+    expect(first.map((c) => c.op)).toEqual(["title", "add", "add", "add", "add"]);
+    expect(okValue(boardChanges.apply(boardChanges.empty(), first))).toEqual(a);
+  });
+
+  it("gives the functions of the package", () => {
+    expect(boardChanges.diff).toBe(diffBoards);
+    expect(boardChanges.apply).toBe(applyChanges);
+    expect(boardChanges.read).toBe(readBoard);
+    expect(boardChanges.changeText).toBe(changeText);
+    expect(boardChanges.problemText).toBe(problemText);
+    expect(boardChanges.isChange).toBe(isBoardChange);
+    expect(Object.isFrozen(boardChanges)).toBe(true);
+  });
+
+  it("knows the form of each op of a change", () => {
+    const b: Board = { ...a, title: "Plan 2", layers: [...a.layers, { id: "claude", name: "Claude", hidden: true }], shapes: [note("n"), box("b", 50, 50), box("c"), box("a")] };
+    const changes = diffBoards(a, b);
+    expect(new Set(changes.map((c) => c.op))).toEqual(new Set(BOARD_CHANGE_OPS));
+    expect(changes.every(isBoardChange)).toBe(true);
+  });
+
+  it("refuses a value that is not a change", () => {
+    const bad: unknown[] = [
+      null, "add", [], {}, { op: "move" }, { op: "add", shape: box("a") }, { op: "add", shape: box("a"), index: 1.5 }, { op: "update" },
+      { op: "remove", id: 3 }, { op: "order", ids: ["a", 1] }, { op: "order" }, { op: "title" }, { op: "layers", layers: {} },
+    ];
+    expect(bad.filter((value) => isBoardChange(value))).toEqual([]);
   });
 });
