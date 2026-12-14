@@ -5,21 +5,17 @@
  * - A text keeps its spaces and its line breaks. A title has no space at its two ends.
  * - The checks of the whole board: unique ids, a known layer for each shape, and a known shape for each arrow end.
  * - An arrow end cannot be an arrow.
+ * - With catalogs, the checks also cover the blocks and the links (`blockProblems`). Without catalogs, a kind id has only a check of its form.
  */
 
 import { err, ok, type Result } from "@mark1russell7/optional";
 import { isRecord, type Fields } from "@mark1russell7/optional/read";
 import type { Point, Rect } from "@mark1russell7/layout-contract";
+import { blockProblems, KIND_ID, type BlockCatalog } from "./blocks.ts";
 import {
   ARROW_HEADS, BOARD_FORMAT, BOARD_ID, BOARD_LIMITS, BOX_OUTLINES, NOTE_COLORS, TEXT_SIZES,
-  type ArrowEnd, type Board, type BoardLayer, type BoardShape,
+  type ArrowEnd, type Board, type BoardLayer, type BoardProblem, type BoardShape,
 } from "./document.ts";
-
-/** A problem of a board: the path of the bad field and the words of the problem. */
-export interface BoardProblem {
-  readonly path: readonly (string | number)[];
-  readonly problem: string;
-}
 
 /** The most problems that `readBoard` gives. A board with more problems gives the first ones. */
 export const PROBLEMS_MAX = 20;
@@ -48,6 +44,12 @@ function idField(f: Fields, key: string, path: Path, out: Problems): string | un
   const value = f[key];
   if (typeof value !== "string" || !BOARD_ID.test(value)) return out.add([...path, key], "is not an id: 1 to 40 letters, digits, - or _");
   return value;
+}
+
+function kindField(f: Fields, key: string, path: Path, out: Problems): string | undefined {
+  const value = f[key];
+  if (value === undefined) return undefined;
+  return typeof value === "string" && KIND_ID.test(value) ? value : out.add([...path, key], "is not a kind id: <catalog>/<kind>");
 }
 
 function oneOf<T extends string>(f: Fields, key: string, values: readonly T[], path: Path, out: Problems, fallback?: T): T | undefined {
@@ -120,8 +122,9 @@ function shapeOf(value: unknown, path: Path, out: Problems): BoardShape | undefi
       const rect = rectOf(f["rect"], [...path, "rect"], out);
       const outline = oneOf(f, "outline", BOX_OUTLINES, path, out, "rect");
       const text = textField(f, "text", path, out, max, false);
+      const block = kindField(f, "block", path, out);
       if (!rect || !outline) return undefined;
-      return { id, layer, kind, rect, outline, ...(text ? { text } : {}) };
+      return { id, layer, kind, rect, outline, ...(text ? { text } : {}), ...(block ? { block } : {}) };
     }
     case "note": {
       const rect = rectOf(f["rect"], [...path, "rect"], out);
@@ -142,8 +145,9 @@ function shapeOf(value: unknown, path: Path, out: Problems): BoardShape | undefi
       const to = endOf(f["to"], [...path, "to"], out);
       const head = oneOf(f, "head", ARROW_HEADS, path, out, "arrow");
       const text = textField(f, "text", path, out, max, false);
+      const link = kindField(f, "link", path, out);
       if (!from || !to || !head) return undefined;
-      return { id, layer, kind, from, to, head, ...(text ? { text } : {}) };
+      return { id, layer, kind, from, to, head, ...(text ? { text } : {}), ...(link ? { link } : {}) };
     }
   }
 }
@@ -188,8 +192,14 @@ export function linkProblems(board: Board): readonly BoardProblem[] {
   return out.list;
 }
 
+/** The options of `readBoard`. */
+export interface ReadBoardOptions {
+  /** The catalogs of the blocks that the host knows. With them, the reader refuses an unknown kind and a link that its kind does not permit. */
+  readonly catalogs?: readonly BlockCatalog[] | undefined;
+}
+
 /** This function gives a clean board from an unknown value, or the problems of the value. */
-export function readBoard(value: unknown): Result<Board, readonly BoardProblem[]> {
+export function readBoard(value: unknown, options: ReadBoardOptions = {}): Result<Board, readonly BoardProblem[]> {
   const out = new Problems();
   const f = fieldsOf(value, [], out);
   if (!f) return err(out.list);
@@ -201,7 +211,9 @@ export function readBoard(value: unknown): Result<Board, readonly BoardProblem[]
   if (out.list.length > 0 || title === undefined) return err(out.list);
   const board: Board = { format: BOARD_FORMAT, title, layers, shapes };
   const links = linkProblems(board);
-  return links.length > 0 ? err(links) : ok(board);
+  if (links.length > 0) return err(links);
+  const blocks = options.catalogs ? blockProblems(board, options.catalogs) : [];
+  return blocks.length > 0 ? err(blocks.slice(0, PROBLEMS_MAX)) : ok(board);
 }
 
 /** This function gives the words of a problem, for example `shapes[3].rect.w is not a finite number`. */

@@ -43,6 +43,36 @@ const read = readBoard(JSON.parse(JSON.stringify(board)));
 - `problemText(problem)` gives the words of a problem, for example `shapes[0].rect.w is not from 4 to 100000`.
 - `BOARD_LIMITS` has the limits: the count of shapes and layers, the length of a text, and the range of a coordinate.
 
+## Blocks and links
+
+A block is a box of a known kind, and a link is an arrow of a known kind. A catalog has the kinds of one topic as data. The entry `/systems` has the catalog of an AI system.
+
+```ts
+import { emptyBoard, readBoard } from "@mark1russell7/board";
+import { SYSTEMS } from "@mark1russell7/board/systems";
+
+const design = {
+  ...emptyBoard("Support agent"),
+  shapes: [
+    { id: "a", layer: "main", kind: "box", rect: { x: 0, y: 0, w: 176, h: 72 }, outline: "rounded", text: "Helper", block: "systems/agent" },
+    { id: "m", layer: "main", kind: "box", rect: { x: 260, y: 0, w: 176, h: 72 }, outline: "rounded", block: "systems/model" },
+    { id: "x", layer: "main", kind: "arrow", from: { shape: "a" }, to: { shape: "m" }, head: "arrow", link: "systems/call" },
+  ],
+};
+
+const read = readBoard(design, { catalogs: [SYSTEMS] });
+// read.tag is "ok".
+```
+
+- The parts of `SYSTEMS` are agent, model, tool, skill, workflow, data store, queue, person and outside service. Its links are call and data.
+- With `catalogs`, `readBoard` refuses an unknown kind and a link that does not join two blocks. It also refuses a link that its kind does not permit.
+- A call does not go to or from a data store or a queue, and a model does not start a call. Data goes between each two parts.
+- Without `catalogs`, `readBoard` examines only the form of a kind id. `blockProblems(board, catalogs)` gives the same checks for a board.
+- `linksBetween(catalogs, from, to)` gives the link kinds that fit two block kinds. The first one is the default of a new arrow.
+- A plain box, a note and a plain arrow can be next to the blocks.
+
+A host can give its own `BlockCatalog`. Each kind has a name, one sentence about it, a color name, an outline and an icon path.
+
 ## Versions and changes
 
 `diffBoards(a, b)` gives the changes from the board `a` to the board `b`. `applyChanges(a, changes)` applies them.

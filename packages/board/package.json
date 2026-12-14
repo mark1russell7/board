@@ -28,6 +28,7 @@
   "main": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
+    "./systems": "./src/systems.ts",
     "./package.json": "./package.json"
   },
   "files": [
@@ -46,6 +47,11 @@
         "types": "./dist/index.d.ts",
         "import": "./dist/index.js",
         "default": "./dist/index.js"
+      },
+      "./systems": {
+        "types": "./dist/systems.d.ts",
+        "import": "./dist/systems.js",
+        "default": "./dist/systems.js"
       },
       "./package.json": "./package.json"
     }

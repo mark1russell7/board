@@ -9,8 +9,8 @@
 import { err, ok, type Result } from "@mark1russell7/optional";
 import { isRecord } from "@mark1russell7/optional/read";
 import { canonicalJson } from "@mark1russell7/rigor-generators";
-import { emptyBoard, type Board, type BoardLayer, type BoardShape } from "./document.ts";
-import { linkProblems, problemText, readBoard, type BoardProblem } from "./read.ts";
+import { emptyBoard, type Board, type BoardLayer, type BoardProblem, type BoardShape } from "./document.ts";
+import { linkProblems, problemText, readBoard } from "./read.ts";
 
 /** A change of a board. */
 export type BoardChange =
@@ -91,23 +91,29 @@ export function applyChanges(board: Board, changes: readonly BoardChange[]): Res
 
 /** This function gives the words of a change for a person, for example `added a note` or `moved a box`. */
 export function changeText(change: BoardChange, before: Board): string {
-  const a = (kind: string): string => (kind === "arrow" ? "an arrow" : `a ${kind}`);
-  const kindOf = (id: string): string => before.shapes.find((s) => s.id === id)?.kind ?? "shape";
+  const a = (shape: BoardShape | undefined): string => {
+    if (!shape) return "a shape";
+    // The words of a kind are the last part of its id: `systems/data-store` gives `data store`.
+    const id = shape.kind === "box" ? shape.block : shape.kind === "arrow" ? shape.link : undefined;
+    const words = id === undefined ? "" : ` (${id.slice(id.indexOf("/") + 1).replaceAll("-", " ")})`;
+    return shape.kind === "arrow" ? `an arrow${words}` : shape.kind === "box" && words ? `a block${words}` : `a ${shape.kind}`;
+  };
+  const old = (id: string): BoardShape | undefined => before.shapes.find((s) => s.id === id);
   switch (change.op) {
     case "title":
       return `renamed the board to ${change.title}`;
     case "layers":
       return "changed the layers";
     case "remove":
-      return `removed ${a(kindOf(change.id))}`;
+      return `removed ${a(old(change.id))}`;
     case "add":
-      return `added ${a(change.shape.kind)}`;
+      return `added ${a(change.shape)}`;
     case "order":
       return "changed the order of the shapes";
     case "update": {
-      const old = before.shapes.find((s) => s.id === change.shape.id);
-      const moved = old && "rect" in old && "rect" in change.shape && (old.rect.x !== change.shape.rect.x || old.rect.y !== change.shape.rect.y);
-      return `${moved ? "moved" : "changed"} ${a(change.shape.kind)}`;
+      const was = old(change.shape.id);
+      const moved = was && "rect" in was && "rect" in change.shape && (was.rect.x !== change.shape.rect.x || was.rect.y !== change.shape.rect.y);
+      return `${moved ? "moved" : "changed"} ${a(change.shape)}`;
     }
   }
 }

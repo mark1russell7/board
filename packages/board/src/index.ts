@@ -4,5 +4,6 @@
  */
 
 export * from "./document.ts";
+export * from "./blocks.ts";
 export * from "./read.ts";
 export * from "./changes.ts";
