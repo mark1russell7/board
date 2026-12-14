@@ -75,6 +75,8 @@ export interface BoxShape extends ShapeBase {
   readonly rect: Rect;
   readonly outline: BoxOutline;
   readonly text?: string;
+  /** The kind id of a block of a catalog (`BlockKind`), for example `systems/agent`. A box with no kind is a plain box. */
+  readonly block?: string;
 }
 
 /** A sticky note: a colored square with text. */
@@ -103,6 +105,8 @@ export interface ArrowShape extends ShapeBase {
   readonly to: ArrowEnd;
   readonly head: ArrowHead;
   readonly text?: string;
+  /** The kind id of a link of a catalog (`LinkKind`), for example `systems/call`. An arrow with no kind is a plain arrow. */
+  readonly link?: string;
 }
 
 /** A shape of a board. */
@@ -118,6 +122,12 @@ export interface Board {
   readonly title: string;
   readonly layers: readonly BoardLayer[];
   readonly shapes: readonly BoardShape[];
+}
+
+/** A problem of a board: the path of the bad field and the words of the problem. */
+export interface BoardProblem {
+  readonly path: readonly (string | number)[];
+  readonly problem: string;
 }
 
 /** The id of the layer of a new board. */
