@@ -66,7 +66,7 @@ export function linkKindOf(catalogs: readonly BlockCatalog[], id: string | undef
 }
 
 /**
- * This function gives the link kinds that can go from one block kind to an other block kind, in the order of the catalog.
+ * This function gives the link kinds that can go from one block kind to another block kind, in the order of the catalog.
  * Two kinds of different catalogs, or an unknown kind, have no link kind.
  */
 export function linksBetween(catalogs: readonly BlockCatalog[], from: string | undefined, to: string | undefined): readonly LinkKind[] {
