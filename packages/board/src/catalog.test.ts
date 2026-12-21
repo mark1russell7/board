@@ -1,36 +1,31 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { schemaChecker, type JsonSchema } from "@mark1russell7/optional/schema";
+import { checkCatalog, checkRecord, checkRecordTests, type Mount, type ComponentRecord } from "@mark1russell7/splay/catalog";
+import { SHAPES, type Shape } from "@mark1russell7/splay/shapes";
 import { describe, expect, it } from "vitest";
 import { fakeHost, listenerCount } from "../test/fake-page.ts";
 import * as entry from "./catalog.ts";
-import { BOARD_RECORDS, BOARD_SHAPE } from "./catalog.ts";
+import { BOARD_RECORDS, BOARD_SHAPE, BOARD_TOOLS, mountBoard, type BoardProps } from "./catalog.ts";
 import { readRows } from "./catalog-mount.ts";
+import { BOARD_CHANGE_OPS } from "./changes.ts";
 
 // The contract test of the component records of this package. It goes over each record of `BOARD_RECORDS`.
-// A check with the functions of `@mark1russell7/splay/catalog` (`checkRecord`, `checkRecordTests`) needs that package as a dependency.
-// The checks here follow the same rules, with `schemaChecker` for the props and `readBoard` for the rows.
+// The checks are the functions of the entry `/catalog` of `@mark1russell7/splay`, with the shape `board` in the registry of shapes.
 
 type Fixture = { readonly props?: unknown; readonly rows?: unknown };
 type Record = (typeof BOARD_RECORDS)[number];
 
-const RECORD_KEYS = ["id", "version", "kind", "places", "title", "hint", "icon", "layer", "order", "accepts", "props", "actions", "module", "fits", "preview", "tests"];
-const KINDS = ["chart", "table", "diagram", "cards", "sequence", "figures", "text", "frame"];
-const ID = /^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)*$/;
-const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
-const PATH_DATA = /^\s*[Mm][\s\d.,eE+\-MmLlHhVvCcSsQqTtAaZz]*$/;
+const REGISTRY: readonly Shape[] = [...SHAPES, BOARD_SHAPE];
 
-/** This function gives the JSON Pointers of the problems of a fixture, like `validate` of splay: the props, then the rows. */
-function problemsOf(record: Record, fixture: Fixture): string[] {
-  const checker = schemaChecker(record.props as unknown as JsonSchema);
-  if (checker.tag !== "ok") throw new Error("The schema of the props is not a JSON Schema.");
-  const out: string[] = [];
-  const props = checker.value(fixture.props ?? {});
-  if (props.tag === "err") out.push(...props.error.map((e) => `/props${e.pointer}`));
-  const rows = readRows(fixture.rows, "Board");
-  if (rows.problems !== undefined) out.push(...rows.problems.map((p) => `/rows/${p.path.join("/")}`));
-  return out;
+/** The mount function fits the mount contract of splay. The typecheck of the tests fails when it does not. */
+const CONTRACT: Mount<BoardProps, unknown, HTMLElement> = mountBoard;
+
+/** This function gives the record after the check of splay. A record with a problem fails the test with its problems. */
+function checked(record: Record): ComponentRecord {
+  const result = checkRecord(record, REGISTRY);
+  if (result.tag === "err") throw new Error(result.error.map((p) => `${p.pointer}: ${p.words}`).join("\n"));
+  return result.value;
 }
 
 /** The files of the source of this package that are not tests. */
@@ -44,66 +39,43 @@ const PARTS = files.flatMap(mountsOf);
 describe("the records of the components of the package", () => {
   it("has at least one record, and one record for each mount function of the source", () => {
     expect(BOARD_RECORDS.length).toBeGreaterThan(0);
-    expect(PARTS).toContain("mountBoard");
+    expect(PARTS).toContain(CONTRACT.name);
     for (const part of PARTS) {
       const named = BOARD_RECORDS.filter((record) => record.module.export === part);
       expect(named, `The mount function ${part} has no record in BOARD_RECORDS.`).toHaveLength(1);
     }
   });
 
-  it("has a unique id for each record, and a mount function that the entry exports", () => {
-    expect(new Set(BOARD_RECORDS.map((r) => r.id)).size).toBe(BOARD_RECORDS.length);
+  it("is a correct catalog of splay, and each record names a function that the entry exports", () => {
+    expect(checkCatalog(BOARD_RECORDS, REGISTRY)).toMatchObject({ tag: "ok" });
     for (const record of BOARD_RECORDS) expect(typeof (entry as unknown as { [name: string]: unknown })[record.module.export], `${record.id} names ${record.module.export}`).toBe("function");
+  });
+
+  it("names the same tools and the same ops as the code", () => {
+    const [record] = BOARD_RECORDS;
+    expect(record!.props.properties.tools.items.enum).toEqual(BOARD_TOOLS);
+    expect(record!.actions[0].payload.properties.change.properties.op.enum).toEqual(BOARD_CHANGE_OPS);
   });
 
   for (const record of BOARD_RECORDS) {
     describe(record.id, () => {
-      it("is a correct record of version 1: its fields, its names, its module address and its icon", () => {
-        expect(Object.keys(record).sort()).toEqual([...RECORD_KEYS].sort());
-        expect(record.id).toMatch(ID);
-        expect(record.version).toMatch(SEMVER);
-        expect(KINDS).toContain(record.kind);
-        expect(record.places.length).toBeGreaterThan(0);
-        expect(new Set(record.places).size).toBe(record.places.length);
-        for (const text of [record.title, record.hint]) expect(text.trim()).not.toBe("");
-        for (const d of record.icon) expect(d).toMatch(PATH_DATA);
-        expect(Number.isFinite(record.order)).toBe(true);
-        expect(record.module.href.startsWith("/shared/")).toBe(true);
-        expect(record.module.href.slice("/shared/".length).split("/").every((s) => /^[A-Za-z0-9._@~+-]+$/.test(s) && s !== "." && s !== "..")).toBe(true);
-        expect(record.module.export).toMatch(/^[A-Za-z_$][\w$]*$/);
-        // The record holds only JSON data.
+      it("passes checkRecord of splay, and holds only JSON data", () => {
+        expect(checked(record).id).toBe(record.id);
         expect(JSON.parse(JSON.stringify(record))).toEqual(record);
-        for (const fit of record.fits) {
-          expect(fit.weight).toBeGreaterThan(0);
-          expect(fit.words.length).toBeGreaterThan(0);
-          for (const word of fit.words) expect(word).toBe(word.toLowerCase());
-        }
       });
 
-      it("accepts only shapes that its registry has, and its props and payloads are JSON Schemas of draft 2020-12", () => {
-        const registry = [BOARD_SHAPE.id as string];
-        for (const accept of record.accepts) expect(registry).toContain(accept.shape);
-        expect(schemaChecker(record.props as unknown as JsonSchema).tag).toBe("ok");
-        expect((record.props as { $schema: string }).$schema).toBe("https://json-schema.org/draft/2020-12/schema");
-        const events = new Set<string>();
-        for (const action of record.actions) {
-          expect(events.has(action.event)).toBe(false);
-          events.add(action.event);
-          expect(action.event).toMatch(/^[a-z][a-z0-9-]*$/);
-          expect(schemaChecker(action.payload as unknown as JsonSchema).tag).toBe("ok");
-          expect(action.says.trim()).not.toBe("");
-        }
-      });
-
-      it("passes validation with its preview and each fit fixture", () => {
-        expect(problemsOf(record, record.preview)).toEqual([]);
-        for (const fixture of record.tests.fit as readonly Fixture[]) expect(problemsOf(record, fixture)).toEqual([]);
-      });
-
-      it("gives a problem at the field of each misfit fixture", () => {
+      it("passes checkRecordTests of splay: each fit fixture and the preview fit, and each misfit fixture has a problem at its field", () => {
         expect(record.tests.misfit.length).toBeGreaterThan(0);
+        expect(checkRecordTests(checked(record), REGISTRY)).toEqual([]);
+        const preview = { ...checked(record), tests: { fit: [record.preview], misfit: [] } };
+        expect(checkRecordTests(preview, REGISTRY)).toEqual([]);
+      });
+
+      it("has the same rule for the rows as the reader of the board", () => {
+        for (const fixture of [record.preview, ...record.tests.fit] as readonly Fixture[]) expect(readRows(fixture.rows, "Board").problems).toBeUndefined();
         for (const misfit of record.tests.misfit as readonly (Fixture & { field: string })[]) {
-          expect(problemsOf(record, misfit), `The misfit fixture for ${misfit.field} gives no problem there.`).toContain(misfit.field);
+          const problems = readRows(misfit.rows, "Board").problems?.map((p) => `/rows/${p.path.join("/")}`) ?? [];
+          expect(problems).toEqual(misfit.field.startsWith("/rows/") ? [misfit.field] : []);
         }
       });
 

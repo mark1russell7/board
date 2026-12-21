@@ -75,6 +75,7 @@
   },
   "devDependencies": {
     "@mark1russell7/cue": "^2.0.0",
+    "@mark1russell7/splay": "^0.2.11",
     "@types/node": "^26.6.5",
     "@vitest/coverage-v8": "^5.0.3",
     "tsdown": "^0.23.8",

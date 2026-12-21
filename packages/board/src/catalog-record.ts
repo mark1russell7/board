@@ -113,7 +113,7 @@ export const BOARD_RECORD = {
       },
     ],
     misfit: [
-      { props: {}, rows: { layers: [{ id: "main", name: "Main" }], shapes: [{ id: "a", layer: "main", kind: "circle" }] }, field: "/rows/shapes/0/kind" },
+      { props: {}, rows: { layers: [{ id: "main", name: "Main" }], shapes: [{ layer: "main", kind: "note", rect: { x: 0, y: 0, w: 40, h: 40 }, color: "pink", text: "No id" }] }, field: "/rows/shapes/0/id" },
       { props: {}, rows: { layers: [{ id: "main", name: "Main" }], shapes: [{ id: "a", layer: "nowhere", kind: "box", rect: { x: 0, y: 0, w: 40, h: 40 }, outline: "rect" }] }, field: "/rows/shapes/0/layer" },
       { props: { tools: ["pencil"] }, rows: { layers: [{ id: "main", name: "Main" }], shapes: [] }, field: "/props/tools/0" },
       { props: { readOnly: "yes" }, rows: { layers: [{ id: "main", name: "Main" }], shapes: [] }, field: "/props/readOnly" },
