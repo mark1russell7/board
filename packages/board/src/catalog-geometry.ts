@@ -20,7 +20,7 @@ const CHAR_WIDTH = 0.6;
 export const FRAME_PADDING = 24;
 
 /** The smallest size of the picture. An empty board has it. */
-export const FRAME_MIN: Readonly<{ w: number; h: number }> = { w: 320, h: 200 };
+export const FRAME_MIN: Readonly<{ w: number; h: number }> = { w: 640, h: 400 };
 
 /** This function gives the lines of a text. */
 export const linesOf = (text: string | undefined): readonly string[] => (text === undefined || text === "" ? [] : text.split("\n"));

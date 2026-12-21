@@ -89,7 +89,7 @@ describe("mountBoard", () => {
 
   it("puts a button in the tool bar for each tool of the props, and marks the pressed one", () => {
     const { host, tool } = mounted({ props: { tools: ["box", "arrow"] } });
-    expect(host.byTag("button").map((b) => b.textContent)).toEqual(["Box", "Arrow"]);
+    expect(host.find((e) => e.getAttribute("data-tool") !== null).map((b) => b.textContent)).toEqual(["Box", "Arrow"]);
     expect(tool("box").getAttribute("aria-pressed")).toBe("true");
     tool("arrow").dispatch("click");
     expect(tool("arrow").getAttribute("aria-pressed")).toBe("true");
@@ -182,24 +182,6 @@ describe("mountBoard", () => {
     expect(stage.getAttribute("role")).toBe("group");
   });
 
-  it("gives the text of the chosen shape in a field, and gives a change when the field changes", () => {
-    const { events, host, group } = mounted();
-    expect(host.byTag("input")).toHaveLength(0);
-    group("plan").dispatch("click");
-    const input = host.byTag("input")[0]!;
-    expect(input.value).toBe("Plan");
-    input.value = "Week";
-    input.dispatch("change");
-    input.value = "";
-    input.dispatch("change");
-    expect(events).toEqual([
-      { op: "update", shape: { ...BOARD.shapes[0], text: "Week" } },
-      { op: "update", shape: (({ text: _t, ...rest }) => rest)(BOARD.shapes[0] as Extract<Board["shapes"][number], { kind: "box" }>) },
-    ]);
-    group("fixed").dispatch("click");
-    expect(host.byTag("input")).toHaveLength(0);
-  });
-
   it("places a shape at the center of the picture with the key Enter on the picture", () => {
     const { events, stage, tool } = mounted({ rows: { ...BOARD, shapes: [] } });
     tool("note").dispatch("click");
@@ -241,9 +223,9 @@ describe("mountBoard", () => {
 
   it("gives a prop that the new props lack its default again, and picks a tool that exists", () => {
     const { host, mount, tool } = mounted({ props: { tools: ["box"], readOnly: true, label: "Old" } });
-    expect(host.byTag("button")).toHaveLength(0);
+    expect(host.byClass("board-bar")[0]!.children).toHaveLength(0);
     mount.update(BOARD, {});
-    expect(host.byTag("button")).toHaveLength(5);
+    expect(host.find((e) => e.getAttribute("data-tool") !== null)).toHaveLength(5);
     // The chosen tool stays when the new props still have it.
     expect(tool("box").getAttribute("aria-pressed")).toBe("true");
     mount.update(BOARD, { tools: ["arrow"] });

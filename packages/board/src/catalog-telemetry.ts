@@ -1,5 +1,5 @@
 /**
- * The telemetry of the board component: one span and two metric points for each render, and the logger of the warnings.
+ * The telemetry of the board component: one span and two metric points for each render, one span for each gesture, and the logger of the warnings.
  *
  * The types follow the type `MountInput` of the entry `/catalog` of `@mark1russell7/splay`: an OpenTelemetry tracer and meter fit them.
  * This module imports no package, so a page with no bundler loads it. With no tracer and no meter, a render records nothing.
@@ -12,6 +12,19 @@ export const BOARD_SCOPE = "@mark1russell7/board";
 /** The name of the span of one render of a board. */
 export const BOARD_RENDER_SPAN = "board.render";
 
+/** The name of the span of one gesture of a person: a drag or a pinch from its start to its end. */
+export const BOARD_GESTURE_SPAN = "board.gesture";
+
+/** The names of the attributes of the span of a gesture. */
+export const BOARD_GESTURE_ATTRIBUTES = {
+  /** The kind of the gesture: `move`, `resize`, `arrow`, `place`, `pan` or `pinch`. */
+  kind: "board.gesture.kind",
+  /** The outcome of the gesture: `done` or `cancelled`. */
+  outcome: "board.gesture.outcome",
+  /** The count of the live previews of the gesture. */
+  previews: "board.gesture.previews",
+} as const;
+
 /** The names of the metrics of the render of a board. */
 export const BOARD_METRICS = {
   /** The count of the renders, by cause, state and type of error. */
@@ -22,7 +35,7 @@ export const BOARD_METRICS = {
 
 /** The names of the attributes of the span and of the metric points of a render. */
 export const BOARD_RENDER_ATTRIBUTES = {
-  /** The cause of the render: `create`, `data`, `props` or `select`. */
+  /** The cause of the render: `create`, `data`, `props`, `select`, `preview` or `view`. */
   cause: "board.render.cause",
   /** The state of the board after the render: `ready`, `empty` or `fault`. */
   state: "board.render.state",
@@ -43,8 +56,14 @@ export const BOARD_LOG_ATTRIBUTES = {
 /** The body of the warning about rows that the board cannot draw. */
 export const BOARD_ROWS_MESSAGE = "The board does not draw its rows.";
 
-/** The cause of a render: the first render, new rows, new props, or a new selection. */
-export type BoardRenderCause = "create" | "data" | "props" | "select";
+/**
+ * The cause of a render: the first render, new rows, new props, a new selection, a live preview of a gesture, or a new viewport.
+ * A preview and a new viewport come many times in one second. They give metric points and no span. The span of the gesture has the count of the previews.
+ */
+export type BoardRenderCause = "create" | "data" | "props" | "select" | "preview" | "view";
+
+/** The kind of a gesture of a person. */
+export type BoardGesture = "move" | "resize" | "arrow" | "place" | "pan" | "pinch";
 
 /** The attributes of a span or a metric point. */
 export type BoardAttributes = Readonly<Record<string, string | number>>;
@@ -151,6 +170,7 @@ const errorType = (error: unknown): string => (error instanceof Error ? error.na
 /**
  * This function gives the function that records each render of one board.
  * Each render gets one span and one point of each metric. The span has the count of the shapes.
+ * A live preview and a new viewport get only the metric points, because they come many times in one second.
  */
 export function renderTelemetry(telemetry: BoardTelemetry | undefined): BoardRender {
   const { tracer, meter } = telemetry ?? {};
@@ -158,7 +178,7 @@ export function renderTelemetry(telemetry: BoardTelemetry | undefined): BoardRen
   const instruments = meter === undefined ? undefined : safe(() => instrumentsOf(meter));
   return (cause, run) => {
     const start: BoardAttributes = { [BOARD_RENDER_ATTRIBUTES.cause]: cause };
-    const span = safe(() => tracer?.startSpan(BOARD_RENDER_SPAN, { attributes: start }));
+    const span = cause === "preview" || cause === "view" ? undefined : safe(() => tracer?.startSpan(BOARD_RENDER_SPAN, { attributes: start }));
     const started = performance.now();
     let point: BoardAttributes = start;
     try {
@@ -179,5 +199,26 @@ export function renderTelemetry(telemetry: BoardTelemetry | undefined): BoardRen
       safe(() => instruments?.duration.record(seconds, point));
       safe(() => span?.end());
     }
+  };
+}
+
+/** The record of one gesture that is in work. */
+export interface GestureRecord {
+  /** This function counts one live preview. */
+  preview(): void;
+  /** This function ends the span of the gesture. */
+  end(outcome: "done" | "cancelled"): void;
+}
+
+/** This function starts the span of one gesture. With no tracer, it records nothing. */
+export function gestureTelemetry(telemetry: BoardTelemetry | undefined, kind: BoardGesture): GestureRecord {
+  const span = safe(() => telemetry?.tracer?.startSpan(BOARD_GESTURE_SPAN, { attributes: { [BOARD_GESTURE_ATTRIBUTES.kind]: kind } }));
+  let previews = 0;
+  return {
+    preview: () => void (previews += 1),
+    end: (outcome) => {
+      safe(() => span?.setAttributes({ [BOARD_GESTURE_ATTRIBUTES.outcome]: outcome, [BOARD_GESTURE_ATTRIBUTES.previews]: previews }));
+      safe(() => span?.end());
+    },
   };
 }
