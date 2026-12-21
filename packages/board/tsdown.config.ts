@@ -2,7 +2,7 @@ import { defineConfig } from "tsdown";
 
 // The build for npm: an ES module for each entry and its declarations in dist. The dependencies stay external.
 export default defineConfig({
-  entry: { index: "src/index.ts", systems: "src/systems.ts" },
+  entry: { index: "src/index.ts", catalog: "src/catalog.ts", systems: "src/systems.ts" },
   format: "esm",
   platform: "neutral",
   dts: true,

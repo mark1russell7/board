@@ -28,6 +28,7 @@
   "main": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
+    "./catalog": "./src/catalog.ts",
     "./systems": "./src/systems.ts",
     "./package.json": "./package.json"
   },
@@ -47,6 +48,11 @@
         "types": "./dist/index.d.ts",
         "import": "./dist/index.js",
         "default": "./dist/index.js"
+      },
+      "./catalog": {
+        "types": "./dist/catalog.d.ts",
+        "import": "./dist/catalog.js",
+        "default": "./dist/catalog.js"
       },
       "./systems": {
         "types": "./dist/systems.d.ts",

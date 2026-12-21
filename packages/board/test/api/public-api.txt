@@ -6,106 +6,94 @@
 
 ## . (dist/index.d.ts): names
 
-ARROW_HEADS: dist/blocks.chunk.d.ts#ARROW_HEADS
-ArrowEnd: dist/blocks.chunk.d.ts#ArrowEnd
-ArrowHead: dist/blocks.chunk.d.ts#ArrowHead
-ArrowShape: dist/blocks.chunk.d.ts#ArrowShape
-BOARD_CHANGE_OPS: dist/index.d.ts#BOARD_CHANGE_OPS
-BOARD_FORMAT: dist/blocks.chunk.d.ts#BOARD_FORMAT
-BOARD_ID: dist/blocks.chunk.d.ts#BOARD_ID
-BOARD_LIMITS: dist/blocks.chunk.d.ts#BOARD_LIMITS
-BOX_OUTLINES: dist/blocks.chunk.d.ts#BOX_OUTLINES
+ARROW_HEADS: dist/document.chunk.d.ts#ARROW_HEADS
+ArrowEnd: dist/document.chunk.d.ts#ArrowEnd
+ArrowHead: dist/document.chunk.d.ts#ArrowHead
+ArrowShape: dist/document.chunk.d.ts#ArrowShape
+BOARD_CHANGE_OPS: dist/changes.chunk.d.ts#BOARD_CHANGE_OPS
+BOARD_FORMAT: dist/document.chunk.d.ts#BOARD_FORMAT
+BOARD_ID: dist/document.chunk.d.ts#BOARD_ID
+BOARD_LIMITS: dist/document.chunk.d.ts#BOARD_LIMITS
+BOX_OUTLINES: dist/document.chunk.d.ts#BOX_OUTLINES
 BlockCatalog: dist/blocks.chunk.d.ts#BlockCatalog
 BlockKind: dist/blocks.chunk.d.ts#BlockKind
-Board: dist/blocks.chunk.d.ts#Board
-BoardChange: dist/index.d.ts#BoardChange
-BoardChanges: dist/index.d.ts#BoardChanges
-BoardLayer: dist/blocks.chunk.d.ts#BoardLayer
-BoardProblem: dist/blocks.chunk.d.ts#BoardProblem
-BoardShape: dist/blocks.chunk.d.ts#BoardShape
-BoxOutline: dist/blocks.chunk.d.ts#BoxOutline
-BoxShape: dist/blocks.chunk.d.ts#BoxShape
-EMPTY_BOARD_TITLE: dist/index.d.ts#EMPTY_BOARD_TITLE
-FIRST_LAYER: dist/blocks.chunk.d.ts#FIRST_LAYER
+Board: dist/document.chunk.d.ts#Board
+BoardChange: dist/changes.chunk.d.ts#BoardChange
+BoardChanges: dist/changes.chunk.d.ts#BoardChanges
+BoardLayer: dist/document.chunk.d.ts#BoardLayer
+BoardProblem: dist/document.chunk.d.ts#BoardProblem
+BoardShape: dist/document.chunk.d.ts#BoardShape
+BoxOutline: dist/document.chunk.d.ts#BoxOutline
+BoxShape: dist/document.chunk.d.ts#BoxShape
+EMPTY_BOARD_TITLE: dist/changes.chunk.d.ts#EMPTY_BOARD_TITLE
+FIRST_LAYER: dist/document.chunk.d.ts#FIRST_LAYER
 KIND_ID: dist/blocks.chunk.d.ts#KIND_ID
 LinkKind: dist/blocks.chunk.d.ts#LinkKind
-NOTE_COLORS: dist/blocks.chunk.d.ts#NOTE_COLORS
-NoteColor: dist/blocks.chunk.d.ts#NoteColor
-NoteShape: dist/blocks.chunk.d.ts#NoteShape
+NOTE_COLORS: dist/document.chunk.d.ts#NOTE_COLORS
+NoteColor: dist/document.chunk.d.ts#NoteColor
+NoteShape: dist/document.chunk.d.ts#NoteShape
 PROBLEMS_MAX: dist/index.d.ts#PROBLEMS_MAX
 ReadBoardOptions: dist/index.d.ts#ReadBoardOptions
-SHAPE_KINDS: dist/blocks.chunk.d.ts#SHAPE_KINDS
-ShapeKind: dist/blocks.chunk.d.ts#ShapeKind
-TEXT_SIZES: dist/blocks.chunk.d.ts#TEXT_SIZES
-TextShape: dist/blocks.chunk.d.ts#TextShape
-TextSize: dist/blocks.chunk.d.ts#TextSize
-applyChanges: dist/index.d.ts#applyChanges
-arrowsOf: dist/blocks.chunk.d.ts#arrowsOf
+SHAPE_KINDS: dist/document.chunk.d.ts#SHAPE_KINDS
+ShapeKind: dist/document.chunk.d.ts#ShapeKind
+TEXT_SIZES: dist/document.chunk.d.ts#TEXT_SIZES
+TextShape: dist/document.chunk.d.ts#TextShape
+TextSize: dist/document.chunk.d.ts#TextSize
+applyChanges: dist/changes.chunk.d.ts#applyChanges
+arrowsOf: dist/document.chunk.d.ts#arrowsOf
 blockKindOf: dist/blocks.chunk.d.ts#blockKindOf
 blockProblems: dist/blocks.chunk.d.ts#blockProblems
-boardChanges: dist/index.d.ts#boardChanges
-changeText: dist/index.d.ts#changeText
-diffBoards: dist/index.d.ts#diffBoards
-emptyBoard: dist/blocks.chunk.d.ts#emptyBoard
+boardChanges: dist/changes.chunk.d.ts#boardChanges
+changeText: dist/changes.chunk.d.ts#changeText
+diffBoards: dist/changes.chunk.d.ts#diffBoards
+emptyBoard: dist/document.chunk.d.ts#emptyBoard
 isBlock: dist/blocks.chunk.d.ts#isBlock
-isBoardChange: dist/index.d.ts#isBoardChange
-isShapeEnd: dist/blocks.chunk.d.ts#isShapeEnd
+isBoardChange: dist/changes.chunk.d.ts#isBoardChange
+isShapeEnd: dist/document.chunk.d.ts#isShapeEnd
 linkKindOf: dist/blocks.chunk.d.ts#linkKindOf
 linkProblems: dist/index.d.ts#linkProblems
 linksBetween: dist/blocks.chunk.d.ts#linksBetween
 problemText: dist/index.d.ts#problemText
 readBoard: dist/index.d.ts#readBoard
-removeShapes: dist/blocks.chunk.d.ts#removeShapes
+removeShapes: dist/document.chunk.d.ts#removeShapes
+
+## ./catalog (dist/catalog.d.ts): names
+
+BOARD_CSS: dist/catalog.d.ts#BOARD_CSS
+BOARD_LOG_ATTRIBUTES: dist/catalog.d.ts#BOARD_LOG_ATTRIBUTES
+BOARD_METRICS: dist/catalog.d.ts#BOARD_METRICS
+BOARD_RECORD: dist/catalog.d.ts#BOARD_RECORD
+BOARD_RECORDS: dist/catalog.d.ts#BOARD_RECORDS
+BOARD_RENDER_ATTRIBUTES: dist/catalog.d.ts#BOARD_RENDER_ATTRIBUTES
+BOARD_RENDER_SPAN: dist/catalog.d.ts#BOARD_RENDER_SPAN
+BOARD_ROWS_MESSAGE: dist/catalog.d.ts#BOARD_ROWS_MESSAGE
+BOARD_SCOPE: dist/catalog.d.ts#BOARD_SCOPE
+BOARD_SHAPE: dist/catalog.d.ts#BOARD_SHAPE
+BOARD_TOOLS: dist/catalog.d.ts#BOARD_TOOLS
+type BoardAttributes: dist/catalog.d.ts#BoardAttributes
+type BoardChanged: dist/catalog.d.ts#BoardChanged
+type BoardComponentRecord: dist/catalog.d.ts#BoardComponentRecord
+type BoardLogger: dist/catalog.d.ts#BoardLogger
+type BoardMeter: dist/catalog.d.ts#BoardMeter
+type BoardMount: dist/catalog.d.ts#BoardMount
+type BoardMountInput: dist/catalog.d.ts#BoardMountInput
+type BoardProps: dist/catalog.d.ts#BoardProps
+type BoardRender: dist/catalog.d.ts#BoardRender
+type BoardRenderCause: dist/catalog.d.ts#BoardRenderCause
+type BoardRenderFacts: dist/catalog.d.ts#BoardRenderFacts
+type BoardSpan: dist/catalog.d.ts#BoardSpan
+type BoardTelemetry: dist/catalog.d.ts#BoardTelemetry
+type BoardTool: dist/catalog.d.ts#BoardTool
+type BoardTracer: dist/catalog.d.ts#BoardTracer
+NUDGE: dist/catalog.d.ts#NUDGE
+mountBoard: dist/catalog.d.ts#mountBoard
+renderTelemetry: dist/catalog.d.ts#renderTelemetry
 
 ## ./systems (dist/systems.d.ts): names
 
 SYSTEMS: dist/systems.d.ts#SYSTEMS
 
 ## Declarations
-
-### dist/blocks.chunk.d.ts#ARROW_HEADS
-declare const ARROW_HEADS: readonly ArrowHead[];
-
-### dist/blocks.chunk.d.ts#ArrowEnd
-type ArrowEnd = {
-  readonly shape: string;
-} | {
-  readonly at: Point;
-};
-
-### dist/blocks.chunk.d.ts#ArrowHead
-type ArrowHead = "arrow" | "none" | "dot";
-
-### dist/blocks.chunk.d.ts#ArrowShape
-interface ArrowShape extends ShapeBase {
-  readonly kind: "arrow";
-  readonly from: ArrowEnd;
-  readonly to: ArrowEnd;
-  readonly head: ArrowHead;
-  readonly text?: string;
-  readonly link?: string;
-}
-
-### dist/blocks.chunk.d.ts#BOARD_FORMAT
-declare const BOARD_FORMAT = "board/1";
-
-### dist/blocks.chunk.d.ts#BOARD_ID
-declare const BOARD_ID: RegExp;
-
-### dist/blocks.chunk.d.ts#BOARD_LIMITS
-declare const BOARD_LIMITS: {
-  readonly title: 120;
-  readonly shapes: 2000;
-  readonly layers: 20;
-  readonly layerName: 60;
-  readonly text: 2000;
-  readonly coordinate: 1_000_000;
-  readonly sizeMin: 4;
-  readonly sizeMax: 100_000;
-};
-
-### dist/blocks.chunk.d.ts#BOX_OUTLINES
-declare const BOX_OUTLINES: readonly BoxOutline[];
 
 ### dist/blocks.chunk.d.ts#BlockCatalog
 interface BlockCatalog {
@@ -125,46 +113,6 @@ interface BlockKind {
   readonly icon: string;
 }
 
-### dist/blocks.chunk.d.ts#Board
-interface Board {
-  readonly format: typeof BOARD_FORMAT;
-  readonly title: string;
-  readonly layers: readonly BoardLayer[];
-  readonly shapes: readonly BoardShape[];
-}
-
-### dist/blocks.chunk.d.ts#BoardLayer
-interface BoardLayer {
-  readonly id: string;
-  readonly name: string;
-  readonly hidden?: boolean;
-  readonly locked?: boolean;
-}
-
-### dist/blocks.chunk.d.ts#BoardProblem
-interface BoardProblem {
-  readonly path: readonly (string | number)[];
-  readonly problem: string;
-}
-
-### dist/blocks.chunk.d.ts#BoardShape
-type BoardShape = BoxShape | NoteShape | TextShape | ArrowShape;
-
-### dist/blocks.chunk.d.ts#BoxOutline
-type BoxOutline = "rect" | "rounded" | "ellipse" | "diamond";
-
-### dist/blocks.chunk.d.ts#BoxShape
-interface BoxShape extends ShapeBase {
-  readonly kind: "box";
-  readonly rect: Rect;
-  readonly outline: BoxOutline;
-  readonly text?: string;
-  readonly block?: string;
-}
-
-### dist/blocks.chunk.d.ts#FIRST_LAYER
-declare const FIRST_LAYER = "main";
-
 ### dist/blocks.chunk.d.ts#KIND_ID
 declare const KIND_ID: RegExp;
 
@@ -178,60 +126,15 @@ interface LinkKind {
   readonly to?: readonly string[];
 }
 
-### dist/blocks.chunk.d.ts#NOTE_COLORS
-declare const NOTE_COLORS: readonly NoteColor[];
-
-### dist/blocks.chunk.d.ts#NoteColor
-type NoteColor = "yellow" | "pink" | "blue" | "green" | "orange" | "purple";
-
-### dist/blocks.chunk.d.ts#NoteShape
-interface NoteShape extends ShapeBase {
-  readonly kind: "note";
-  readonly rect: Rect;
-  readonly color: NoteColor;
-  readonly text: string;
-}
-
-### dist/blocks.chunk.d.ts#SHAPE_KINDS
-declare const SHAPE_KINDS: readonly ShapeKind[];
-
-### dist/blocks.chunk.d.ts#ShapeKind
-type ShapeKind = BoardShape["kind"];
-
-### dist/blocks.chunk.d.ts#TEXT_SIZES
-declare const TEXT_SIZES: readonly TextSize[];
-
-### dist/blocks.chunk.d.ts#TextShape
-interface TextShape extends ShapeBase {
-  readonly kind: "text";
-  readonly at: Point;
-  readonly size: TextSize;
-  readonly text: string;
-}
-
-### dist/blocks.chunk.d.ts#TextSize
-type TextSize = "small" | "medium" | "large" | "title";
-
-### dist/blocks.chunk.d.ts#arrowsOf
-declare function arrowsOf(board: Board, shapeId: string): readonly ArrowShape[];
-
 ### dist/blocks.chunk.d.ts#blockKindOf
 declare function blockKindOf(catalogs: readonly BlockCatalog[], id: string | undefined): BlockKind | undefined;
 
 ### dist/blocks.chunk.d.ts#blockProblems
 declare function blockProblems(board: Board, catalogs: readonly BlockCatalog[]): readonly BoardProblem[];
 
-### dist/blocks.chunk.d.ts#emptyBoard
-declare function emptyBoard(title: string): Board;
-
 ### dist/blocks.chunk.d.ts#isBlock
 declare function isBlock(shape: BoardShape | undefined): shape is BoxShape & {
   readonly block: string;
-};
-
-### dist/blocks.chunk.d.ts#isShapeEnd
-declare function isShapeEnd(end: ArrowEnd): end is {
-  readonly shape: string;
 };
 
 ### dist/blocks.chunk.d.ts#linkKindOf
@@ -240,14 +143,480 @@ declare function linkKindOf(catalogs: readonly BlockCatalog[], id: string | unde
 ### dist/blocks.chunk.d.ts#linksBetween
 declare function linksBetween(catalogs: readonly BlockCatalog[], from: string | undefined, to: string | undefined): readonly LinkKind[];
 
-### dist/blocks.chunk.d.ts#removeShapes
-declare function removeShapes(board: Board, ids: readonly string[]): Board;
+### dist/catalog.d.ts#BOARD_CSS
+export declare const BOARD_CSS: string;
 
-### dist/index.d.ts#BOARD_CHANGE_OPS
-export declare const BOARD_CHANGE_OPS: readonly BoardChange["op"][];
+### dist/catalog.d.ts#BOARD_LOG_ATTRIBUTES
+export declare const BOARD_LOG_ATTRIBUTES: {
+  readonly path: "board.problem.path";
+  readonly count: "board.problem.count";
+};
 
-### dist/index.d.ts#BoardChange
-export type BoardChange = {
+### dist/catalog.d.ts#BOARD_METRICS
+export declare const BOARD_METRICS: {
+  readonly renders: "board.renders";
+  readonly duration: "board.render.duration";
+};
+
+### dist/catalog.d.ts#BOARD_RECORD
+export declare const BOARD_RECORD: {
+  readonly id: "diagram.board";
+  readonly version: "1.0.0";
+  readonly kind: "diagram";
+  readonly places: readonly ["page"];
+  readonly title: "Drawing board";
+  readonly hint: "Shapes, arrows, text and sticky notes in layers. A person adds and moves shapes, and the board gives each change as an event.";
+  readonly icon: readonly ["M4 5h16v14H4z", "M8 9h5v4H8z", "M13 11h4", "M15 8l2 3-2 3"];
+  readonly layer: "diagram";
+  readonly order: 50;
+  readonly accepts: readonly [{
+    readonly shape: "board";
+  }];
+  readonly props: {
+    readonly $schema: "https://json-schema.org/draft/2020-12/schema";
+    readonly type: "object";
+    readonly additionalProperties: false;
+    readonly properties: {
+      readonly label: {
+        readonly type: "string";
+        readonly minLength: 1;
+        readonly description: "The name of the board for a person who does not see it.";
+      };
+      readonly tools: {
+        readonly type: "array";
+        readonly items: {
+          readonly enum: readonly ["select", "box", "note", "text", "arrow"];
+        };
+        readonly uniqueItems: true;
+        readonly description: "The tools in the tool bar. The default is each tool.";
+      };
+      readonly readOnly: {
+        readonly type: "boolean";
+        readonly description: "With true, the board has no tool bar, and a person cannot change it.";
+      };
+    };
+  };
+  readonly actions: readonly [{
+    readonly event: "change";
+    readonly payload: {
+      readonly type: "object";
+      readonly additionalProperties: false;
+      readonly required: readonly ["change"];
+      readonly properties: {
+        readonly change: {
+          readonly type: "object";
+          readonly required: readonly ["op"];
+          readonly properties: {
+            readonly op: {
+              readonly enum: readonly ["add", "remove", "update", "order", "title", "layers"];
+            };
+          };
+          readonly description: "A change of the board: the type `BoardChange` of `@mark1russell7/board`. The host applies it with `applyChanges`.";
+        };
+      };
+    };
+    readonly says: "A person made one change of the board: they added, moved, changed or removed a shape.";
+  }];
+  readonly module: {
+    readonly href: "/shared/board/catalog.js";
+    readonly export: "mountBoard";
+  };
+  readonly fits: readonly [{
+    readonly words: readonly ["board", "whiteboard", "draw", "diagram", "sketch"];
+    readonly weight: 3;
+  }, {
+    readonly words: readonly ["shape", "arrow", "note", "sticky", "canvas", "brainstorm", "plan"];
+    readonly weight: 2;
+  }];
+  readonly preview: {
+    readonly props: {
+      readonly label: "The plan of the week";
+    };
+    readonly rows: {
+      readonly layers: readonly [{
+        readonly id: "main";
+        readonly name: "Main";
+      }];
+      readonly shapes: readonly [{
+        readonly id: "plan";
+        readonly layer: "main";
+        readonly kind: "box";
+        readonly rect: {
+          readonly x: 0;
+          readonly y: 0;
+          readonly w: 160;
+          readonly h: 80;
+        };
+        readonly outline: "rounded";
+        readonly text: "Plan";
+      }, {
+        readonly id: "milk";
+        readonly layer: "main";
+        readonly kind: "note";
+        readonly rect: {
+          readonly x: 240;
+          readonly y: 0;
+          readonly w: 120;
+          readonly h: 120;
+        };
+        readonly color: "yellow";
+        readonly text: "Buy milk";
+      }, {
+        readonly id: "link";
+        readonly layer: "main";
+        readonly kind: "arrow";
+        readonly from: {
+          readonly shape: "plan";
+        };
+        readonly to: {
+          readonly shape: "milk";
+        };
+        readonly head: "arrow";
+      }];
+    };
+  };
+  readonly tests: {
+    readonly fit: readonly [{
+      readonly props: {};
+      readonly rows: {
+        readonly layers: readonly [{
+          readonly id: "main";
+          readonly name: "Main";
+        }];
+        readonly shapes: readonly [];
+      };
+    }, {
+      readonly props: {
+        readonly readOnly: true;
+        readonly tools: readonly ["select", "arrow"];
+        readonly label: "Read only";
+      };
+      readonly rows: {
+        readonly layers: readonly [{
+          readonly id: "main";
+          readonly name: "Main";
+        }];
+        readonly shapes: readonly [{
+          readonly id: "a";
+          readonly layer: "main";
+          readonly kind: "text";
+          readonly at: {
+            readonly x: 0;
+            readonly y: 0;
+          };
+          readonly size: "title";
+          readonly text: "Hello";
+        }];
+      };
+    }, {
+      readonly props: {
+        readonly tools: readonly ["box"];
+      };
+      readonly rows: {
+        readonly layers: readonly [{
+          readonly id: "main";
+          readonly name: "Main";
+        }, {
+          readonly id: "back";
+          readonly name: "Back";
+          readonly hidden: true;
+        }];
+        readonly shapes: readonly [{
+          readonly id: "a";
+          readonly layer: "main";
+          readonly kind: "box";
+          readonly rect: {
+            readonly x: 0;
+            readonly y: 0;
+            readonly w: 40;
+            readonly h: 40;
+          };
+          readonly outline: "ellipse";
+        }, {
+          readonly id: "b";
+          readonly layer: "back";
+          readonly kind: "box";
+          readonly rect: {
+            readonly x: 80;
+            readonly y: 0;
+            readonly w: 40;
+            readonly h: 40;
+          };
+          readonly outline: "diamond";
+          readonly text: "Hidden";
+        }, {
+          readonly id: "c";
+          readonly layer: "main";
+          readonly kind: "arrow";
+          readonly from: {
+            readonly shape: "a";
+          };
+          readonly to: {
+            readonly at: {
+              readonly x: 90;
+              readonly y: 90;
+            };
+          };
+          readonly head: "dot";
+          readonly text: "to a point";
+        }];
+      };
+    }];
+    readonly misfit: readonly [{
+      readonly props: {};
+      readonly rows: {
+        readonly layers: readonly [{
+          readonly id: "main";
+          readonly name: "Main";
+        }];
+        readonly shapes: readonly [{
+          readonly id: "a";
+          readonly layer: "main";
+          readonly kind: "circle";
+        }];
+      };
+      readonly field: "/rows/shapes/0/kind";
+    }, {
+      readonly props: {};
+      readonly rows: {
+        readonly layers: readonly [{
+          readonly id: "main";
+          readonly name: "Main";
+        }];
+        readonly shapes: readonly [{
+          readonly id: "a";
+          readonly layer: "nowhere";
+          readonly kind: "box";
+          readonly rect: {
+            readonly x: 0;
+            readonly y: 0;
+            readonly w: 40;
+            readonly h: 40;
+          };
+          readonly outline: "rect";
+        }];
+      };
+      readonly field: "/rows/shapes/0/layer";
+    }, {
+      readonly props: {
+        readonly tools: readonly ["pencil"];
+      };
+      readonly rows: {
+        readonly layers: readonly [{
+          readonly id: "main";
+          readonly name: "Main";
+        }];
+        readonly shapes: readonly [];
+      };
+      readonly field: "/props/tools/0";
+    }, {
+      readonly props: {
+        readonly readOnly: "yes";
+      };
+      readonly rows: {
+        readonly layers: readonly [{
+          readonly id: "main";
+          readonly name: "Main";
+        }];
+        readonly shapes: readonly [];
+      };
+      readonly field: "/props/readOnly";
+    }, {
+      readonly props: {
+        readonly colour: "red";
+      };
+      readonly rows: {
+        readonly layers: readonly [{
+          readonly id: "main";
+          readonly name: "Main";
+        }];
+        readonly shapes: readonly [];
+      };
+      readonly field: "/props/colour";
+    }, {
+      readonly props: {
+        readonly label: "";
+      };
+      readonly rows: {
+        readonly layers: readonly [{
+          readonly id: "main";
+          readonly name: "Main";
+        }];
+        readonly shapes: readonly [];
+      };
+      readonly field: "/props/label";
+    }];
+  };
+};
+
+### dist/catalog.d.ts#BOARD_RECORDS
+export declare const BOARD_RECORDS: readonly BoardComponentRecord[];
+
+### dist/catalog.d.ts#BOARD_RENDER_ATTRIBUTES
+export declare const BOARD_RENDER_ATTRIBUTES: {
+  readonly cause: "board.render.cause";
+  readonly state: "board.render.state";
+  readonly marks: "board.render.marks";
+  readonly error: "error.type";
+};
+
+### dist/catalog.d.ts#BOARD_RENDER_SPAN
+export declare const BOARD_RENDER_SPAN = "board.render";
+
+### dist/catalog.d.ts#BOARD_ROWS_MESSAGE
+export declare const BOARD_ROWS_MESSAGE = "The board does not draw its rows.";
+
+### dist/catalog.d.ts#BOARD_SCOPE
+export declare const BOARD_SCOPE = "@mark1russell7/board";
+
+### dist/catalog.d.ts#BOARD_SHAPE
+export declare const BOARD_SHAPE: {
+  readonly id: "board";
+  readonly title: "Board";
+  readonly description: "A drawing board: its layers, and its shapes from the back to the front.";
+  readonly parts: readonly [{
+    readonly name: "layers";
+    readonly description: "One layer of the board.";
+    readonly fields: readonly [{
+      readonly name: "id";
+      readonly kind: "key";
+      readonly role: "id";
+      readonly description: "The id of the layer.";
+    }, {
+      readonly name: "name";
+      readonly kind: "text";
+      readonly role: "label";
+      readonly description: "The name of the layer.";
+    }];
+  }, {
+    readonly name: "shapes";
+    readonly description: "One shape of the board. The order is the paint order.";
+    readonly fields: readonly [{
+      readonly name: "id";
+      readonly kind: "key";
+      readonly role: "id";
+      readonly description: "The id of the shape.";
+    }, {
+      readonly name: "layer";
+      readonly kind: "key";
+      readonly role: "ref";
+      readonly refers: {
+        readonly part: "layers";
+      };
+      readonly description: "The id of the layer of the shape.";
+    }, {
+      readonly name: "kind";
+      readonly kind: "text";
+      readonly role: "dimension";
+      readonly description: "The kind of the shape: box, note, text or arrow.";
+    }];
+  }];
+};
+
+### dist/catalog.d.ts#BOARD_TOOLS
+export declare const BOARD_TOOLS: readonly BoardTool[];
+
+### dist/catalog.d.ts#BoardAttributes
+type BoardAttributes = Readonly<Record<string, string | number>>;
+
+### dist/catalog.d.ts#BoardChanged
+interface BoardChanged {
+  readonly change: BoardChange;
+}
+
+### dist/catalog.d.ts#BoardComponentRecord
+type BoardComponentRecord = typeof BOARD_RECORD;
+
+### dist/catalog.d.ts#BoardLogger
+interface BoardLogger {
+  warn(message: string, attributes: Readonly<Record<string, string>>): void;
+}
+
+### dist/catalog.d.ts#BoardMeter
+interface BoardMeter {
+  createCounter(name: string, options?: BoardMetricOptions): BoardCounter;
+  createHistogram(name: string, options?: BoardMetricOptions): BoardHistogram;
+}
+
+### dist/catalog.d.ts#BoardMount
+interface BoardMount {
+  update(rows: unknown, props?: BoardProps | null): void;
+  destroy(): void;
+}
+
+### dist/catalog.d.ts#BoardMountInput
+interface BoardMountInput {
+  readonly props?: BoardProps | null | undefined;
+  readonly rows?: unknown;
+  readonly emit: (event: "change", payload: BoardChanged) => void;
+  readonly theme?: "light" | "dark" | undefined;
+  readonly logger?: BoardLogger | undefined;
+  readonly telemetry?: BoardTelemetry | undefined;
+}
+
+### dist/catalog.d.ts#BoardProps
+interface BoardProps {
+  readonly label?: string | undefined;
+  readonly tools?: readonly BoardTool[] | undefined;
+  readonly readOnly?: boolean | undefined;
+}
+
+### dist/catalog.d.ts#BoardRender
+type BoardRender = (cause: BoardRenderCause, run: () => BoardRenderFacts) => void;
+
+### dist/catalog.d.ts#BoardRenderCause
+type BoardRenderCause = "create" | "data" | "props" | "select";
+
+### dist/catalog.d.ts#BoardRenderFacts
+interface BoardRenderFacts {
+  readonly state: "ready" | "empty" | "fault";
+  readonly marks: number;
+}
+
+### dist/catalog.d.ts#BoardSpan
+interface BoardSpan {
+  setAttributes(attributes: BoardAttributes): unknown;
+  setStatus(status: {
+    readonly code: number;
+    readonly message?: string;
+  }): unknown;
+  recordException(exception: Error | string): unknown;
+  end(): void;
+}
+
+### dist/catalog.d.ts#BoardTelemetry
+interface BoardTelemetry {
+  readonly tracer?: BoardTracer | undefined;
+  readonly meter?: BoardMeter | undefined;
+}
+
+### dist/catalog.d.ts#BoardTool
+type BoardTool = "select" | "box" | "note" | "text" | "arrow";
+
+### dist/catalog.d.ts#BoardTracer
+interface BoardTracer {
+  startSpan(name: string, options?: {
+    readonly attributes?: BoardAttributes;
+  }): BoardSpan;
+}
+
+### dist/catalog.d.ts#NUDGE
+export declare const NUDGE: {
+  readonly step: 8;
+  readonly big: 40;
+};
+
+### dist/catalog.d.ts#mountBoard
+export declare function mountBoard(element: HTMLElement, input: BoardMountInput): BoardMount;
+
+### dist/catalog.d.ts#renderTelemetry
+export declare function renderTelemetry(telemetry: BoardTelemetry | undefined): BoardRender;
+
+### dist/changes.chunk.d.ts#BOARD_CHANGE_OPS
+declare const BOARD_CHANGE_OPS: readonly BoardChange["op"][];
+
+### dist/changes.chunk.d.ts#BoardChange
+type BoardChange = {
   readonly op: "add";
   readonly shape: BoardShape;
   readonly index: number;
@@ -268,8 +637,8 @@ export type BoardChange = {
   readonly layers: readonly BoardLayer[];
 };
 
-### dist/index.d.ts#BoardChanges
-export interface BoardChanges {
+### dist/changes.chunk.d.ts#BoardChanges
+interface BoardChanges {
   readonly empty: () => Board;
   readonly diff: (before: Board, after: Board) => readonly BoardChange[];
   readonly apply: (board: Board, changes: readonly BoardChange[]) => Result<Board, readonly BoardProblem[]>;
@@ -279,8 +648,155 @@ export interface BoardChanges {
   readonly isChange: (value: unknown) => value is BoardChange;
 }
 
-### dist/index.d.ts#EMPTY_BOARD_TITLE
-export declare const EMPTY_BOARD_TITLE = "Board";
+### dist/changes.chunk.d.ts#EMPTY_BOARD_TITLE
+declare const EMPTY_BOARD_TITLE = "Board";
+
+### dist/changes.chunk.d.ts#applyChanges
+declare function applyChanges(board: Board, changes: readonly BoardChange[]): Result<Board, readonly BoardProblem[]>;
+
+### dist/changes.chunk.d.ts#boardChanges
+declare const boardChanges: BoardChanges;
+
+### dist/changes.chunk.d.ts#changeText
+declare function changeText(change: BoardChange, before: Board): string;
+
+### dist/changes.chunk.d.ts#diffBoards
+declare function diffBoards(a: Board, b: Board): readonly BoardChange[];
+
+### dist/changes.chunk.d.ts#isBoardChange
+declare function isBoardChange(value: unknown): value is BoardChange;
+
+### dist/document.chunk.d.ts#ARROW_HEADS
+declare const ARROW_HEADS: readonly ArrowHead[];
+
+### dist/document.chunk.d.ts#ArrowEnd
+type ArrowEnd = {
+  readonly shape: string;
+} | {
+  readonly at: Point;
+};
+
+### dist/document.chunk.d.ts#ArrowHead
+type ArrowHead = "arrow" | "none" | "dot";
+
+### dist/document.chunk.d.ts#ArrowShape
+interface ArrowShape extends ShapeBase {
+  readonly kind: "arrow";
+  readonly from: ArrowEnd;
+  readonly to: ArrowEnd;
+  readonly head: ArrowHead;
+  readonly text?: string;
+  readonly link?: string;
+}
+
+### dist/document.chunk.d.ts#BOARD_FORMAT
+declare const BOARD_FORMAT = "board/1";
+
+### dist/document.chunk.d.ts#BOARD_ID
+declare const BOARD_ID: RegExp;
+
+### dist/document.chunk.d.ts#BOARD_LIMITS
+declare const BOARD_LIMITS: {
+  readonly title: 120;
+  readonly shapes: 2000;
+  readonly layers: 20;
+  readonly layerName: 60;
+  readonly text: 2000;
+  readonly coordinate: 1_000_000;
+  readonly sizeMin: 4;
+  readonly sizeMax: 100_000;
+};
+
+### dist/document.chunk.d.ts#BOX_OUTLINES
+declare const BOX_OUTLINES: readonly BoxOutline[];
+
+### dist/document.chunk.d.ts#Board
+interface Board {
+  readonly format: typeof BOARD_FORMAT;
+  readonly title: string;
+  readonly layers: readonly BoardLayer[];
+  readonly shapes: readonly BoardShape[];
+}
+
+### dist/document.chunk.d.ts#BoardLayer
+interface BoardLayer {
+  readonly id: string;
+  readonly name: string;
+  readonly hidden?: boolean;
+  readonly locked?: boolean;
+}
+
+### dist/document.chunk.d.ts#BoardProblem
+interface BoardProblem {
+  readonly path: readonly (string | number)[];
+  readonly problem: string;
+}
+
+### dist/document.chunk.d.ts#BoardShape
+type BoardShape = BoxShape | NoteShape | TextShape | ArrowShape;
+
+### dist/document.chunk.d.ts#BoxOutline
+type BoxOutline = "rect" | "rounded" | "ellipse" | "diamond";
+
+### dist/document.chunk.d.ts#BoxShape
+interface BoxShape extends ShapeBase {
+  readonly kind: "box";
+  readonly rect: Rect;
+  readonly outline: BoxOutline;
+  readonly text?: string;
+  readonly block?: string;
+}
+
+### dist/document.chunk.d.ts#FIRST_LAYER
+declare const FIRST_LAYER = "main";
+
+### dist/document.chunk.d.ts#NOTE_COLORS
+declare const NOTE_COLORS: readonly NoteColor[];
+
+### dist/document.chunk.d.ts#NoteColor
+type NoteColor = "yellow" | "pink" | "blue" | "green" | "orange" | "purple";
+
+### dist/document.chunk.d.ts#NoteShape
+interface NoteShape extends ShapeBase {
+  readonly kind: "note";
+  readonly rect: Rect;
+  readonly color: NoteColor;
+  readonly text: string;
+}
+
+### dist/document.chunk.d.ts#SHAPE_KINDS
+declare const SHAPE_KINDS: readonly ShapeKind[];
+
+### dist/document.chunk.d.ts#ShapeKind
+type ShapeKind = BoardShape["kind"];
+
+### dist/document.chunk.d.ts#TEXT_SIZES
+declare const TEXT_SIZES: readonly TextSize[];
+
+### dist/document.chunk.d.ts#TextShape
+interface TextShape extends ShapeBase {
+  readonly kind: "text";
+  readonly at: Point;
+  readonly size: TextSize;
+  readonly text: string;
+}
+
+### dist/document.chunk.d.ts#TextSize
+type TextSize = "small" | "medium" | "large" | "title";
+
+### dist/document.chunk.d.ts#arrowsOf
+declare function arrowsOf(board: Board, shapeId: string): readonly ArrowShape[];
+
+### dist/document.chunk.d.ts#emptyBoard
+declare function emptyBoard(title: string): Board;
+
+### dist/document.chunk.d.ts#isShapeEnd
+declare function isShapeEnd(end: ArrowEnd): end is {
+  readonly shape: string;
+};
+
+### dist/document.chunk.d.ts#removeShapes
+declare function removeShapes(board: Board, ids: readonly string[]): Board;
 
 ### dist/index.d.ts#PROBLEMS_MAX
 export declare const PROBLEMS_MAX = 20;
@@ -289,21 +805,6 @@ export declare const PROBLEMS_MAX = 20;
 export interface ReadBoardOptions {
   readonly catalogs?: readonly BlockCatalog[] | undefined;
 }
-
-### dist/index.d.ts#applyChanges
-export declare function applyChanges(board: Board, changes: readonly BoardChange[]): Result<Board, readonly BoardProblem[]>;
-
-### dist/index.d.ts#boardChanges
-export declare const boardChanges: BoardChanges;
-
-### dist/index.d.ts#changeText
-export declare function changeText(change: BoardChange, before: Board): string;
-
-### dist/index.d.ts#diffBoards
-export declare function diffBoards(a: Board, b: Board): readonly BoardChange[];
-
-### dist/index.d.ts#isBoardChange
-export declare function isBoardChange(value: unknown): value is BoardChange;
 
 ### dist/index.d.ts#linkProblems
 export declare function linkProblems(board: Board): readonly BoardProblem[];

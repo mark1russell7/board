@@ -107,6 +107,37 @@ const decision = decide(boardChanges, head, proposal, [0, 2]);
 - `isBoardChange(value)` tells if a value has the form of a change. `applyChanges` and `readBoard` check the shapes and the layers.
 - The package does not import coeval. The object has the form of the type `ChangeAlgebra` of that entry.
 
+## The board as a catalog component
+
+The entry `/catalog` has the board as a component of a catalog of `@mark1russell7/splay`. `BOARD_RECORD` is the component record: plain data with no function. `mountBoard` is the live component that the record names.
+
+```ts
+import { mountBoard } from "@mark1russell7/board/catalog";
+import { applyChanges, type BoardChange } from "@mark1russell7/board";
+
+let board = emptyBoard("Week plan");
+const mount = mountBoard(element, {
+  props: { label: "The plan of the week", tools: ["select", "box", "note", "arrow"] },
+  rows: board,
+  theme: "light",
+  emit: (event, { change }) => {
+    // The host keeps the document: it applies the change, then it gives the new rows.
+    const next = applyChanges(board, [change]);
+    if (next.tag === "ok") mount.update((board = next.value));
+  },
+});
+```
+
+- The props are `tools` (the tool bar: select, box, note, text and arrow), `readOnly` and `label`. The rows are one board document.
+- The event `change` has one typed `BoardChange`. The component keeps no copy of the document, so the store stays outside.
+- A person adds a shape with a tool and a click, or with the key Enter on the picture. Tab goes to each shape, Enter chooses it, the arrow keys move it, Delete removes it, and Escape lets it go.
+- The field "Text of the shape" changes the text of the chosen shape. A shape of a hidden layer is not in the picture. A shape of a locked layer does not change.
+- The picture follows `color-scheme`, and it works from 320 CSS pixels. A table of the shapes below the picture has the same data for a person who does not see it.
+- Each render has the span `board.render` and the two metrics `board.renders` and `board.render.duration`, through the input `telemetry`. A wrong row gives a warning to the input `logger`, and the board shows the problem. It does not throw.
+- The component puts its style sheet (`BOARD_CSS`) in its element. A page with a content security policy that refuses inline styles serves that text as a file.
+- `BOARD_SHAPE` is the shape `board` for the registry of shapes of splay. It has the arrays `layers` and `shapes`. The record accepts it.
+- The test `src/catalog.test.ts` goes over `BOARD_RECORDS`. It fails when a function `mount...` of the source has no record.
+
 ## License
 
 MIT
