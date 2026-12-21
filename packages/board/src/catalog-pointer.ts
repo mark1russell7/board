@@ -39,7 +39,7 @@ export interface Pinch {
 
 /** The part of the component that reacts to the pointers. */
 export interface PointerHost {
-  /** This function runs at each press, before a tap or a drag. */
+  /** This function gets each press, before a tap or a drag. */
   press(press: Press): void;
   tap(press: Press, at: Point): void;
   drag(press: Press): Drag;

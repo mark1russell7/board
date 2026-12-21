@@ -64,7 +64,7 @@ export interface BoardMount {
   destroy(): void;
 }
 
-/** The step of a key of the keyboard to move or resize a shape, and the step with the key Shift, in units of the board. */
+/** The step of a key that moves or resizes a shape, in units of the board. `big` is the step with the key Shift. */
 export const NUDGE = { step: 8, big: 40 } as const;
 
 /** The size of a new box and of a new note, in units of the board. */
@@ -122,7 +122,7 @@ interface Pointed {
   preventDefault?(): void;
 }
 
-/** The change of a gesture that is not a change of the board yet: a shape at a new place or size, or an arrow with a loose end. */
+/** The live state of a gesture, before it is a change of the board. It is a shape at a new place or size, or an arrow with a loose end. */
 type Ghost =
   | { readonly kind: "shape"; readonly start: BoardShape; readonly shape: BoardShape }
   | { readonly kind: "arrow"; readonly from: ArrowEnd; readonly to: ArrowEnd };
@@ -557,7 +557,7 @@ export function mountBoard(element: HTMLElement, input: BoardMountInput): BoardM
     lookAt({ ...now, x: now.x + step[0] * now.w * PAN_STEP, y: now.y + step[1] * now.h * PAN_STEP });
   };
 
-  /** This function runs the changes that a command makes from the board and the chosen shape. */
+  /** This function commits the changes that a command makes from the board and the chosen shape. */
   const change = (changes: (b: Board, shape: BoardShape) => readonly BoardChange[]): void => {
     const b = board();
     const shape = chosenShape();

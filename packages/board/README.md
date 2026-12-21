@@ -130,13 +130,38 @@ const mount = mountBoard(element, {
 
 - The props are `tools` (the tool bar: select, box, note, text and arrow), `readOnly` and `label`. The rows are one board document.
 - The event `change` has one typed `BoardChange`. The component keeps no copy of the document, so the store stays outside.
-- A person adds a shape with a tool and a click, or with the key Enter on the picture. Tab goes to each shape, Enter chooses it, the arrow keys move it, Delete removes it, and Escape lets it go.
-- The field "Text of the shape" changes the text of the chosen shape. A shape of a hidden layer is not in the picture. A shape of a locked layer does not change.
+- A drag gives one change at its end. A text, a color, a step in the order and a removal are typed changes too. The section below has the pointer and the keys.
+- A shape of a hidden layer is not in the picture. A shape of a locked layer does not change.
+- The board makes an undo from the inverse changes, so the host gets it as new changes. An undo does not remove a newer change of an other person to the same shape.
+- The view follows the shapes until a person changes the view or the board. The button Fit shows the full board again.
 - The picture follows `color-scheme`, and it works from 320 CSS pixels. A table of the shapes below the picture has the same data for a person who does not see it.
-- Each render has the span `board.render` and the two metrics `board.renders` and `board.render.duration`, through the input `telemetry`. A wrong row gives a warning to the input `logger`, and the board shows the problem. It does not throw.
+- Each render has the span `board.render` and the two metrics `board.renders` and `board.render.duration`, through the input `telemetry`. Each drag and each pinch has the span `board.gesture`, with its kind, its outcome and the count of its previews. A wrong row gives a warning to the input `logger`, and the board shows the problem. It does not throw.
+- A live preview of a drag and a new view give the metrics and no span, because they come many times in one second.
 - The component puts its style sheet (`BOARD_CSS`) in its element. A page with a content security policy that refuses inline styles serves that text as a file.
 - `BOARD_SHAPE` is the shape `board` for the registry of shapes of splay. It has the arrays `layers` and `shapes`. The record accepts it.
-- The test `src/catalog.test.ts` goes over `BOARD_RECORDS`. It fails when a function `mount...` of the source has no record.
+- The file `dist/catalog.js` imports `@mark1russell7/optional` and `@mark1russell7/rigor-generators`. A page with no bundler gives these two names in its import map.
+- The test `src/catalog.test.ts` checks `BOARD_RECORDS` with `checkRecord` and `checkRecordTests` of splay. It fails when a function `mount...` of the source has no record.
+
+### The pointer and the keys
+
+| Work | With a pointer | With the keys |
+| --- | --- | --- |
+| Choose a shape | Tap it | Tab, then Enter |
+| Move a shape | Drag it | The arrow keys, with Shift for a large step |
+| Resize a box or a note | Drag a corner | Alt and the arrow keys |
+| Edit the text in place | Tap the shape two times, or use the button "Edit text" | Enter on the chosen shape |
+| Save or cancel the text | Tap outside | Control and Enter, or Escape |
+| Add a shape | Choose a tool, then tap | Choose a tool, then Enter on the picture |
+| Draw an arrow | Drag from shape to shape, or tap the two shapes | Enter on the first shape, then on the second shape |
+| Color, order and removal | The buttons of the chosen shape | The same buttons, and Delete |
+| Order of the layers | The buttons of the list "Layers" | The same buttons |
+| Undo and redo | The buttons | Control and Z, Control and Shift and Z |
+| Zoom | The buttons, a pinch, or Control and the wheel | `+`, `-`, and `0` to fit |
+| Pan | Drag the background, or use the buttons | The arrow keys with no chosen shape |
+
+- Escape cancels a drag, and the board gives no change. A second finger cancels the drag and starts a pinch.
+- The wheel scrolls the page until the picture has the focus. Then it pans the board.
+- The drawing of a board that a person can change has `touch-action: none`. The bars and the table around it scroll the page as usual.
 
 ## License
 

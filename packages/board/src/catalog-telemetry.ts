@@ -1,5 +1,5 @@
 /**
- * The telemetry of the board component: one span and two metric points for each render, one span for each gesture, and the logger of the warnings.
+ * The telemetry of the board component: a span and two metric points for each render, a span for each gesture, and the logger.
  *
  * The types follow the type `MountInput` of the entry `/catalog` of `@mark1russell7/splay`: an OpenTelemetry tracer and meter fit them.
  * This module imports no package, so a page with no bundler loads it. With no tracer and no meter, a render records nothing.

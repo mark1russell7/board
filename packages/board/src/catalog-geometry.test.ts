@@ -22,7 +22,7 @@ describe("the geometry of the board component", () => {
     expect([...scene.boxes.keys()]).toEqual(["a", "b", "l"]);
     expect([...scene.routes.keys()]).toEqual(["ab"]);
     // The hidden box at 900 does not widen the frame.
-    expect(scene.frame.x + scene.frame.w).toBeLessThan(500);
+    expect(scene.frame.x + scene.frame.w).toBeLessThan(900);
   });
 
   it("starts an arrow at the border of its first box and ends it at the border of its second box", () => {

@@ -60,6 +60,8 @@ removeShapes: dist/document.chunk.d.ts#removeShapes
 ## ./catalog (dist/catalog.d.ts): names
 
 BOARD_CSS: dist/catalog.d.ts#BOARD_CSS
+BOARD_GESTURE_ATTRIBUTES: dist/catalog.d.ts#BOARD_GESTURE_ATTRIBUTES
+BOARD_GESTURE_SPAN: dist/catalog.d.ts#BOARD_GESTURE_SPAN
 BOARD_LOG_ATTRIBUTES: dist/catalog.d.ts#BOARD_LOG_ATTRIBUTES
 BOARD_METRICS: dist/catalog.d.ts#BOARD_METRICS
 BOARD_RECORD: dist/catalog.d.ts#BOARD_RECORD
@@ -73,6 +75,7 @@ BOARD_TOOLS: dist/catalog.d.ts#BOARD_TOOLS
 type BoardAttributes: dist/catalog.d.ts#BoardAttributes
 type BoardChanged: dist/catalog.d.ts#BoardChanged
 type BoardComponentRecord: dist/catalog.d.ts#BoardComponentRecord
+type BoardGesture: dist/catalog.d.ts#BoardGesture
 type BoardLogger: dist/catalog.d.ts#BoardLogger
 type BoardMeter: dist/catalog.d.ts#BoardMeter
 type BoardMount: dist/catalog.d.ts#BoardMount
@@ -146,6 +149,16 @@ declare function linksBetween(catalogs: readonly BlockCatalog[], from: string | 
 ### dist/catalog.d.ts#BOARD_CSS
 export declare const BOARD_CSS: string;
 
+### dist/catalog.d.ts#BOARD_GESTURE_ATTRIBUTES
+export declare const BOARD_GESTURE_ATTRIBUTES: {
+  readonly kind: "board.gesture.kind";
+  readonly outcome: "board.gesture.outcome";
+  readonly previews: "board.gesture.previews";
+};
+
+### dist/catalog.d.ts#BOARD_GESTURE_SPAN
+export declare const BOARD_GESTURE_SPAN = "board.gesture";
+
 ### dist/catalog.d.ts#BOARD_LOG_ATTRIBUTES
 export declare const BOARD_LOG_ATTRIBUTES: {
   readonly path: "board.problem.path";
@@ -165,7 +178,7 @@ export declare const BOARD_RECORD: {
   readonly kind: "diagram";
   readonly places: readonly ["page"];
   readonly title: "Drawing board";
-  readonly hint: "Shapes, arrows, text and sticky notes in layers. A person adds and moves shapes, and the board gives each change as an event.";
+  readonly hint: "Shapes, arrows, text and sticky notes in layers. A person draws, moves and edits shapes with a pointer or keys, and the board gives each change as an event.";
   readonly icon: readonly ["M4 5h16v14H4z", "M8 9h5v4H8z", "M13 11h4", "M15 8l2 3-2 3"];
   readonly layer: "diagram";
   readonly order: 50;
@@ -192,7 +205,7 @@ export declare const BOARD_RECORD: {
       };
       readonly readOnly: {
         readonly type: "boolean";
-        readonly description: "With true, the board has no tool bar, and a person cannot change it.";
+        readonly description: "With true, the board has no tool bar, and a person can only look at it, zoom and pan.";
       };
     };
   };
@@ -215,7 +228,7 @@ export declare const BOARD_RECORD: {
         };
       };
     };
-    readonly says: "A person made one change of the board: they added, moved, changed or removed a shape.";
+    readonly says: "A person made one change of the board: they added, moved, changed or removed a shape, or changed the order. An undo and a redo are changes too.";
   }];
   readonly module: {
     readonly href: "/shared/board/catalog.js";
@@ -370,12 +383,19 @@ export declare const BOARD_RECORD: {
           readonly name: "Main";
         }];
         readonly shapes: readonly [{
-          readonly id: "a";
           readonly layer: "main";
-          readonly kind: "circle";
+          readonly kind: "note";
+          readonly rect: {
+            readonly x: 0;
+            readonly y: 0;
+            readonly w: 40;
+            readonly h: 40;
+          };
+          readonly color: "pink";
+          readonly text: "No id";
         }];
       };
-      readonly field: "/rows/shapes/0/kind";
+      readonly field: "/rows/shapes/0/id";
     }, {
       readonly props: {};
       readonly rows: {
@@ -527,6 +547,9 @@ interface BoardChanged {
 ### dist/catalog.d.ts#BoardComponentRecord
 type BoardComponentRecord = typeof BOARD_RECORD;
 
+### dist/catalog.d.ts#BoardGesture
+type BoardGesture = "move" | "resize" | "arrow" | "place" | "pan" | "pinch";
+
 ### dist/catalog.d.ts#BoardLogger
 interface BoardLogger {
   warn(message: string, attributes: Readonly<Record<string, string>>): void;
@@ -565,7 +588,7 @@ interface BoardProps {
 type BoardRender = (cause: BoardRenderCause, run: () => BoardRenderFacts) => void;
 
 ### dist/catalog.d.ts#BoardRenderCause
-type BoardRenderCause = "create" | "data" | "props" | "select";
+type BoardRenderCause = "create" | "data" | "props" | "select" | "preview" | "view";
 
 ### dist/catalog.d.ts#BoardRenderFacts
 interface BoardRenderFacts {
