@@ -88,6 +88,7 @@ const next = applyChanges(before, changes);
 - A change names shapes by their ids. Thus the changes of an old version can apply to a newer version.
 - A change that does not fit gives a problem, for example the removal of a shape that does not exist.
 - A proposal is a set of changes against a version. A person keeps or drops each change, and `applyChanges` applies the kept changes.
+- `readChanges(value)` gives a clean list of changes from an unknown value, or the problems of each bad change. A host starts it before `applyChanges`.
 - `changeText(change, before)` gives the words of a change, for example `moved a box`.
 - `removeShapes(board, ids)` also removes each arrow that has one of the shapes as an end.
 
@@ -104,7 +105,7 @@ const decision = decide(boardChanges, head, proposal, [0, 2]);
 ```
 
 - `boardChanges.empty()` gives the board before version 1. Its title is `EMPTY_BOARD_TITLE`, and the changes of version 1 give the real title.
-- `isBoardChange(value)` tells if a value has the form of a change. `applyChanges` and `readBoard` check the shapes and the layers.
+- `isBoardChange(value)` tells if a value has the form of a change. `readChanges` also checks the shapes and the layers.
 - The package does not import coeval. The object has the form of the type `ChangeAlgebra` of that entry.
 
 ## The board as a catalog component

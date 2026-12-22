@@ -9,25 +9,13 @@
 import { err, ok, type Result } from "@mark1russell7/optional";
 import { isRecord } from "@mark1russell7/optional/read";
 import { canonicalJson } from "@mark1russell7/rigor-generators";
-import { emptyBoard, type Board, type BoardLayer, type BoardProblem, type BoardShape } from "./document.ts";
+import type { BoardChange } from "./change.ts";
+import { emptyBoard, type Board, type BoardProblem, type BoardShape } from "./document.ts";
 import { linkProblems, problemText, readBoard } from "./read.ts";
 
-/** A change of a board. */
-export type BoardChange =
-  /** A new shape at the place `index` of the paint order. */
-  | { readonly op: "add"; readonly shape: BoardShape; readonly index: number }
-  /** The removal of a shape. */
-  | { readonly op: "remove"; readonly id: string }
-  /** A new value of a shape, with the same id. */
-  | { readonly op: "update"; readonly shape: BoardShape }
-  /** A new paint order. A shape that `ids` does not name keeps its order, after the named shapes. */
-  | { readonly op: "order"; readonly ids: readonly string[] }
-  /** A new title. */
-  | { readonly op: "title"; readonly title: string }
-  /** New layers. */
-  | { readonly op: "layers"; readonly layers: readonly BoardLayer[] };
-
 const same = (a: unknown, b: unknown): boolean => canonicalJson(a) === canonicalJson(b);
+
+export { BOARD_CHANGE_OPS, type BoardChange } from "./change.ts";
 
 /** This function gives the changes from the board `a` to the board `b`: title, layers, removals, updates, additions, then the order. */
 export function diffBoards(a: Board, b: Board): readonly BoardChange[] {
@@ -118,12 +106,9 @@ export function changeText(change: BoardChange, before: Board): string {
   }
 }
 
-/** The ops of a board change, in a fixed order. */
-export const BOARD_CHANGE_OPS: readonly BoardChange["op"][] = ["add", "remove", "update", "order", "title", "layers"];
-
 /**
  * This function tells if a value has the form of a board change: a record with a known `op` and the fields of that op.
- * It does not check a shape or a layer. `applyChanges` and `readBoard` check them.
+ * It does not check a shape or a layer. `readChanges` checks them, and it gives the problems of each bad change.
  */
 export function isBoardChange(value: unknown): value is BoardChange {
   if (!isRecord(value)) return false;
