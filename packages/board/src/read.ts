@@ -5,6 +5,7 @@
  * - A text keeps its spaces and its line breaks. A title has no space at its two ends.
  * - The checks of the whole board: unique ids, a known layer for each shape, and a known shape for each arrow end.
  * - An arrow end cannot be an arrow.
+ * - `readChanges` reads a list of changes with the same rules for each shape and each layer.
  * - With catalogs, the checks also cover the blocks and the links (`blockProblems`). Without catalogs, a kind id has only a check of its form.
  */
 
@@ -12,6 +13,7 @@ import { err, ok, type Result } from "@mark1russell7/optional";
 import { isRecord, type Fields } from "@mark1russell7/optional/read";
 import type { Point, Rect } from "@mark1russell7/layout-contract";
 import { blockProblems, KIND_ID, type BlockCatalog } from "./blocks.ts";
+import { BOARD_CHANGE_OPS, type BoardChange } from "./change.ts";
 import {
   ARROW_HEADS, BOARD_FORMAT, BOARD_ID, BOARD_LIMITS, BOX_OUTLINES, NOTE_COLORS, TEXT_SIZES,
   type ArrowEnd, type Board, type BoardLayer, type BoardProblem, type BoardShape,
@@ -40,10 +42,20 @@ function textField(f: Fields, key: string, path: Path, out: Problems, max: numbe
   return value;
 }
 
+const ID_PROBLEM = "is not an id: 1 to 40 letters, digits, - or _";
+
 function idField(f: Fields, key: string, path: Path, out: Problems): string | undefined {
-  const value = f[key];
-  if (typeof value !== "string" || !BOARD_ID.test(value)) return out.add([...path, key], "is not an id: 1 to 40 letters, digits, - or _");
-  return value;
+  return idOf(f[key], [...path, key], out);
+}
+
+function idOf(value: unknown, path: Path, out: Problems): string | undefined {
+  return typeof value === "string" && BOARD_ID.test(value) ? value : out.add(path, ID_PROBLEM);
+}
+
+/** This function reads a title: a text with no space at its two ends, and not empty. */
+function titleField(f: Fields, path: Path, out: Problems): string | undefined {
+  const title = textField(f, "title", path, out, BOARD_LIMITS.title, true)?.trim();
+  return title === "" ? out.add([...path, "title"], "is empty") : title;
 }
 
 function kindField(f: Fields, key: string, path: Path, out: Problems): string | undefined {
@@ -204,8 +216,7 @@ export function readBoard(value: unknown, options: ReadBoardOptions = {}): Resul
   const f = fieldsOf(value, [], out);
   if (!f) return err(out.list);
   if (f["format"] !== BOARD_FORMAT) out.add(["format"], `is not ${BOARD_FORMAT}`);
-  const title = textField(f, "title", [], out, BOARD_LIMITS.title, true)?.trim();
-  if (title === "") out.add(["title"], "is empty");
+  const title = titleField(f, [], out);
   const layers = listOf(f["layers"], ["layers"], out, BOARD_LIMITS.layers, layerOf);
   const shapes = listOf(f["shapes"], ["shapes"], out, BOARD_LIMITS.shapes, shapeOf);
   if (out.list.length > 0 || title === undefined) return err(out.list);
@@ -214,6 +225,62 @@ export function readBoard(value: unknown, options: ReadBoardOptions = {}): Resul
   if (links.length > 0) return err(links);
   const blocks = options.catalogs ? blockProblems(board, options.catalogs) : [];
   return blocks.length > 0 ? err(blocks.slice(0, PROBLEMS_MAX)) : ok(board);
+}
+
+/** The most changes that `readChanges` reads without the option `max`. The changes between two full boards are not more. */
+export const CHANGES_MAX: number = 2 * BOARD_LIMITS.shapes + 3;
+
+/** The options of `readChanges`. */
+export interface ReadChangesOptions {
+  /** The most changes in the list. The default is `CHANGES_MAX`. */
+  readonly max?: number | undefined;
+}
+
+function changeOf(value: unknown, path: Path, out: Problems): BoardChange | undefined {
+  const f = fieldsOf(value, path, out);
+  if (!f) return undefined;
+  const op = oneOf(f, "op", BOARD_CHANGE_OPS, path, out);
+  switch (op) {
+    case undefined:
+      return undefined;
+    case "add": {
+      const shape = shapeOf(f["shape"], [...path, "shape"], out);
+      const index = f["index"];
+      if (typeof index !== "number" || !Number.isSafeInteger(index) || index < 0) return out.add([...path, "index"], "is not a whole number from 0");
+      return shape && { op, shape, index };
+    }
+    case "update": {
+      const shape = shapeOf(f["shape"], [...path, "shape"], out);
+      return shape && { op, shape };
+    }
+    case "remove": {
+      const id = idField(f, "id", path, out);
+      return id === undefined ? undefined : { op, id };
+    }
+    case "order": {
+      const ids = listOf(f["ids"], [...path, "ids"], out, BOARD_LIMITS.shapes, idOf);
+      return { op, ids };
+    }
+    case "title": {
+      const title = titleField(f, path, out);
+      return title === undefined ? undefined : { op, title };
+    }
+    case "layers":
+      return { op, layers: listOf(f["layers"], [...path, "layers"], out, BOARD_LIMITS.layers, layerOf) };
+  }
+}
+
+/**
+ * This function gives a clean list of changes from an unknown value, or the problems of each bad change.
+ *
+ * - The path of a problem starts with `changes` and the place of the change, for example `changes[2].shape.rect.w`.
+ * - A shape and a layer have the rules of `readBoard`. An unknown field goes, and a missing optional field gets its default.
+ * - It does not know the board. `applyChanges` finds a change that does not fit its board.
+ */
+export function readChanges(value: unknown, options: ReadChangesOptions = {}): Result<readonly BoardChange[], readonly BoardProblem[]> {
+  const out = new Problems();
+  const changes = listOf(value, ["changes"], out, options.max ?? CHANGES_MAX, changeOf);
+  return out.list.length > 0 ? err(out.list) : ok(changes);
 }
 
 /** This function gives the words of a problem, for example `shapes[3].rect.w is not a finite number`. */

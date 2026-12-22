@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  BOARD_CHANGE_OPS, BOARD_LIMITS, EMPTY_BOARD_TITLE, applyChanges, arrowsOf, boardChanges, changeText, diffBoards, emptyBoard, isBoardChange, linkProblems,
-  problemText, readBoard, removeShapes,
+  BOARD_CHANGE_OPS, BOARD_LIMITS, CHANGES_MAX, EMPTY_BOARD_TITLE, applyChanges, arrowsOf, boardChanges, changeText, diffBoards, emptyBoard, isBoardChange, linkProblems,
+  problemText, readBoard, readChanges, removeShapes,
   type Board, type BoardShape,
 } from "./index.ts";
 
@@ -121,6 +121,71 @@ describe("diffBoards and applyChanges", () => {
   it("puts the shapes that an order does not name after the named shapes", () => {
     const r = applyChanges(boardOf(box("a"), box("b"), box("c")), [{ op: "order", ids: ["c", "a"] }]);
     expect(okValue(r).shapes.map((s) => s.id)).toEqual(["c", "a", "b"]);
+  });
+});
+
+describe("readChanges", () => {
+  const a = boardOf(box("a"), box("b"), note("n"), arrow("x", "a", "b"));
+  const words = (value: unknown, max?: number): string[] => {
+    const r = readChanges(value, { max });
+    return r.tag === "err" ? r.error.map(problemText) : [];
+  };
+
+  it("gives the same changes for each op of a change", () => {
+    const b: Board = { ...a, title: "Plan 2", layers: [...a.layers, { id: "claude", name: "Claude", hidden: true }], shapes: [note("n"), box("b", 50, 50), box("c"), box("a")] };
+    const changes = diffBoards(a, b);
+    expect(new Set(changes.map((c) => c.op))).toEqual(new Set(BOARD_CHANGE_OPS));
+    const read = okValue(readChanges(JSON.parse(JSON.stringify(changes))));
+    expect(read).toEqual(changes);
+    expect(okValue(applyChanges(a, read))).toEqual(b);
+    expect(okValue(readChanges([]))).toEqual([]);
+  });
+
+  it("drops unknown fields, fills the defaults and trims a title", () => {
+    const shape = { id: "n", layer: "main", kind: "note", rect: { x: 0, y: 0, w: 50, h: 50 }, extra: 1 };
+    expect(okValue(readChanges([{ op: "add", shape, index: 0, extra: 1 }, { op: "title", title: " Plan " }]))).toEqual([
+      { op: "add", shape: { id: "n", layer: "main", kind: "note", rect: { x: 0, y: 0, w: 50, h: 50 }, color: "yellow", text: "" }, index: 0 },
+      { op: "title", title: "Plan" },
+    ]);
+  });
+
+  it("gives the path and the problem of each bad change, and not only of the first one", () => {
+    expect(words([
+      { op: "remove", id: "a" },
+      null,
+      { op: "move", id: "a" },
+      { op: "add", shape: { ...box("c"), rect: { x: 0, y: 0, w: 1, h: 9 } }, index: -1 },
+      { op: "update" },
+      { op: "remove", id: "a b" },
+      { op: "order", ids: ["a", 1] },
+      { op: "order" },
+      { op: "title", title: " " },
+      { op: "layers", layers: [{ id: "main" }] },
+    ])).toEqual([
+      "changes[1] is not a record",
+      "changes[2].op is not one of add, remove, update, order, title, layers",
+      "changes[3].shape.rect.w is not from 4 to 100000",
+      "changes[3].index is not a whole number from 0",
+      "changes[4].shape is not a record",
+      "changes[5].id is not an id: 1 to 40 letters, digits, - or _",
+      "changes[6].ids[1] is not an id: 1 to 40 letters, digits, - or _",
+      "changes[7].ids is not a list",
+      "changes[8].title is empty",
+      "changes[9].layers[0].name is missing",
+    ]);
+  });
+
+  it("refuses a value that is not a list, and a list over the limit", () => {
+    expect(words({ op: "remove", id: "a" })).toEqual(["changes is not a list"]);
+    const two = [{ op: "remove", id: "a" }, { op: "remove", id: "b" }];
+    expect(words(two, 1)).toEqual(["changes has more than 1 items"]);
+    expect(words(two, 2)).toEqual([]);
+    expect(CHANGES_MAX).toBeGreaterThan(2 * BOARD_LIMITS.shapes);
+  });
+
+  it("reads each change that isBoardChange refuses as a problem", () => {
+    const bad: unknown[] = [null, "add", [], {}, { op: "add", shape: box("a") }, { op: "add", shape: box("a"), index: 1.5 }, { op: "remove", id: 3 }, { op: "title" }, { op: "layers", layers: {} }];
+    for (const value of bad) expect(words([value]).length, JSON.stringify(value)).toBeGreaterThan(0);
   });
 });
 

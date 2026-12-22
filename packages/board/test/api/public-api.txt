@@ -18,13 +18,14 @@ BOX_OUTLINES: dist/document.chunk.d.ts#BOX_OUTLINES
 BlockCatalog: dist/blocks.chunk.d.ts#BlockCatalog
 BlockKind: dist/blocks.chunk.d.ts#BlockKind
 Board: dist/document.chunk.d.ts#Board
-BoardChange: dist/changes.chunk.d.ts#BoardChange
+type BoardChange: dist/changes.chunk.d.ts#BoardChange
 BoardChanges: dist/changes.chunk.d.ts#BoardChanges
 BoardLayer: dist/document.chunk.d.ts#BoardLayer
 BoardProblem: dist/document.chunk.d.ts#BoardProblem
 BoardShape: dist/document.chunk.d.ts#BoardShape
 BoxOutline: dist/document.chunk.d.ts#BoxOutline
 BoxShape: dist/document.chunk.d.ts#BoxShape
+CHANGES_MAX: dist/index.d.ts#CHANGES_MAX
 EMPTY_BOARD_TITLE: dist/changes.chunk.d.ts#EMPTY_BOARD_TITLE
 FIRST_LAYER: dist/document.chunk.d.ts#FIRST_LAYER
 KIND_ID: dist/blocks.chunk.d.ts#KIND_ID
@@ -34,6 +35,7 @@ NoteColor: dist/document.chunk.d.ts#NoteColor
 NoteShape: dist/document.chunk.d.ts#NoteShape
 PROBLEMS_MAX: dist/index.d.ts#PROBLEMS_MAX
 ReadBoardOptions: dist/index.d.ts#ReadBoardOptions
+ReadChangesOptions: dist/index.d.ts#ReadChangesOptions
 SHAPE_KINDS: dist/document.chunk.d.ts#SHAPE_KINDS
 ShapeKind: dist/document.chunk.d.ts#ShapeKind
 TEXT_SIZES: dist/document.chunk.d.ts#TEXT_SIZES
@@ -55,6 +57,7 @@ linkProblems: dist/index.d.ts#linkProblems
 linksBetween: dist/blocks.chunk.d.ts#linksBetween
 problemText: dist/index.d.ts#problemText
 readBoard: dist/index.d.ts#readBoard
+readChanges: dist/index.d.ts#readChanges
 removeShapes: dist/document.chunk.d.ts#removeShapes
 
 ## ./catalog (dist/catalog.d.ts): names
@@ -821,12 +824,20 @@ declare function isShapeEnd(end: ArrowEnd): end is {
 ### dist/document.chunk.d.ts#removeShapes
 declare function removeShapes(board: Board, ids: readonly string[]): Board;
 
+### dist/index.d.ts#CHANGES_MAX
+export declare const CHANGES_MAX: number;
+
 ### dist/index.d.ts#PROBLEMS_MAX
 export declare const PROBLEMS_MAX = 20;
 
 ### dist/index.d.ts#ReadBoardOptions
 export interface ReadBoardOptions {
   readonly catalogs?: readonly BlockCatalog[] | undefined;
+}
+
+### dist/index.d.ts#ReadChangesOptions
+export interface ReadChangesOptions {
+  readonly max?: number | undefined;
 }
 
 ### dist/index.d.ts#linkProblems
@@ -837,6 +848,9 @@ export declare function problemText(p: BoardProblem): string;
 
 ### dist/index.d.ts#readBoard
 export declare function readBoard(value: unknown, options?: ReadBoardOptions): Result<Board, readonly BoardProblem[]>;
+
+### dist/index.d.ts#readChanges
+export declare function readChanges(value: unknown, options?: ReadChangesOptions): Result<readonly BoardChange[], readonly BoardProblem[]>;
 
 ### dist/systems.d.ts#SYSTEMS
 export declare const SYSTEMS: BlockCatalog;
