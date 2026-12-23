@@ -7,6 +7,7 @@
  * - An arrow end cannot be an arrow.
  * - `readChanges` reads a list of changes with the same rules for each shape and each layer.
  * - With catalogs, the checks also cover the blocks and the links (`blockProblems`). Without catalogs, a kind id has only a check of its form.
+ * - With the option `files`, the check of the host also covers the file references (`fileProblems`). Without it, a file has only a check of its form.
  */
 
 import { err, ok, type Result } from "@mark1russell7/optional";
@@ -14,9 +15,10 @@ import { isRecord, type Fields } from "@mark1russell7/optional/read";
 import type { Point, Rect } from "@mark1russell7/layout-contract";
 import { blockProblems, KIND_ID, type BlockCatalog } from "./blocks.ts";
 import { BOARD_CHANGE_OPS, type BoardChange } from "./change.ts";
+import { fileProblems, type FileCheck } from "./files.ts";
 import {
-  ARROW_HEADS, BOARD_FORMAT, BOARD_ID, BOARD_LIMITS, BOX_OUTLINES, NOTE_COLORS, TEXT_SIZES,
-  type ArrowEnd, type Board, type BoardLayer, type BoardProblem, type BoardShape,
+  ARROW_HEADS, BOARD_FORMAT, BOARD_ID, BOARD_LIMITS, BOX_OUTLINES, FILE_ID, NOTE_COLORS, SHAPE_KINDS, TEXT_SIZES,
+  type ArrowEnd, type Board, type BoardFile, type BoardLayer, type BoardProblem, type BoardShape,
 } from "./document.ts";
 
 /** The most problems that `readBoard` gives. A board with more problems gives the first ones. */
@@ -112,6 +114,16 @@ function endOf(value: unknown, path: Path, out: Problems): ArrowEnd | undefined 
   return at ? { at } : undefined;
 }
 
+function fileOf(value: unknown, path: Path, out: Problems): BoardFile | undefined {
+  const f = fieldsOf(value, path, out);
+  if (!f) return undefined;
+  const id = f["$file"];
+  const type = textField(f, "type", path, out, BOARD_LIMITS.fileText, false);
+  const name = textField(f, "name", path, out, BOARD_LIMITS.fileText, false);
+  if (typeof id !== "string" || !FILE_ID.test(id)) return out.add([...path, "$file"], "is not the id of a file: a SHA-256 in 64 lowercase hex characters");
+  return { $file: id, ...(type ? { type } : {}), ...(name ? { name } : {}) };
+}
+
 function layerOf(value: unknown, path: Path, out: Problems): BoardLayer | undefined {
   const f = fieldsOf(value, path, out);
   if (!f) return undefined;
@@ -126,7 +138,7 @@ function shapeOf(value: unknown, path: Path, out: Problems): BoardShape | undefi
   if (!f) return undefined;
   const id = idField(f, "id", path, out);
   const layer = idField(f, "layer", path, out);
-  const kind = oneOf(f, "kind", ["box", "note", "text", "arrow"] as const, path, out);
+  const kind = oneOf(f, "kind", SHAPE_KINDS, path, out);
   if (id === undefined || layer === undefined || kind === undefined) return undefined;
   const max = BOARD_LIMITS.text;
   switch (kind) {
@@ -160,6 +172,13 @@ function shapeOf(value: unknown, path: Path, out: Problems): BoardShape | undefi
       const link = kindField(f, "link", path, out);
       if (!from || !to || !head) return undefined;
       return { id, layer, kind, from, to, head, ...(text ? { text } : {}), ...(link ? { link } : {}) };
+    }
+    case "image": {
+      const rect = rectOf(f["rect"], [...path, "rect"], out);
+      const file = fileOf(f["file"], [...path, "file"], out);
+      const text = textField(f, "text", path, out, max, false);
+      if (!rect || !file) return undefined;
+      return { id, layer, kind, rect, file, ...(text ? { text } : {}) };
     }
   }
 }
@@ -208,6 +227,8 @@ export function linkProblems(board: Board): readonly BoardProblem[] {
 export interface ReadBoardOptions {
   /** The catalogs of the blocks that the host knows. With them, the reader refuses an unknown kind and a link that its kind does not permit. */
   readonly catalogs?: readonly BlockCatalog[] | undefined;
+  /** The check of the file references, for example `findMediaRefs` of `@procedures/media`. With it, a board has the same check as each other document type. */
+  readonly files?: FileCheck | undefined;
 }
 
 /** This function gives a clean board from an unknown value, or the problems of the value. */
@@ -224,7 +245,8 @@ export function readBoard(value: unknown, options: ReadBoardOptions = {}): Resul
   const links = linkProblems(board);
   if (links.length > 0) return err(links);
   const blocks = options.catalogs ? blockProblems(board, options.catalogs) : [];
-  return blocks.length > 0 ? err(blocks.slice(0, PROBLEMS_MAX)) : ok(board);
+  const problems = options.files ? [...blocks, ...fileProblems(board, options.files)] : blocks;
+  return problems.length > 0 ? err(problems.slice(0, PROBLEMS_MAX)) : ok(board);
 }
 
 /** The most changes that `readChanges` reads without the option `max`. The changes between two full boards are not more. */

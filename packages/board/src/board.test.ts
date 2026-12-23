@@ -40,7 +40,7 @@ describe("readBoard", () => {
     expect(problemsOf({ ...boardOf(), title: " " })).toEqual(["title is empty"]);
     expect(problemsOf(boardOf({ ...box("a"), rect: { x: 0, y: Number.NaN, w: 2, h: 10 } } as BoardShape))).toEqual(["shapes[0].rect.y is not a finite number", "shapes[0].rect.w is not from 4 to 100000"]);
     expect(problemsOf(boardOf({ ...box("a"), id: "a b" } as BoardShape))).toEqual(["shapes[0].id is not an id: 1 to 40 letters, digits, - or _"]);
-    expect(problemsOf(boardOf({ ...box("a"), kind: "circle" } as unknown as BoardShape))).toEqual(["shapes[0].kind is not one of box, note, text, arrow"]);
+    expect(problemsOf(boardOf({ ...box("a"), kind: "circle" } as unknown as BoardShape))).toEqual(["shapes[0].kind is not one of box, note, text, arrow, image"]);
     expect(problemsOf(boardOf({ ...arrow("x", "a", "b"), from: { shape: "a", at: { x: 0, y: 0 } } } as BoardShape))).toEqual(["shapes[0].from has a shape and a point: give one of them"]);
   });
 

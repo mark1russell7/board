@@ -1,6 +1,6 @@
 # @mark1russell7/board
 
-A drawing board as data. A board has shapes, arrows, text, sticky notes and layers. This package has the reader and the checks of a board, and the changes between two versions of a board.
+A drawing board as data. A board has shapes, arrows, text, sticky notes, images and layers. This package has the reader and the checks of a board, and the changes between two versions of a board.
 
 The core names no topic and has no store. A host keeps the versions of a board and sends them to its store.
 
@@ -42,6 +42,35 @@ const read = readBoard(JSON.parse(JSON.stringify(board)));
 - `linkProblems(board)` finds repeated ids, unknown layers and bad arrow ends.
 - `problemText(problem)` gives the words of a problem, for example `shapes[0].rect.w is not from 4 to 100000`.
 - `BOARD_LIMITS` has the limits: the count of shapes and layers, the length of a text, and the range of a coordinate.
+
+## Images and stored files
+
+An image shape holds a stored file as a reference value. It is the reference of `@procedures/media`, and the board holds no byte of the file.
+
+```ts
+import { findMediaRefs } from "@procedures/media";
+import { emptyBoard, readBoard } from "@mark1russell7/board";
+
+const trip = {
+  ...emptyBoard("Trip"),
+  shapes: [
+    {
+      id: "map", layer: "main", kind: "image", rect: { x: 0, y: 0, w: 320, h: 200 }, text: "The map of the trip",
+      file: { $file: "<the SHA-256 of the bytes>", type: "image/png", name: "map.png" },
+    },
+  ],
+};
+
+const read = readBoard(trip, { files: findMediaRefs });
+```
+
+- The option `files` is the check of the references. With `findMediaRefs`, a board has the same check as each other document type.
+- Without `files`, `readBoard` examines only the form of the reference. `fileProblems(board, check)` gives the same problems for a board.
+- The path of a reference is the JSON Pointer `/shapes/<n>/file`. A host gives the board as a holder of `createMediaModule`, and `media.ref.read` reads the file through the board. Thus a person who cannot read the board gets no file from it.
+- Two documents that hold one file name one stored copy.
+- The field `text` has the words of the image for a person who does not see it.
+- A person moves, resizes and removes an image as a box. A host adds an image with the change `add`, after it stored the file.
+- `mountBoard` takes the input `fileUrl(file, path)`: the address of the picture. While it gives `undefined`, the board shows a frame with the words of the image.
 
 ## Blocks and links
 
@@ -149,7 +178,7 @@ const mount = mountBoard(element, {
 | --- | --- | --- |
 | Choose a shape | Tap it | Tab, then Enter |
 | Move a shape | Drag it | The arrow keys, with Shift for a large step |
-| Resize a box or a note | Drag a corner | Alt and the arrow keys |
+| Resize a box, a note or an image | Drag a corner | Alt and the arrow keys |
 | Edit the text in place | Tap the shape two times, or use the button "Edit text" | Enter on the chosen shape |
 | Save or cancel the text | Tap outside | Control and Enter, or Escape |
 | Add a shape | Choose a tool, then tap | Choose a tool, then Enter on the picture |
