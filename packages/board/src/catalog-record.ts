@@ -28,7 +28,7 @@ export const BOARD_SHAPE = {
       fields: [
         { name: "id", kind: "key", role: "id", description: "The id of the shape." },
         { name: "layer", kind: "key", role: "ref", refers: { part: "layers" }, description: "The id of the layer of the shape." },
-        { name: "kind", kind: "text", role: "dimension", description: "The kind of the shape: box, note, text or arrow." },
+        { name: "kind", kind: "text", role: "dimension", description: "The kind of the shape: box, note, text, arrow or image." },
       ],
     },
   ],
@@ -37,11 +37,11 @@ export const BOARD_SHAPE = {
 /** The component record of the drawing board. */
 export const BOARD_RECORD = {
   id: "diagram.board",
-  version: "1.0.0",
+  version: "1.1.0",
   kind: "diagram",
   places: ["page"],
   title: "Drawing board",
-  hint: "Shapes, arrows, text and sticky notes in layers. A person draws, moves and edits shapes with a pointer or keys, and the board gives each change as an event.",
+  hint: "Shapes, arrows, text, sticky notes and images in layers. A person draws, moves and edits shapes with a pointer or keys, and the board gives each change as an event.",
   icon: ["M4 5h16v14H4z", "M8 9h5v4H8z", "M13 11h4", "M15 8l2 3-2 3"],
   layer: "diagram",
   order: 50,

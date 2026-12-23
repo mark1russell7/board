@@ -38,6 +38,7 @@ export function boxOf(shape: BoardShape): Rect | undefined {
   switch (shape.kind) {
     case "box":
     case "note":
+    case "image":
       return shape.rect;
     case "text":
       return textBox(shape);

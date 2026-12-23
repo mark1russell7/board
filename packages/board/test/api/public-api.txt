@@ -20,6 +20,7 @@ BlockKind: dist/blocks.chunk.d.ts#BlockKind
 Board: dist/document.chunk.d.ts#Board
 type BoardChange: dist/changes.chunk.d.ts#BoardChange
 BoardChanges: dist/changes.chunk.d.ts#BoardChanges
+BoardFile: dist/document.chunk.d.ts#BoardFile
 BoardLayer: dist/document.chunk.d.ts#BoardLayer
 BoardProblem: dist/document.chunk.d.ts#BoardProblem
 BoardShape: dist/document.chunk.d.ts#BoardShape
@@ -27,7 +28,11 @@ BoxOutline: dist/document.chunk.d.ts#BoxOutline
 BoxShape: dist/document.chunk.d.ts#BoxShape
 CHANGES_MAX: dist/index.d.ts#CHANGES_MAX
 EMPTY_BOARD_TITLE: dist/changes.chunk.d.ts#EMPTY_BOARD_TITLE
+FILE_ID: dist/document.chunk.d.ts#FILE_ID
 FIRST_LAYER: dist/document.chunk.d.ts#FIRST_LAYER
+FileCheck: dist/index.d.ts#FileCheck
+FileIssue: dist/index.d.ts#FileIssue
+ImageShape: dist/document.chunk.d.ts#ImageShape
 KIND_ID: dist/blocks.chunk.d.ts#KIND_ID
 LinkKind: dist/blocks.chunk.d.ts#LinkKind
 NOTE_COLORS: dist/document.chunk.d.ts#NOTE_COLORS
@@ -49,6 +54,7 @@ boardChanges: dist/changes.chunk.d.ts#boardChanges
 changeText: dist/changes.chunk.d.ts#changeText
 diffBoards: dist/changes.chunk.d.ts#diffBoards
 emptyBoard: dist/document.chunk.d.ts#emptyBoard
+fileProblems: dist/index.d.ts#fileProblems
 isBlock: dist/blocks.chunk.d.ts#isBlock
 isBoardChange: dist/changes.chunk.d.ts#isBoardChange
 isShapeEnd: dist/document.chunk.d.ts#isShapeEnd
@@ -177,11 +183,11 @@ export declare const BOARD_METRICS: {
 ### dist/catalog.d.ts#BOARD_RECORD
 export declare const BOARD_RECORD: {
   readonly id: "diagram.board";
-  readonly version: "1.0.0";
+  readonly version: "1.1.0";
   readonly kind: "diagram";
   readonly places: readonly ["page"];
   readonly title: "Drawing board";
-  readonly hint: "Shapes, arrows, text and sticky notes in layers. A person draws, moves and edits shapes with a pointer or keys, and the board gives each change as an event.";
+  readonly hint: "Shapes, arrows, text, sticky notes and images in layers. A person draws, moves and edits shapes with a pointer or keys, and the board gives each change as an event.";
   readonly icon: readonly ["M4 5h16v14H4z", "M8 9h5v4H8z", "M13 11h4", "M15 8l2 3-2 3"];
   readonly layer: "diagram";
   readonly order: 50;
@@ -377,6 +383,31 @@ export declare const BOARD_RECORD: {
           readonly text: "to a point";
         }];
       };
+    }, {
+      readonly props: {};
+      readonly rows: {
+        readonly layers: readonly [{
+          readonly id: "main";
+          readonly name: "Main";
+        }];
+        readonly shapes: readonly [{
+          readonly id: "a";
+          readonly layer: "main";
+          readonly kind: "image";
+          readonly rect: {
+            readonly x: 0;
+            readonly y: 0;
+            readonly w: 40;
+            readonly h: 40;
+          };
+          readonly file: {
+            readonly $file: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+            readonly type: "image/png";
+            readonly name: "map.png";
+          };
+          readonly text: "The map";
+        }];
+      };
     }];
     readonly misfit: readonly [{
       readonly props: {};
@@ -531,7 +562,7 @@ export declare const BOARD_SHAPE: {
       readonly name: "kind";
       readonly kind: "text";
       readonly role: "dimension";
-      readonly description: "The kind of the shape: box, note, text or arrow.";
+      readonly description: "The kind of the shape: box, note, text, arrow or image.";
     }];
   }];
 };
@@ -575,6 +606,7 @@ interface BoardMountInput {
   readonly props?: BoardProps | null | undefined;
   readonly rows?: unknown;
   readonly emit: (event: "change", payload: BoardChanged) => void;
+  readonly fileUrl?: ((file: BoardFile, path: string) => string | undefined) | undefined;
   readonly theme?: "light" | "dark" | undefined;
   readonly logger?: BoardLogger | undefined;
   readonly telemetry?: BoardTelemetry | undefined;
@@ -728,6 +760,7 @@ export declare const BOARD_LIMITS: {
   readonly layers: 20;
   readonly layerName: 60;
   readonly text: 2000;
+  readonly fileText: 255;
   readonly coordinate: 1_000_000;
   readonly sizeMin: 4;
   readonly sizeMax: 100_000;
@@ -744,6 +777,13 @@ export interface Board {
   readonly shapes: readonly BoardShape[];
 }
 
+### dist/document.chunk.d.ts#BoardFile
+export type BoardFile = {
+  readonly $file: string;
+  readonly type?: string;
+  readonly name?: string;
+};
+
 ### dist/document.chunk.d.ts#BoardLayer
 export interface BoardLayer {
   readonly id: string;
@@ -759,7 +799,7 @@ export interface BoardProblem {
 }
 
 ### dist/document.chunk.d.ts#BoardShape
-export type BoardShape = BoxShape | NoteShape | TextShape | ArrowShape;
+export type BoardShape = BoxShape | NoteShape | TextShape | ArrowShape | ImageShape;
 
 ### dist/document.chunk.d.ts#BoxOutline
 export type BoxOutline = "rect" | "rounded" | "ellipse" | "diamond";
@@ -773,8 +813,19 @@ export interface BoxShape extends ShapeBase {
   readonly block?: string;
 }
 
+### dist/document.chunk.d.ts#FILE_ID
+export declare const FILE_ID: RegExp;
+
 ### dist/document.chunk.d.ts#FIRST_LAYER
 export declare const FIRST_LAYER = "main";
+
+### dist/document.chunk.d.ts#ImageShape
+export interface ImageShape extends ShapeBase {
+  readonly kind: "image";
+  readonly rect: Rect;
+  readonly file: BoardFile;
+  readonly text?: string;
+}
 
 ### dist/document.chunk.d.ts#NOTE_COLORS
 export declare const NOTE_COLORS: readonly NoteColor[];
@@ -827,18 +878,36 @@ export declare function removeShapes(board: Board, ids: readonly string[]): Boar
 ### dist/index.d.ts#CHANGES_MAX
 export declare const CHANGES_MAX: number;
 
+### dist/index.d.ts#FileCheck
+export type FileCheck = (document: unknown) => {
+  readonly tag: "ok";
+} | {
+  readonly tag: "err";
+  readonly error: readonly FileIssue[];
+};
+
+### dist/index.d.ts#FileIssue
+export interface FileIssue {
+  readonly at: string;
+  readonly message: string;
+}
+
 ### dist/index.d.ts#PROBLEMS_MAX
 export declare const PROBLEMS_MAX = 20;
 
 ### dist/index.d.ts#ReadBoardOptions
 export interface ReadBoardOptions {
   readonly catalogs?: readonly BlockCatalog[] | undefined;
+  readonly files?: FileCheck | undefined;
 }
 
 ### dist/index.d.ts#ReadChangesOptions
 export interface ReadChangesOptions {
   readonly max?: number | undefined;
 }
+
+### dist/index.d.ts#fileProblems
+export declare function fileProblems(board: Board, check: FileCheck): readonly BoardProblem[];
 
 ### dist/index.d.ts#linkProblems
 export declare function linkProblems(board: Board): readonly BoardProblem[];

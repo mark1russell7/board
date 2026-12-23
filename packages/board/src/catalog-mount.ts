@@ -1,7 +1,7 @@
 import type { Point, Rect } from "@mark1russell7/layout-contract";
 import { isRecord } from "@mark1russell7/optional/read";
 import {
-  arrowsOf, BOARD_FORMAT, BOARD_LIMITS, emptyBoard, isShapeEnd, NOTE_COLORS, type ArrowEnd, type Board, type BoardProblem, type BoardShape, type NoteColor,
+  arrowsOf, BOARD_FORMAT, BOARD_LIMITS, emptyBoard, isShapeEnd, NOTE_COLORS, type ArrowEnd, type Board, type BoardFile, type BoardProblem, type BoardShape, type NoteColor,
 } from "./document.ts";
 import { applyChanges, diffBoards, type BoardChange } from "./changes.ts";
 import { problemText, readBoard } from "./read.ts";
@@ -48,6 +48,12 @@ export interface BoardMountInput {
   readonly rows?: unknown;
   /** This function gets each event of the board. The event `change` has a `BoardChanged`. */
   readonly emit: (event: "change", payload: BoardChanged) => void;
+  /**
+   * This function gives the address of the picture of a file, for example a `blob:` address of the bytes that the host read.
+   * `path` is the JSON Pointer of the reference in the board, for example `/shapes/3/file`. A read through the board needs it.
+   * With `undefined`, the board shows a frame with the words of the image. The host starts `update` when it has the address.
+   */
+  readonly fileUrl?: ((file: BoardFile, path: string) => string | undefined) | undefined;
   /** The color scheme of the page at the mount. */
   readonly theme?: "light" | "dark" | undefined;
   /** The logger of the warnings about rows that the board cannot draw. With no logger, the warnings are lost. */
@@ -255,7 +261,8 @@ export function mountBoard(element: HTMLElement, input: BoardMountInput): BoardM
     const live = ghost;
     return live?.kind === "shape" ? { ...b, shapes: b.shapes.map((s) => (s.id === live.shape.id ? live.shape : s)) } : b;
   };
-  const drawLook = (): DrawLook => ({ selected, pending: pending !== undefined && isShapeEnd(pending) ? pending.shape : undefined, editable: editable(), editing });
+  const imageUrl: DrawLook["imageUrl"] = (shape) => input.fileUrl?.(shape.file, `/shapes/${board()?.shapes.findIndex((s) => s.id === shape.id) ?? -1}/file`);
+  const drawLook = (): DrawLook => ({ selected, pending: pending !== undefined && isShapeEnd(pending) ? pending.shape : undefined, editable: editable(), editing, imageUrl });
 
   /** This function draws the marks over the shapes and puts the text editor at its shape. Both follow the view. */
   const drawOver = (): void => {
@@ -263,7 +270,7 @@ export function mountBoard(element: HTMLElement, input: BoardMountInput): BoardM
     const unit = unitOf(frame(), size);
     const chosen = chosenShape();
     const box = chosen === undefined ? undefined : scene?.boxes.get(chosen.id);
-    let marks: Marks = { corners: tool === "select" && editing === undefined && chosen !== undefined && (chosen.kind === "box" || chosen.kind === "note") ? box : undefined };
+    let marks: Marks = { corners: tool === "select" && editing === undefined && chosen !== undefined && (chosen.kind === "box" || chosen.kind === "note" || chosen.kind === "image") ? box : undefined };
     if (ghost?.kind === "arrow" && scene !== undefined) {
       const { from, to } = ghost;
       marks = {

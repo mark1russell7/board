@@ -4,7 +4,7 @@
  */
 
 import type { Rect } from "@mark1russell7/layout-contract";
-import { isShapeEnd, type ArrowShape, type Board, type BoardShape } from "./document.ts";
+import { isShapeEnd, type ArrowShape, type Board, type BoardShape, type ImageShape } from "./document.ts";
 import { CORNERS } from "./catalog-edit.ts";
 import { headPoints, LINE_HEIGHT, linesOf, TEXT_FONT, type ArrowRoute, type Scene } from "./catalog-geometry.ts";
 
@@ -49,7 +49,7 @@ export const BOARD_CSS: string = `
 .board-stage:focus-visible{outline:2px solid var(--board-select);outline-offset:-2px}
 .board-shape:focus-visible,.board-view button:focus-visible,.board-editor:focus-visible{outline:2px solid var(--board-select);outline-offset:2px}
 .board-body{fill:var(--board-paper);stroke:var(--board-line);stroke-width:2}
-.board-note .board-body{stroke-width:1}
+.board-note .board-body,.board-image .board-body{stroke-width:1}
 .board-yellow .board-body{fill:var(--board-yellow)}
 .board-pink .board-body{fill:var(--board-pink)}
 .board-blue .board-body{fill:var(--board-blue)}
@@ -85,12 +85,15 @@ export const BOARD_CSS: string = `
 `;
 
 /** The words of a kind of shape for a person. */
-export const KIND_WORDS: Readonly<Record<BoardShape["kind"], string>> = { box: "Box", note: "Note", text: "Text", arrow: "Arrow" };
+export const KIND_WORDS: Readonly<Record<BoardShape["kind"], string>> = { box: "Box", note: "Note", text: "Text", arrow: "Arrow", image: "Image" };
 
-/** This function gives a short description of a shape for a person: its kind and its text. */
+/** This function gives the words of a shape: its text, or the name of the file of an image that has no text. */
+export const wordsOf = (shape: BoardShape): string => (shape.kind === "image" ? (shape.text ?? shape.file.name) : shape.text) ?? "";
+
+/** This function gives a short description of a shape for a person: its kind and its words. */
 export function describeShape(shape: BoardShape): string {
-  const text = shape.text?.trim();
-  return text === undefined || text === "" ? KIND_WORDS[shape.kind] : `${KIND_WORDS[shape.kind]}: ${text}`;
+  const text = wordsOf(shape).trim();
+  return text === "" ? KIND_WORDS[shape.kind] : `${KIND_WORDS[shape.kind]}: ${text}`;
 }
 
 /** The functions that make elements in a page. */
@@ -157,6 +160,8 @@ export interface DrawLook {
   readonly editable: boolean;
   /** The id of the shape whose text a person edits, if any. The picture hides that text, because the editor is in its place. */
   readonly editing: string | undefined;
+  /** This function gives the address of the picture of an image, or `undefined` when the host has none yet. */
+  readonly imageUrl?: ((shape: ImageShape) => string | undefined) | undefined;
 }
 
 /** The result of a draw: the element of each shape of the picture. */
@@ -165,7 +170,7 @@ export interface Drawn {
 }
 
 /** This function gives the text of a shape as the lines of an SVG text, for a point and an anchor. */
-function textLines(make: Make, shape: BoardShape, x: number, top: number, font: number, anchor: "start" | "middle"): Element | undefined {
+function textLines(make: Make, shape: { readonly text?: string }, x: number, top: number, font: number, anchor: "start" | "middle"): Element | undefined {
   const lines = linesOf(shape.text);
   if (lines.length === 0) return undefined;
   const text = make.svg("text", { class: "board-label", x, y: top, "font-size": font, "text-anchor": anchor, "dominant-baseline": "central" });
@@ -225,6 +230,17 @@ function shapeOf(make: Make, shape: BoardShape, scene: Scene, look: DrawLook): E
       group.append(outlineOf(make, shape));
       const label =
         shape.kind === "box" ? textLines(make, shape, x + w / 2, y + h / 2 - ((linesOf(shape.text).length - 1) * 14 * LINE_HEIGHT) / 2, 14, "middle") : textLines(make, shape, x + 8, y + 18, 14, "start");
+      if (label !== undefined) group.append(label);
+      break;
+    }
+    case "image": {
+      const { x, y, w, h } = shape.rect;
+      const at = { x, y, width: w, height: h };
+      const url = look.imageUrl?.(shape);
+      group.append(make.svg("rect", { class: "board-body", ...at }));
+      if (url !== undefined) group.append(make.svg("image", { ...at, href: url, preserveAspectRatio: "xMidYMid meet" }));
+      // With no address, the frame has the words of the image, so a person sees which file is there.
+      const label = url === undefined ? textLines(make, { text: wordsOf(shape) || KIND_WORDS.image }, x + w / 2, y + h / 2, 14, "middle") : undefined;
       if (label !== undefined) group.append(label);
       break;
     }
@@ -325,7 +341,7 @@ export function dataTable(page: Document, board: Board): HTMLElement {
   const row = (shape: BoardShape): HTMLElement => {
     const joined =
       shape.kind === "arrow" ? `from ${isShapeEnd(shape.from) ? nameOf(shape.from.shape) : "a point"} to ${isShapeEnd(shape.to) ? nameOf(shape.to.shape) : "a point"}` : "";
-    const cells = [KIND_WORDS[shape.kind], [shape.kind === "arrow" ? joined : "", shape.text ?? ""].filter((s) => s !== "").join(": "), layerName(shape.layer)];
+    const cells = [KIND_WORDS[shape.kind], [shape.kind === "arrow" ? joined : "", wordsOf(shape)].filter((s) => s !== "").join(": "), layerName(shape.layer)];
     return make.html("tr", undefined, ...cells.map((cell) => {
       const td = make.html("td");
       td.textContent = cell;

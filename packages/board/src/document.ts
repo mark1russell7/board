@@ -1,5 +1,5 @@
 /**
- * The board document: shapes, arrows, text, sticky notes and layers, as plain data.
+ * The board document: shapes, arrows, text, sticky notes, images and layers, as plain data.
  *
  * - The order of `shapes` is the paint order: a later shape is on top.
  * - A shape is in one layer. A hidden layer hides its shapes. A locked layer refuses edits of its shapes in an editor.
@@ -28,11 +28,13 @@ export const BOARD_LIMITS = {
   layerName: 60,
   /** The most characters of the text of one shape. */
   text: 2000,
+  /** The most characters of the media type and of the name of a file. */
+  fileText: 255,
   /** The largest absolute value of a coordinate. */
   coordinate: 1_000_000,
-  /** The smallest width or height of a box or a note. */
+  /** The smallest width or height of a box, a note or an image. */
   sizeMin: 4,
-  /** The largest width or height of a box or a note. */
+  /** The largest width or height of a box, a note or an image. */
   sizeMax: 100_000,
 } as const;
 
@@ -109,12 +111,37 @@ export interface ArrowShape extends ShapeBase {
   readonly link?: string;
 }
 
+/**
+ * A stored file in a board: the reference value of the media documents of `@procedures/media`.
+ * The board holds no byte of the file. A reader gets the bytes with the rights of the board, for example with `media.ref.read`.
+ */
+export type BoardFile = {
+  /** The id of the file: the SHA-256 of its bytes, in 64 lowercase hex characters. */
+  readonly $file: string;
+  /** The media type of the file, in lowercase, for example `image/png`. */
+  readonly type?: string;
+  /** The name of the file, for a person. */
+  readonly name?: string;
+};
+
+/** The format of the id of a file. */
+export const FILE_ID: RegExp = /^[0-9a-f]{64}$/;
+
+/** An image: a stored file in a rectangle. The picture keeps the ratio of the image inside the rectangle. */
+export interface ImageShape extends ShapeBase {
+  readonly kind: "image";
+  readonly rect: Rect;
+  readonly file: BoardFile;
+  /** The words of the image, for a person who does not see it. */
+  readonly text?: string;
+}
+
 /** A shape of a board. */
-export type BoardShape = BoxShape | NoteShape | TextShape | ArrowShape;
+export type BoardShape = BoxShape | NoteShape | TextShape | ArrowShape | ImageShape;
 
 /** The kinds of a shape. */
 export type ShapeKind = BoardShape["kind"];
-export const SHAPE_KINDS: readonly ShapeKind[] = ["box", "note", "text", "arrow"];
+export const SHAPE_KINDS: readonly ShapeKind[] = ["box", "note", "text", "arrow", "image"];
 
 /** A board document. */
 export interface Board {

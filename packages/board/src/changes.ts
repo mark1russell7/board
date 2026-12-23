@@ -84,7 +84,7 @@ export function changeText(change: BoardChange, before: Board): string {
     // The words of a kind are the last part of its id: `systems/data-store` gives `data store`.
     const id = shape.kind === "box" ? shape.block : shape.kind === "arrow" ? shape.link : undefined;
     const words = id === undefined ? "" : ` (${id.slice(id.indexOf("/") + 1).replaceAll("-", " ")})`;
-    return shape.kind === "arrow" ? `an arrow${words}` : shape.kind === "box" && words ? `a block${words}` : `a ${shape.kind}`;
+    return shape.kind === "arrow" ? `an arrow${words}` : shape.kind === "box" && words ? `a block${words}` : shape.kind === "image" ? "an image" : `a ${shape.kind}`;
   };
   const old = (id: string): BoardShape | undefined => before.shapes.find((s) => s.id === id);
   switch (change.op) {

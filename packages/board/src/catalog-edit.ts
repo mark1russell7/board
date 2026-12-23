@@ -8,7 +8,7 @@ import { arrowsOf, BOARD_LIMITS, isShapeEnd, type ArrowEnd, type Board, type Boa
 import type { BoardChange } from "./changes.ts";
 import { visibleShapes, type Scene } from "./catalog-geometry.ts";
 
-/** A corner of a box or a note. A person drags it to resize the shape. */
+/** A corner of a box, a note or an image. A person drags it to resize the shape. */
 export type Corner = "nw" | "ne" | "sw" | "se";
 
 /** The corners, from the top left to the bottom right. */
@@ -26,6 +26,7 @@ export function movedShape(shape: BoardShape, dx: number, dy: number): BoardShap
   switch (shape.kind) {
     case "box":
     case "note":
+    case "image":
       return { ...shape, rect: { ...shape.rect, x: shifted(shape.rect.x, dx), y: shifted(shape.rect.y, dy) } };
     case "text":
       return { ...shape, at: { x: shifted(shape.at.x, dx), y: shifted(shape.at.y, dy) } };
@@ -43,9 +44,9 @@ export function resizedRect(rect: Rect, corner: Corner, dx: number, dy: number):
   return { x: west ? rect.x + rect.w - w : rect.x, y: north ? rect.y + rect.h - h : rect.y, w, h };
 }
 
-/** This function gives a box or a note after a drag of one corner. A text and an arrow have no corners, so they stay the same. */
+/** This function gives a box, a note or an image after a drag of one corner. A text and an arrow have no corners, so they stay the same. */
 export function resizedShape(shape: BoardShape, corner: Corner, dx: number, dy: number): BoardShape {
-  return shape.kind === "box" || shape.kind === "note" ? { ...shape, rect: resizedRect(shape.rect, corner, dx, dy) } : shape;
+  return shape.kind === "box" || shape.kind === "note" || shape.kind === "image" ? { ...shape, rect: resizedRect(shape.rect, corner, dx, dy) } : shape;
 }
 
 /** This function gives the changes that remove a shape. Each arrow that ends at the shape goes first, so no step leaves a loose arrow. */
