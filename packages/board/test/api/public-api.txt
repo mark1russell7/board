@@ -102,7 +102,7 @@ SYSTEMS: dist/systems.d.ts#SYSTEMS
 ## Declarations
 
 ### dist/blocks.chunk.d.ts#BlockCatalog
-interface BlockCatalog {
+export interface BlockCatalog {
   readonly id: string;
   readonly name: string;
   readonly blocks: readonly BlockKind[];
@@ -110,7 +110,7 @@ interface BlockCatalog {
 }
 
 ### dist/blocks.chunk.d.ts#BlockKind
-interface BlockKind {
+export interface BlockKind {
   readonly id: string;
   readonly name: string;
   readonly about: string;
@@ -120,10 +120,10 @@ interface BlockKind {
 }
 
 ### dist/blocks.chunk.d.ts#KIND_ID
-declare const KIND_ID: RegExp;
+export declare const KIND_ID: RegExp;
 
 ### dist/blocks.chunk.d.ts#LinkKind
-interface LinkKind {
+export interface LinkKind {
   readonly id: string;
   readonly name: string;
   readonly about: string;
@@ -133,21 +133,21 @@ interface LinkKind {
 }
 
 ### dist/blocks.chunk.d.ts#blockKindOf
-declare function blockKindOf(catalogs: readonly BlockCatalog[], id: string | undefined): BlockKind | undefined;
+export declare function blockKindOf(catalogs: readonly BlockCatalog[], id: string | undefined): BlockKind | undefined;
 
 ### dist/blocks.chunk.d.ts#blockProblems
-declare function blockProblems(board: Board, catalogs: readonly BlockCatalog[]): readonly BoardProblem[];
+export declare function blockProblems(board: Board, catalogs: readonly BlockCatalog[]): readonly BoardProblem[];
 
 ### dist/blocks.chunk.d.ts#isBlock
-declare function isBlock(shape: BoardShape | undefined): shape is BoxShape & {
+export declare function isBlock(shape: BoardShape | undefined): shape is BoxShape & {
   readonly block: string;
 };
 
 ### dist/blocks.chunk.d.ts#linkKindOf
-declare function linkKindOf(catalogs: readonly BlockCatalog[], id: string | undefined): LinkKind | undefined;
+export declare function linkKindOf(catalogs: readonly BlockCatalog[], id: string | undefined): LinkKind | undefined;
 
 ### dist/blocks.chunk.d.ts#linksBetween
-declare function linksBetween(catalogs: readonly BlockCatalog[], from: string | undefined, to: string | undefined): readonly LinkKind[];
+export declare function linksBetween(catalogs: readonly BlockCatalog[], from: string | undefined, to: string | undefined): readonly LinkKind[];
 
 ### dist/catalog.d.ts#BOARD_CSS
 export declare const BOARD_CSS: string;
@@ -639,10 +639,10 @@ export declare function mountBoard(element: HTMLElement, input: BoardMountInput)
 export declare function renderTelemetry(telemetry: BoardTelemetry | undefined): BoardRender;
 
 ### dist/changes.chunk.d.ts#BOARD_CHANGE_OPS
-declare const BOARD_CHANGE_OPS: readonly BoardChange["op"][];
+export declare const BOARD_CHANGE_OPS: readonly BoardChange["op"][];
 
 ### dist/changes.chunk.d.ts#BoardChange
-type BoardChange = {
+export type BoardChange = {
   readonly op: "add";
   readonly shape: BoardShape;
   readonly index: number;
@@ -664,7 +664,7 @@ type BoardChange = {
 };
 
 ### dist/changes.chunk.d.ts#BoardChanges
-interface BoardChanges {
+export interface BoardChanges {
   readonly empty: () => Board;
   readonly diff: (before: Board, after: Board) => readonly BoardChange[];
   readonly apply: (board: Board, changes: readonly BoardChange[]) => Result<Board, readonly BoardProblem[]>;
@@ -675,38 +675,38 @@ interface BoardChanges {
 }
 
 ### dist/changes.chunk.d.ts#EMPTY_BOARD_TITLE
-declare const EMPTY_BOARD_TITLE = "Board";
+export declare const EMPTY_BOARD_TITLE = "Board";
 
 ### dist/changes.chunk.d.ts#applyChanges
-declare function applyChanges(board: Board, changes: readonly BoardChange[]): Result<Board, readonly BoardProblem[]>;
+export declare function applyChanges(board: Board, changes: readonly BoardChange[]): Result<Board, readonly BoardProblem[]>;
 
 ### dist/changes.chunk.d.ts#boardChanges
-declare const boardChanges: BoardChanges;
+export declare const boardChanges: BoardChanges;
 
 ### dist/changes.chunk.d.ts#changeText
-declare function changeText(change: BoardChange, before: Board): string;
+export declare function changeText(change: BoardChange, before: Board): string;
 
 ### dist/changes.chunk.d.ts#diffBoards
-declare function diffBoards(a: Board, b: Board): readonly BoardChange[];
+export declare function diffBoards(a: Board, b: Board): readonly BoardChange[];
 
 ### dist/changes.chunk.d.ts#isBoardChange
-declare function isBoardChange(value: unknown): value is BoardChange;
+export declare function isBoardChange(value: unknown): value is BoardChange;
 
 ### dist/document.chunk.d.ts#ARROW_HEADS
-declare const ARROW_HEADS: readonly ArrowHead[];
+export declare const ARROW_HEADS: readonly ArrowHead[];
 
 ### dist/document.chunk.d.ts#ArrowEnd
-type ArrowEnd = {
+export type ArrowEnd = {
   readonly shape: string;
 } | {
   readonly at: Point;
 };
 
 ### dist/document.chunk.d.ts#ArrowHead
-type ArrowHead = "arrow" | "none" | "dot";
+export type ArrowHead = "arrow" | "none" | "dot";
 
 ### dist/document.chunk.d.ts#ArrowShape
-interface ArrowShape extends ShapeBase {
+export interface ArrowShape extends ShapeBase {
   readonly kind: "arrow";
   readonly from: ArrowEnd;
   readonly to: ArrowEnd;
@@ -716,13 +716,13 @@ interface ArrowShape extends ShapeBase {
 }
 
 ### dist/document.chunk.d.ts#BOARD_FORMAT
-declare const BOARD_FORMAT = "board/1";
+export declare const BOARD_FORMAT = "board/1";
 
 ### dist/document.chunk.d.ts#BOARD_ID
-declare const BOARD_ID: RegExp;
+export declare const BOARD_ID: RegExp;
 
 ### dist/document.chunk.d.ts#BOARD_LIMITS
-declare const BOARD_LIMITS: {
+export declare const BOARD_LIMITS: {
   readonly title: 120;
   readonly shapes: 2000;
   readonly layers: 20;
@@ -734,10 +734,10 @@ declare const BOARD_LIMITS: {
 };
 
 ### dist/document.chunk.d.ts#BOX_OUTLINES
-declare const BOX_OUTLINES: readonly BoxOutline[];
+export declare const BOX_OUTLINES: readonly BoxOutline[];
 
 ### dist/document.chunk.d.ts#Board
-interface Board {
+export interface Board {
   readonly format: typeof BOARD_FORMAT;
   readonly title: string;
   readonly layers: readonly BoardLayer[];
@@ -745,7 +745,7 @@ interface Board {
 }
 
 ### dist/document.chunk.d.ts#BoardLayer
-interface BoardLayer {
+export interface BoardLayer {
   readonly id: string;
   readonly name: string;
   readonly hidden?: boolean;
@@ -753,19 +753,19 @@ interface BoardLayer {
 }
 
 ### dist/document.chunk.d.ts#BoardProblem
-interface BoardProblem {
+export interface BoardProblem {
   readonly path: readonly (string | number)[];
   readonly problem: string;
 }
 
 ### dist/document.chunk.d.ts#BoardShape
-type BoardShape = BoxShape | NoteShape | TextShape | ArrowShape;
+export type BoardShape = BoxShape | NoteShape | TextShape | ArrowShape;
 
 ### dist/document.chunk.d.ts#BoxOutline
-type BoxOutline = "rect" | "rounded" | "ellipse" | "diamond";
+export type BoxOutline = "rect" | "rounded" | "ellipse" | "diamond";
 
 ### dist/document.chunk.d.ts#BoxShape
-interface BoxShape extends ShapeBase {
+export interface BoxShape extends ShapeBase {
   readonly kind: "box";
   readonly rect: Rect;
   readonly outline: BoxOutline;
@@ -774,16 +774,16 @@ interface BoxShape extends ShapeBase {
 }
 
 ### dist/document.chunk.d.ts#FIRST_LAYER
-declare const FIRST_LAYER = "main";
+export declare const FIRST_LAYER = "main";
 
 ### dist/document.chunk.d.ts#NOTE_COLORS
-declare const NOTE_COLORS: readonly NoteColor[];
+export declare const NOTE_COLORS: readonly NoteColor[];
 
 ### dist/document.chunk.d.ts#NoteColor
-type NoteColor = "yellow" | "pink" | "blue" | "green" | "orange" | "purple";
+export type NoteColor = "yellow" | "pink" | "blue" | "green" | "orange" | "purple";
 
 ### dist/document.chunk.d.ts#NoteShape
-interface NoteShape extends ShapeBase {
+export interface NoteShape extends ShapeBase {
   readonly kind: "note";
   readonly rect: Rect;
   readonly color: NoteColor;
@@ -791,16 +791,16 @@ interface NoteShape extends ShapeBase {
 }
 
 ### dist/document.chunk.d.ts#SHAPE_KINDS
-declare const SHAPE_KINDS: readonly ShapeKind[];
+export declare const SHAPE_KINDS: readonly ShapeKind[];
 
 ### dist/document.chunk.d.ts#ShapeKind
-type ShapeKind = BoardShape["kind"];
+export type ShapeKind = BoardShape["kind"];
 
 ### dist/document.chunk.d.ts#TEXT_SIZES
-declare const TEXT_SIZES: readonly TextSize[];
+export declare const TEXT_SIZES: readonly TextSize[];
 
 ### dist/document.chunk.d.ts#TextShape
-interface TextShape extends ShapeBase {
+export interface TextShape extends ShapeBase {
   readonly kind: "text";
   readonly at: Point;
   readonly size: TextSize;
@@ -808,21 +808,21 @@ interface TextShape extends ShapeBase {
 }
 
 ### dist/document.chunk.d.ts#TextSize
-type TextSize = "small" | "medium" | "large" | "title";
+export type TextSize = "small" | "medium" | "large" | "title";
 
 ### dist/document.chunk.d.ts#arrowsOf
-declare function arrowsOf(board: Board, shapeId: string): readonly ArrowShape[];
+export declare function arrowsOf(board: Board, shapeId: string): readonly ArrowShape[];
 
 ### dist/document.chunk.d.ts#emptyBoard
-declare function emptyBoard(title: string): Board;
+export declare function emptyBoard(title: string): Board;
 
 ### dist/document.chunk.d.ts#isShapeEnd
-declare function isShapeEnd(end: ArrowEnd): end is {
+export declare function isShapeEnd(end: ArrowEnd): end is {
   readonly shape: string;
 };
 
 ### dist/document.chunk.d.ts#removeShapes
-declare function removeShapes(board: Board, ids: readonly string[]): Board;
+export declare function removeShapes(board: Board, ids: readonly string[]): Board;
 
 ### dist/index.d.ts#CHANGES_MAX
 export declare const CHANGES_MAX: number;

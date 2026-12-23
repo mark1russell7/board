@@ -303,7 +303,8 @@ describe("the telemetry of the board", () => {
     const { telemetry, spans, points } = fakeTelemetry();
     mounted({ telemetry, props: { label: "Private label 91" }, rows: { ...BOARD, title: "Private title 91" } });
     const all = JSON.stringify([spans, points]);
-    expect(all).not.toContain("91");
+    // The words, not the digits: the time of a render can hold each pair of digits.
+    expect(all).not.toContain("Private");
     expect(all).not.toContain("Buy milk");
   });
 
