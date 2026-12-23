@@ -383,31 +383,6 @@ export declare const BOARD_RECORD: {
           readonly text: "to a point";
         }];
       };
-    }, {
-      readonly props: {};
-      readonly rows: {
-        readonly layers: readonly [{
-          readonly id: "main";
-          readonly name: "Main";
-        }];
-        readonly shapes: readonly [{
-          readonly id: "a";
-          readonly layer: "main";
-          readonly kind: "image";
-          readonly rect: {
-            readonly x: 0;
-            readonly y: 0;
-            readonly w: 40;
-            readonly h: 40;
-          };
-          readonly file: {
-            readonly $file: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
-            readonly type: "image/png";
-            readonly name: "map.png";
-          };
-          readonly text: "The map";
-        }];
-      };
     }];
     readonly misfit: readonly [{
       readonly props: {};
