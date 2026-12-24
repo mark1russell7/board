@@ -8,3 +8,4 @@ export * from "./blocks.ts";
 export * from "./files.ts";
 export * from "./read.ts";
 export * from "./changes.ts";
+export * from "./ghost.ts";

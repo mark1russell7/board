@@ -32,6 +32,10 @@ FILE_ID: dist/document.chunk.d.ts#FILE_ID
 FIRST_LAYER: dist/document.chunk.d.ts#FIRST_LAYER
 FileCheck: dist/index.d.ts#FileCheck
 FileIssue: dist/index.d.ts#FileIssue
+GHOST_LIMITS: dist/index.d.ts#GHOST_LIMITS
+GHOST_SIDES: dist/index.d.ts#GHOST_SIDES
+GhostAddIds: dist/index.d.ts#GhostAddIds
+GhostSide: dist/index.d.ts#GhostSide
 ImageShape: dist/document.chunk.d.ts#ImageShape
 KIND_ID: dist/blocks.chunk.d.ts#KIND_ID
 LinkKind: dist/blocks.chunk.d.ts#LinkKind
@@ -55,6 +59,8 @@ changeText: dist/changes.chunk.d.ts#changeText
 diffBoards: dist/changes.chunk.d.ts#diffBoards
 emptyBoard: dist/document.chunk.d.ts#emptyBoard
 fileProblems: dist/index.d.ts#fileProblems
+ghostAdd: dist/index.d.ts#ghostAdd
+ghostRect: dist/index.d.ts#ghostRect
 isBlock: dist/blocks.chunk.d.ts#isBlock
 isBoardChange: dist/changes.chunk.d.ts#isBoardChange
 isShapeEnd: dist/document.chunk.d.ts#isShapeEnd
@@ -867,6 +873,25 @@ export interface FileIssue {
   readonly message: string;
 }
 
+### dist/index.d.ts#GHOST_LIMITS
+export declare const GHOST_LIMITS: {
+  readonly gap: 64;
+  readonly tries: 50;
+};
+
+### dist/index.d.ts#GHOST_SIDES
+export declare const GHOST_SIDES: readonly GhostSide[];
+
+### dist/index.d.ts#GhostAddIds
+export interface GhostAddIds {
+  readonly box: string;
+  readonly arrow: string;
+  readonly layer: string;
+}
+
+### dist/index.d.ts#GhostSide
+export type GhostSide = "up" | "right" | "down" | "left";
+
 ### dist/index.d.ts#PROBLEMS_MAX
 export declare const PROBLEMS_MAX = 20;
 
@@ -883,6 +908,12 @@ export interface ReadChangesOptions {
 
 ### dist/index.d.ts#fileProblems
 export declare function fileProblems(board: Board, check: FileCheck): readonly BoardProblem[];
+
+### dist/index.d.ts#ghostAdd
+export declare function ghostAdd(board: Board, id: string, side: GhostSide, ids: GhostAddIds): readonly BoardChange[];
+
+### dist/index.d.ts#ghostRect
+export declare function ghostRect(board: Board, rect: Rect, side: GhostSide, skip?: ReadonlySet<string>): Rect | null;
 
 ### dist/index.d.ts#linkProblems
 export declare function linkProblems(board: Board): readonly BoardProblem[];
