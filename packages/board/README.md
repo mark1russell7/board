@@ -120,6 +120,7 @@ const next = applyChanges(before, changes);
 - `readChanges(value)` gives a clean list of changes from an unknown value, or the problems of each bad change. A host starts it before `applyChanges`.
 - `changeText(change, before)` gives the words of a change, for example `moved a box`.
 - `removeShapes(board, ids)` also removes each arrow that has one of the shapes as an end.
+- `ghostAdd(board, id, side, ids)` gives the changes that add a box or a note on a side of a shape, with an arrow to it. `ghostRect` finds the place: it covers no shape, and it is `null` when no place is clear.
 
 ### The change algebra
 
