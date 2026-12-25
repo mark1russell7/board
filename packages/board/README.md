@@ -102,6 +102,48 @@ const read = readBoard(design, { catalogs: [SYSTEMS] });
 
 A host can give its own `BlockCatalog`. Each kind has a name, one sentence about it, a color name, an outline and an icon path.
 
+## The facts of the blocks
+
+The entry `/facts` holds the facts of each block of a design. They are the cost and the time of one call, the effect of a failure, the limits and a note.
+
+```ts
+import { factsOn, readFacts } from "@mark1russell7/board/facts";
+
+const read = readFacts(
+  {
+    a: { cost: { value: 0.02, unit: "USD" }, time: { value: 1.5, unit: "s" } },
+    m: { fails: "backup", backup: "a", how: "rate limit", limits: "200 requests per minute" },
+  },
+  design,
+);
+// read.tag is "ok", and read.value has the facts in the order of the board.
+```
+
+- The facts are a record beside the board, from the id of a block to its facts. `readBoard` removes a field that it does not know, so a shape cannot hold them.
+- `readFacts` gives the clean facts, or each problem with its path, for example `facts.m.cost has no unit of USD`.
+- An amount has a value and a unit. The units are the texts of `@mark1russell7/quantity`, and a host gives its currencies with `costUnits`.
+- When a block fails, its users stop (`stop`), go on without it (`skip`) or use a different block (`backup`).
+- `factsOn(board, facts)` removes the facts of a removed block and a backup that is gone. `sameFacts` compares two results of it.
+- The field `workflow` has the key of a saved workflow. A host sets the form of a key with `workflowKey`.
+
+## The geometry of the shapes
+
+The entry `/shapes` has the numbers of a drawing. It uses no DOM, so a page and a server draw the same board.
+
+```ts
+import { arrowLine, boundsOf, TEXT_METRIC, visibleShapes } from "@mark1russell7/board/shapes";
+
+const frame = boundsOf(board);
+for (const shape of visibleShapes(board)) {
+  if (shape.kind === "arrow") drawLine(arrowLine(board, shape));
+}
+```
+
+- `arrowLine` gives the two points of an arrow. Each end is on the outline of its shape, or at its free point. It is `null` when a shape is missing.
+- `borderPoint(rect, outline, toward)` gives the point on the border of a rectangle, an ellipse or a diamond.
+- A text shape has no size in the document. `textRect(shape, metric)` gives an estimate. A renderer with other font sizes gives its own `TextMetric`, and `TEXT_METRIC` is the default.
+- `boundsOf` gives the rectangle around the shapes of the visible layers. `layerSets` gives the ids of the hidden layers and the locked layers.
+
 ## Versions and changes
 
 `diffBoards(a, b)` gives the changes from the board `a` to the board `b`. `applyChanges(a, changes)` applies them.

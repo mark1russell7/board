@@ -274,7 +274,7 @@ export function mountBoard(element: HTMLElement, input: BoardMountInput): BoardM
     if (ghost?.kind === "arrow" && scene !== undefined) {
       const { from, to } = ghost;
       marks = {
-        draft: joinsItself(from, to) ? undefined : routeOf({ id: "draft", layer: "draft", kind: "arrow", from, to, head: "arrow" }, scene.boxes),
+        draft: joinsItself(from, to) ? undefined : routeOf({ id: "draft", layer: "draft", kind: "arrow", from, to, head: "arrow" }, scene.boxes, scene.outlines),
         target: isShapeEnd(to) && !joinsItself(from, to) ? scene.boxes.get(to.shape) : undefined,
       };
     }

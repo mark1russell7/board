@@ -29,6 +29,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./catalog": "./src/catalog.ts",
+    "./facts": "./src/facts.ts",
+    "./shapes": "./src/shapes.ts",
     "./systems": "./src/systems.ts",
     "./package.json": "./package.json"
   },
@@ -53,6 +55,16 @@
         "types": "./dist/catalog.d.ts",
         "import": "./dist/catalog.js",
         "default": "./dist/catalog.js"
+      },
+      "./facts": {
+        "types": "./dist/facts.d.ts",
+        "import": "./dist/facts.js",
+        "default": "./dist/facts.js"
+      },
+      "./shapes": {
+        "types": "./dist/shapes.d.ts",
+        "import": "./dist/shapes.js",
+        "default": "./dist/shapes.js"
       },
       "./systems": {
         "types": "./dist/systems.d.ts",

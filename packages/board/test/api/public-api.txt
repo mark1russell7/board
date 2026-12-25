@@ -107,6 +107,44 @@ NUDGE: dist/catalog.d.ts#NUDGE
 mountBoard: dist/catalog.d.ts#mountBoard
 renderTelemetry: dist/catalog.d.ts#renderTelemetry
 
+## ./facts (dist/facts.d.ts): names
+
+BLOCK_COST_UNITS: dist/facts.d.ts#BLOCK_COST_UNITS
+BLOCK_FAILURES: dist/facts.d.ts#BLOCK_FAILURES
+BLOCK_TIME_UNITS: dist/facts.d.ts#BLOCK_TIME_UNITS
+BlockAmount: dist/facts.d.ts#BlockAmount
+BlockFacts: dist/facts.d.ts#BlockFacts
+BlockFailure: dist/facts.d.ts#BlockFailure
+BoardFacts: dist/facts.d.ts#BoardFacts
+FACTS_LIMITS: dist/facts.d.ts#FACTS_LIMITS
+FactsRules: dist/facts.d.ts#FactsRules
+NO_FACTS: dist/facts.d.ts#NO_FACTS
+factsOn: dist/facts.d.ts#factsOn
+factsProblems: dist/facts.d.ts#factsProblems
+readFacts: dist/facts.d.ts#readFacts
+sameFacts: dist/facts.d.ts#sameFacts
+
+## ./shapes (dist/shapes.d.ts): names
+
+ArrowLine: dist/shapes.chunk.d.ts#ArrowLine
+type Point: @mark1russell7/layout-contract#Point (external)
+type Rect: @mark1russell7/layout-contract#Rect (external)
+SolidShape: dist/shapes.chunk.d.ts#SolidShape
+TEXT_METRIC: dist/shapes.chunk.d.ts#TEXT_METRIC
+TextMetric: dist/shapes.chunk.d.ts#TextMetric
+arrowLine: dist/shapes.chunk.d.ts#arrowLine
+borderPoint: dist/shapes.chunk.d.ts#borderPoint
+boundsOf: dist/shapes.chunk.d.ts#boundsOf
+centerOf: dist/shapes.chunk.d.ts#centerOf
+endShape: dist/shapes.chunk.d.ts#endShape
+layerSets: dist/shapes.chunk.d.ts#layerSets
+outlineOf: dist/shapes.chunk.d.ts#outlineOf
+roundCoordinate: dist/shapes.chunk.d.ts#roundCoordinate
+shapeRect: dist/shapes.chunk.d.ts#shapeRect
+solidRect: dist/shapes.chunk.d.ts#solidRect
+textRect: dist/shapes.chunk.d.ts#textRect
+visibleShapes: dist/shapes.chunk.d.ts#visibleShapes
+
 ## ./systems (dist/systems.d.ts): names
 
 SYSTEMS: dist/systems.d.ts#SYSTEMS
@@ -856,6 +894,66 @@ export declare function isShapeEnd(end: ArrowEnd): end is {
 ### dist/document.chunk.d.ts#removeShapes
 export declare function removeShapes(board: Board, ids: readonly string[]): Board;
 
+### dist/facts.d.ts#BLOCK_COST_UNITS
+export declare const BLOCK_COST_UNITS: readonly string[];
+
+### dist/facts.d.ts#BLOCK_FAILURES
+export declare const BLOCK_FAILURES: readonly BlockFailure[];
+
+### dist/facts.d.ts#BLOCK_TIME_UNITS
+export declare const BLOCK_TIME_UNITS: readonly string[];
+
+### dist/facts.d.ts#BlockAmount
+export interface BlockAmount {
+  readonly value: number;
+  readonly unit: string;
+}
+
+### dist/facts.d.ts#BlockFacts
+export interface BlockFacts {
+  readonly cost?: BlockAmount | undefined;
+  readonly time?: BlockAmount | undefined;
+  readonly fails?: BlockFailure | undefined;
+  readonly backup?: string | undefined;
+  readonly how?: string | undefined;
+  readonly limits?: string | undefined;
+  readonly note?: string | undefined;
+  readonly workflow?: string | undefined;
+}
+
+### dist/facts.d.ts#BlockFailure
+export type BlockFailure = "stop" | "skip" | "backup";
+
+### dist/facts.d.ts#BoardFacts
+export type BoardFacts = Readonly<Record<string, BlockFacts>>;
+
+### dist/facts.d.ts#FACTS_LIMITS
+export declare const FACTS_LIMITS: {
+  readonly amount: 1_000_000_000;
+  readonly text: 1000;
+};
+
+### dist/facts.d.ts#FactsRules
+export interface FactsRules {
+  readonly costUnits?: readonly string[] | undefined;
+  readonly workflowKey?: RegExp | undefined;
+}
+
+### dist/facts.d.ts#NO_FACTS
+export declare const NO_FACTS: BoardFacts;
+
+### dist/facts.d.ts#factsOn
+export declare function factsOn(board: Board, facts: BoardFacts): BoardFacts;
+
+### dist/facts.d.ts#factsProblems
+export declare function factsProblems(value: unknown, rules?: FactsRules): readonly BoardProblem[];
+
+### dist/facts.d.ts#readFacts
+export declare function readFacts(value: unknown, board: Board, rules?: FactsRules): Result<BoardFacts, readonly BoardProblem[]>;
+
+### dist/facts.d.ts#sameFacts
+export declare function sameFacts(a: BoardFacts, b: BoardFacts): boolean;
+
 ### dist/index.d.ts#CHANGES_MAX
 export declare const CHANGES_MAX: number;
 
@@ -926,6 +1024,65 @@ export declare function readBoard(value: unknown, options?: ReadBoardOptions): R
 
 ### dist/index.d.ts#readChanges
 export declare function readChanges(value: unknown, options?: ReadChangesOptions): Result<readonly BoardChange[], readonly BoardProblem[]>;
+
+### dist/shapes.chunk.d.ts#ArrowLine
+export interface ArrowLine {
+  readonly from: Point$1;
+  readonly to: Point$1;
+}
+
+### dist/shapes.chunk.d.ts#SolidShape
+export type SolidShape = Exclude<BoardShape, ArrowShape>;
+
+### dist/shapes.chunk.d.ts#TEXT_METRIC
+export declare const TEXT_METRIC: TextMetric;
+
+### dist/shapes.chunk.d.ts#TextMetric
+export interface TextMetric {
+  readonly font: Readonly<Record<TextSize, number>>;
+  readonly lineHeight: number;
+  readonly charWidth: number;
+  readonly minWidth: number;
+}
+
+### dist/shapes.chunk.d.ts#arrowLine
+export declare const arrowLine: (board: Board, arrow: ArrowShape, metric?: TextMetric) => ArrowLine | null;
+
+### dist/shapes.chunk.d.ts#borderPoint
+export declare function borderPoint(rect: Rect$1, outline: BoxOutline, toward: Point$1): Point$1;
+
+### dist/shapes.chunk.d.ts#boundsOf
+export declare function boundsOf(board: Board, metric?: TextMetric): Rect$1 | null;
+
+### dist/shapes.chunk.d.ts#centerOf
+export declare const centerOf: (rect: Rect$1) => Point$1;
+
+### dist/shapes.chunk.d.ts#endShape
+export declare const endShape: (board: Board, end: ArrowEnd) => BoardShape | undefined;
+
+### dist/shapes.chunk.d.ts#layerSets
+export declare function layerSets(board: Board): {
+  readonly hidden: ReadonlySet<string>;
+  readonly locked: ReadonlySet<string>;
+};
+
+### dist/shapes.chunk.d.ts#outlineOf
+export declare const outlineOf: (shape: BoardShape) => BoxOutline;
+
+### dist/shapes.chunk.d.ts#roundCoordinate
+export declare const roundCoordinate: (value: number) => number;
+
+### dist/shapes.chunk.d.ts#shapeRect
+export declare const shapeRect: (board: Board, shape: BoardShape, metric?: TextMetric) => Rect$1 | null;
+
+### dist/shapes.chunk.d.ts#solidRect
+export declare const solidRect: (shape: SolidShape, metric?: TextMetric) => Rect$1;
+
+### dist/shapes.chunk.d.ts#textRect
+export declare function textRect(shape: TextShape, metric?: TextMetric): Rect$1;
+
+### dist/shapes.chunk.d.ts#visibleShapes
+export declare function visibleShapes(board: Board): readonly BoardShape[];
 
 ### dist/systems.d.ts#SYSTEMS
 export declare const SYSTEMS: BlockCatalog;

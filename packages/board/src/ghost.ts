@@ -7,9 +7,9 @@
  */
 
 import { shapesOverlap, type Rect } from "@mark1russell7/layout-contract";
-import { boxOf, visibleShapes } from "./catalog-geometry.ts";
 import type { BoardChange } from "./change.ts";
 import { BOARD_LIMITS, type ArrowShape, type Board, type BoardShape } from "./document.ts";
+import { roundCoordinate as round, solidRect, visibleShapes } from "./shapes.ts";
 
 /** A side of a box. */
 export type GhostSide = "up" | "right" | "down" | "left";
@@ -33,9 +33,6 @@ const STEP: Readonly<Record<GhostSide, { readonly x: number; readonly y: number 
   left: { x: -1, y: 0 },
 };
 
-/** This function rounds a coordinate to two digits after the point. */
-const round = (value: number): number => Math.round(value * 100) / 100;
-
 /** This function tells if two rectangles overlap. Rectangles that only touch do not overlap. */
 const overlaps = (a: Rect, b: Rect): boolean => shapesOverlap({ id: "a", ...a }, { id: "b", ...b }, 0);
 
@@ -50,10 +47,7 @@ const inRange = (rect: Rect): boolean => Math.abs(rect.x) <= BOARD_LIMITS.coordi
  * - The function gives `null` when no place is clear after `GHOST_LIMITS.tries` places. It also gives `null` for a place past the range of a coordinate.
  */
 export function ghostRect(board: Board, rect: Rect, side: GhostSide, skip: ReadonlySet<string> = new Set()): Rect | null {
-  const solid = visibleShapes(board).flatMap((shape) => {
-    const box = skip.has(shape.id) ? undefined : boxOf(shape);
-    return box === undefined ? [] : [box];
-  });
+  const solid = visibleShapes(board).flatMap((shape) => (shape.kind === "arrow" || skip.has(shape.id) ? [] : [solidRect(shape)]));
   const dx = STEP[side].x * (rect.w + GHOST_LIMITS.gap);
   const dy = STEP[side].y * (rect.h + GHOST_LIMITS.gap);
   for (let i = 1; i <= GHOST_LIMITS.tries; i += 1) {
