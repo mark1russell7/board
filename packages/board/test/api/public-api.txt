@@ -693,23 +693,24 @@ export declare function renderTelemetry(telemetry: BoardTelemetry | undefined): 
 export declare const BOARD_CHANGE_OPS: readonly BoardChange["op"][];
 
 ### dist/changes.chunk.d.ts#BoardChange
-export type BoardChange = {
+export type BoardChange =
+{
   readonly op: "add";
   readonly shape: BoardShape;
   readonly index: number;
-} | {
+} |   {
   readonly op: "remove";
   readonly id: string;
-} | {
+} |   {
   readonly op: "update";
   readonly shape: BoardShape;
-} | {
+} |   {
   readonly op: "order";
   readonly ids: readonly string[];
-} | {
+} |   {
   readonly op: "title";
   readonly title: string;
-} | {
+} |   {
   readonly op: "layers";
   readonly layers: readonly BoardLayer[];
 };
