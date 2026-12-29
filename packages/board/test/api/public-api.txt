@@ -6,152 +6,200 @@
 
 ## . (dist/index.d.ts): names
 
-ARROW_HEADS: dist/document.chunk.d.ts#ARROW_HEADS
-ArrowEnd: dist/document.chunk.d.ts#ArrowEnd
-ArrowHead: dist/document.chunk.d.ts#ArrowHead
-ArrowShape: dist/document.chunk.d.ts#ArrowShape
-BOARD_CHANGE_OPS: dist/changes.chunk.d.ts#BOARD_CHANGE_OPS
-BOARD_FORMAT: dist/document.chunk.d.ts#BOARD_FORMAT
-BOARD_ID: dist/document.chunk.d.ts#BOARD_ID
-BOARD_LIMITS: dist/document.chunk.d.ts#BOARD_LIMITS
-BOX_OUTLINES: dist/document.chunk.d.ts#BOX_OUTLINES
-BlockCatalog: dist/blocks.chunk.d.ts#BlockCatalog
-BlockKind: dist/blocks.chunk.d.ts#BlockKind
-Board: dist/document.chunk.d.ts#Board
-type BoardChange: dist/changes.chunk.d.ts#BoardChange
-BoardChanges: dist/changes.chunk.d.ts#BoardChanges
-BoardFile: dist/document.chunk.d.ts#BoardFile
-BoardLayer: dist/document.chunk.d.ts#BoardLayer
-BoardProblem: dist/document.chunk.d.ts#BoardProblem
-BoardShape: dist/document.chunk.d.ts#BoardShape
-BoxOutline: dist/document.chunk.d.ts#BoxOutline
-BoxShape: dist/document.chunk.d.ts#BoxShape
-CHANGES_MAX: dist/index.d.ts#CHANGES_MAX
-EMPTY_BOARD_TITLE: dist/changes.chunk.d.ts#EMPTY_BOARD_TITLE
-FILE_ID: dist/document.chunk.d.ts#FILE_ID
-FIRST_LAYER: dist/document.chunk.d.ts#FIRST_LAYER
-FileCheck: dist/index.d.ts#FileCheck
-FileIssue: dist/index.d.ts#FileIssue
-GHOST_LIMITS: dist/index.d.ts#GHOST_LIMITS
-GHOST_SIDES: dist/index.d.ts#GHOST_SIDES
-GhostAddIds: dist/index.d.ts#GhostAddIds
-GhostSide: dist/index.d.ts#GhostSide
-ImageShape: dist/document.chunk.d.ts#ImageShape
-KIND_ID: dist/blocks.chunk.d.ts#KIND_ID
-LinkKind: dist/blocks.chunk.d.ts#LinkKind
-NOTE_COLORS: dist/document.chunk.d.ts#NOTE_COLORS
-NoteColor: dist/document.chunk.d.ts#NoteColor
-NoteShape: dist/document.chunk.d.ts#NoteShape
-PROBLEMS_MAX: dist/index.d.ts#PROBLEMS_MAX
-ReadBoardOptions: dist/index.d.ts#ReadBoardOptions
-ReadChangesOptions: dist/index.d.ts#ReadChangesOptions
-SHAPE_KINDS: dist/document.chunk.d.ts#SHAPE_KINDS
-ShapeKind: dist/document.chunk.d.ts#ShapeKind
-TEXT_SIZES: dist/document.chunk.d.ts#TEXT_SIZES
-TextShape: dist/document.chunk.d.ts#TextShape
-TextSize: dist/document.chunk.d.ts#TextSize
-applyChanges: dist/changes.chunk.d.ts#applyChanges
-arrowsOf: dist/document.chunk.d.ts#arrowsOf
-blockKindOf: dist/blocks.chunk.d.ts#blockKindOf
-blockProblems: dist/blocks.chunk.d.ts#blockProblems
-boardChanges: dist/changes.chunk.d.ts#boardChanges
-changeText: dist/changes.chunk.d.ts#changeText
-diffBoards: dist/changes.chunk.d.ts#diffBoards
-emptyBoard: dist/document.chunk.d.ts#emptyBoard
-fileProblems: dist/index.d.ts#fileProblems
-ghostAdd: dist/index.d.ts#ghostAdd
-ghostRect: dist/index.d.ts#ghostRect
-isBlock: dist/blocks.chunk.d.ts#isBlock
-isBoardChange: dist/changes.chunk.d.ts#isBoardChange
-isShapeEnd: dist/document.chunk.d.ts#isShapeEnd
-linkKindOf: dist/blocks.chunk.d.ts#linkKindOf
-linkProblems: dist/index.d.ts#linkProblems
-linksBetween: dist/blocks.chunk.d.ts#linksBetween
-problemText: dist/index.d.ts#problemText
-readBoard: dist/index.d.ts#readBoard
-readChanges: dist/index.d.ts#readChanges
-removeShapes: dist/document.chunk.d.ts#removeShapes
+ARROW_HEADS: .#ARROW_HEADS
+ArrowEnd: .#ArrowEnd
+ArrowHead: .#ArrowHead
+ArrowShape: .#ArrowShape
+BOARD_CHANGE_OPS: .#BOARD_CHANGE_OPS
+BOARD_FORMAT: .#BOARD_FORMAT
+BOARD_ID: .#BOARD_ID
+BOARD_LIMITS: .#BOARD_LIMITS
+BOX_OUTLINES: .#BOX_OUTLINES
+BlockCatalog: .#BlockCatalog
+BlockKind: .#BlockKind
+Board: .#Board
+type BoardChange: .#BoardChange
+BoardChanges: .#BoardChanges
+BoardFile: .#BoardFile
+BoardLayer: .#BoardLayer
+BoardProblem: .#BoardProblem
+BoardShape: .#BoardShape
+BoxOutline: .#BoxOutline
+BoxShape: .#BoxShape
+CHANGES_MAX: .#CHANGES_MAX
+EMPTY_BOARD_TITLE: .#EMPTY_BOARD_TITLE
+FILE_ID: .#FILE_ID
+FIRST_LAYER: .#FIRST_LAYER
+FileCheck: .#FileCheck
+FileIssue: .#FileIssue
+GHOST_LIMITS: .#GHOST_LIMITS
+GHOST_SIDES: .#GHOST_SIDES
+GhostAddIds: .#GhostAddIds
+GhostSide: .#GhostSide
+ImageShape: .#ImageShape
+KIND_ID: .#KIND_ID
+LinkKind: .#LinkKind
+NOTE_COLORS: .#NOTE_COLORS
+NoteColor: .#NoteColor
+NoteShape: .#NoteShape
+PROBLEMS_MAX: .#PROBLEMS_MAX
+ReadBoardOptions: .#ReadBoardOptions
+ReadChangesOptions: .#ReadChangesOptions
+SHAPE_KINDS: .#SHAPE_KINDS
+ShapeKind: .#ShapeKind
+TEXT_SIZES: .#TEXT_SIZES
+TextShape: .#TextShape
+TextSize: .#TextSize
+applyChanges: .#applyChanges
+arrowsOf: .#arrowsOf
+blockKindOf: .#blockKindOf
+blockProblems: .#blockProblems
+boardChanges: .#boardChanges
+changeText: .#changeText
+diffBoards: .#diffBoards
+emptyBoard: .#emptyBoard
+fileProblems: .#fileProblems
+ghostAdd: .#ghostAdd
+ghostRect: .#ghostRect
+isBlock: .#isBlock
+isBoardChange: .#isBoardChange
+isShapeEnd: .#isShapeEnd
+linkKindOf: .#linkKindOf
+linkProblems: .#linkProblems
+linksBetween: .#linksBetween
+problemText: .#problemText
+readBoard: .#readBoard
+readChanges: .#readChanges
+removeShapes: .#removeShapes
 
 ## ./catalog (dist/catalog.d.ts): names
 
-BOARD_CSS: dist/catalog.d.ts#BOARD_CSS
-BOARD_GESTURE_ATTRIBUTES: dist/catalog.d.ts#BOARD_GESTURE_ATTRIBUTES
-BOARD_GESTURE_SPAN: dist/catalog.d.ts#BOARD_GESTURE_SPAN
-BOARD_LOG_ATTRIBUTES: dist/catalog.d.ts#BOARD_LOG_ATTRIBUTES
-BOARD_METRICS: dist/catalog.d.ts#BOARD_METRICS
-BOARD_RECORD: dist/catalog.d.ts#BOARD_RECORD
-BOARD_RECORDS: dist/catalog.d.ts#BOARD_RECORDS
-BOARD_RENDER_ATTRIBUTES: dist/catalog.d.ts#BOARD_RENDER_ATTRIBUTES
-BOARD_RENDER_SPAN: dist/catalog.d.ts#BOARD_RENDER_SPAN
-BOARD_ROWS_MESSAGE: dist/catalog.d.ts#BOARD_ROWS_MESSAGE
-BOARD_SCOPE: dist/catalog.d.ts#BOARD_SCOPE
-BOARD_SHAPE: dist/catalog.d.ts#BOARD_SHAPE
-BOARD_TOOLS: dist/catalog.d.ts#BOARD_TOOLS
-type BoardAttributes: dist/catalog.d.ts#BoardAttributes
-type BoardChanged: dist/catalog.d.ts#BoardChanged
-type BoardComponentRecord: dist/catalog.d.ts#BoardComponentRecord
-type BoardGesture: dist/catalog.d.ts#BoardGesture
-type BoardLogger: dist/catalog.d.ts#BoardLogger
-type BoardMeter: dist/catalog.d.ts#BoardMeter
-type BoardMount: dist/catalog.d.ts#BoardMount
-type BoardMountInput: dist/catalog.d.ts#BoardMountInput
-type BoardProps: dist/catalog.d.ts#BoardProps
-type BoardRender: dist/catalog.d.ts#BoardRender
-type BoardRenderCause: dist/catalog.d.ts#BoardRenderCause
-type BoardRenderFacts: dist/catalog.d.ts#BoardRenderFacts
-type BoardSpan: dist/catalog.d.ts#BoardSpan
-type BoardTelemetry: dist/catalog.d.ts#BoardTelemetry
-type BoardTool: dist/catalog.d.ts#BoardTool
-type BoardTracer: dist/catalog.d.ts#BoardTracer
-NUDGE: dist/catalog.d.ts#NUDGE
-mountBoard: dist/catalog.d.ts#mountBoard
-renderTelemetry: dist/catalog.d.ts#renderTelemetry
+BOARD_CSS: ./catalog#BOARD_CSS
+BOARD_GESTURE_ATTRIBUTES: ./catalog#BOARD_GESTURE_ATTRIBUTES
+BOARD_GESTURE_SPAN: ./catalog#BOARD_GESTURE_SPAN
+BOARD_LOG_ATTRIBUTES: ./catalog#BOARD_LOG_ATTRIBUTES
+BOARD_METRICS: ./catalog#BOARD_METRICS
+BOARD_RECORD: ./catalog#BOARD_RECORD
+BOARD_RECORDS: ./catalog#BOARD_RECORDS
+BOARD_RENDER_ATTRIBUTES: ./catalog#BOARD_RENDER_ATTRIBUTES
+BOARD_RENDER_SPAN: ./catalog#BOARD_RENDER_SPAN
+BOARD_ROWS_MESSAGE: ./catalog#BOARD_ROWS_MESSAGE
+BOARD_SCOPE: ./catalog#BOARD_SCOPE
+BOARD_SHAPE: ./catalog#BOARD_SHAPE
+BOARD_TOOLS: ./catalog#BOARD_TOOLS
+type BoardAttributes: ./catalog#BoardAttributes
+type BoardChanged: ./catalog#BoardChanged
+type BoardComponentRecord: ./catalog#BoardComponentRecord
+type BoardGesture: ./catalog#BoardGesture
+type BoardLogger: ./catalog#BoardLogger
+type BoardMeter: ./catalog#BoardMeter
+type BoardMount: ./catalog#BoardMount
+type BoardMountInput: ./catalog#BoardMountInput
+type BoardProps: ./catalog#BoardProps
+type BoardRender: ./catalog#BoardRender
+type BoardRenderCause: ./catalog#BoardRenderCause
+type BoardRenderFacts: ./catalog#BoardRenderFacts
+type BoardSpan: ./catalog#BoardSpan
+type BoardTelemetry: ./catalog#BoardTelemetry
+type BoardTool: ./catalog#BoardTool
+type BoardTracer: ./catalog#BoardTracer
+NUDGE: ./catalog#NUDGE
+mountBoard: ./catalog#mountBoard
+renderTelemetry: ./catalog#renderTelemetry
 
 ## ./facts (dist/facts.d.ts): names
 
-BLOCK_COST_UNITS: dist/facts.d.ts#BLOCK_COST_UNITS
-BLOCK_FAILURES: dist/facts.d.ts#BLOCK_FAILURES
-BLOCK_TIME_UNITS: dist/facts.d.ts#BLOCK_TIME_UNITS
-BlockAmount: dist/facts.d.ts#BlockAmount
-BlockFacts: dist/facts.d.ts#BlockFacts
-BlockFailure: dist/facts.d.ts#BlockFailure
-BoardFacts: dist/facts.d.ts#BoardFacts
-FACTS_LIMITS: dist/facts.d.ts#FACTS_LIMITS
-FactsRules: dist/facts.d.ts#FactsRules
-NO_FACTS: dist/facts.d.ts#NO_FACTS
-factsOn: dist/facts.d.ts#factsOn
-factsProblems: dist/facts.d.ts#factsProblems
-readFacts: dist/facts.d.ts#readFacts
-sameFacts: dist/facts.d.ts#sameFacts
+BLOCK_COST_UNITS: ./facts#BLOCK_COST_UNITS
+BLOCK_FAILURES: ./facts#BLOCK_FAILURES
+BLOCK_TIME_UNITS: ./facts#BLOCK_TIME_UNITS
+BlockAmount: ./facts#BlockAmount
+BlockFacts: ./facts#BlockFacts
+BlockFailure: ./facts#BlockFailure
+BoardFacts: ./facts#BoardFacts
+FACTS_LIMITS: ./facts#FACTS_LIMITS
+FactsRules: ./facts#FactsRules
+NO_FACTS: ./facts#NO_FACTS
+factsOn: ./facts#factsOn
+factsProblems: ./facts#factsProblems
+readFacts: ./facts#readFacts
+sameFacts: ./facts#sameFacts
 
 ## ./shapes (dist/shapes.d.ts): names
 
-ArrowLine: dist/shapes.chunk.d.ts#ArrowLine
+ArrowLine: ./shapes#ArrowLine
 type Point: @mark1russell7/layout-contract#Point (external)
 type Rect: @mark1russell7/layout-contract#Rect (external)
-SolidShape: dist/shapes.chunk.d.ts#SolidShape
-TEXT_METRIC: dist/shapes.chunk.d.ts#TEXT_METRIC
-TextMetric: dist/shapes.chunk.d.ts#TextMetric
-arrowLine: dist/shapes.chunk.d.ts#arrowLine
-borderPoint: dist/shapes.chunk.d.ts#borderPoint
-boundsOf: dist/shapes.chunk.d.ts#boundsOf
-centerOf: dist/shapes.chunk.d.ts#centerOf
-endShape: dist/shapes.chunk.d.ts#endShape
-layerSets: dist/shapes.chunk.d.ts#layerSets
-outlineOf: dist/shapes.chunk.d.ts#outlineOf
-roundCoordinate: dist/shapes.chunk.d.ts#roundCoordinate
-shapeRect: dist/shapes.chunk.d.ts#shapeRect
-solidRect: dist/shapes.chunk.d.ts#solidRect
-textRect: dist/shapes.chunk.d.ts#textRect
-visibleShapes: dist/shapes.chunk.d.ts#visibleShapes
+SolidShape: ./shapes#SolidShape
+TEXT_METRIC: ./shapes#TEXT_METRIC
+TextMetric: ./shapes#TextMetric
+arrowLine: ./shapes#arrowLine
+borderPoint: ./shapes#borderPoint
+boundsOf: ./shapes#boundsOf
+centerOf: ./shapes#centerOf
+endShape: ./shapes#endShape
+layerSets: ./shapes#layerSets
+outlineOf: ./shapes#outlineOf
+roundCoordinate: ./shapes#roundCoordinate
+shapeRect: ./shapes#shapeRect
+solidRect: ./shapes#solidRect
+textRect: ./shapes#textRect
+visibleShapes: ./shapes#visibleShapes
 
 ## ./systems (dist/systems.d.ts): names
 
-SYSTEMS: dist/systems.d.ts#SYSTEMS
+SYSTEMS: ./systems#SYSTEMS
 
 ## Declarations
 
-### dist/blocks.chunk.d.ts#BlockCatalog
+### .#ARROW_HEADS
+export declare const ARROW_HEADS: readonly ArrowHead[];
+
+### .#ArrowEnd
+export type ArrowEnd = {
+  readonly shape: string;
+} | {
+  readonly at: Point;
+};
+
+### .#ArrowHead
+export type ArrowHead = "arrow" | "none" | "dot";
+
+### .#ArrowShape
+export interface ArrowShape extends ShapeBase {
+  readonly kind: "arrow";
+  readonly from: ArrowEnd;
+  readonly to: ArrowEnd;
+  readonly head: ArrowHead;
+  readonly text?: string;
+  readonly link?: string;
+}
+
+### .#BOARD_CHANGE_OPS
+export declare const BOARD_CHANGE_OPS: readonly BoardChange["op"][];
+
+### .#BOARD_FORMAT
+export declare const BOARD_FORMAT = "board/1";
+
+### .#BOARD_ID
+export declare const BOARD_ID: RegExp;
+
+### .#BOARD_LIMITS
+export declare const BOARD_LIMITS: {
+  readonly title: 120;
+  readonly shapes: 2000;
+  readonly layers: 20;
+  readonly layerName: 60;
+  readonly text: 2000;
+  readonly fileText: 255;
+  readonly coordinate: 1000000;
+  readonly sizeMin: 4;
+  readonly sizeMax: 100000;
+};
+
+### .#BOX_OUTLINES
+export declare const BOX_OUTLINES: readonly BoxOutline[];
+
+### .#BlockCatalog
 export interface BlockCatalog {
   readonly id: string;
   readonly name: string;
@@ -159,7 +207,7 @@ export interface BlockCatalog {
   readonly links: readonly LinkKind[];
 }
 
-### dist/blocks.chunk.d.ts#BlockKind
+### .#BlockKind
 export interface BlockKind {
   readonly id: string;
   readonly name: string;
@@ -169,10 +217,141 @@ export interface BlockKind {
   readonly icon: string;
 }
 
-### dist/blocks.chunk.d.ts#KIND_ID
+### .#Board
+export interface Board {
+  readonly format: typeof BOARD_FORMAT;
+  readonly title: string;
+  readonly layers: readonly BoardLayer[];
+  readonly shapes: readonly BoardShape[];
+}
+
+### .#BoardChange
+export type BoardChange =
+{
+  readonly op: "add";
+  readonly shape: BoardShape;
+  readonly index: number;
+} |   {
+  readonly op: "remove";
+  readonly id: string;
+} |   {
+  readonly op: "update";
+  readonly shape: BoardShape;
+} |   {
+  readonly op: "order";
+  readonly ids: readonly string[];
+} |   {
+  readonly op: "title";
+  readonly title: string;
+} |   {
+  readonly op: "layers";
+  readonly layers: readonly BoardLayer[];
+};
+
+### .#BoardChanges
+export interface BoardChanges {
+  readonly empty: () => Board;
+  readonly diff: (before: Board, after: Board) => readonly BoardChange[];
+  readonly apply: (board: Board, changes: readonly BoardChange[]) => Result<Board, readonly BoardProblem[]>;
+  readonly read: (value: unknown) => Result<Board, readonly BoardProblem[]>;
+  readonly changeText: (change: BoardChange, before: Board) => string;
+  readonly problemText: (problem: BoardProblem) => string;
+  readonly isChange: (value: unknown) => value is BoardChange;
+}
+
+### .#BoardFile
+export type BoardFile = {
+  readonly $file: string;
+  readonly type?: string;
+  readonly name?: string;
+};
+
+### .#BoardLayer
+export interface BoardLayer {
+  readonly id: string;
+  readonly name: string;
+  readonly hidden?: boolean;
+  readonly locked?: boolean;
+}
+
+### .#BoardProblem
+export interface BoardProblem {
+  readonly path: readonly (string | number)[];
+  readonly problem: string;
+}
+
+### .#BoardShape
+export type BoardShape = BoxShape | NoteShape | TextShape | ArrowShape | ImageShape;
+
+### .#BoxOutline
+export type BoxOutline = "rect" | "rounded" | "ellipse" | "diamond";
+
+### .#BoxShape
+export interface BoxShape extends ShapeBase {
+  readonly kind: "box";
+  readonly rect: Rect;
+  readonly outline: BoxOutline;
+  readonly text?: string;
+  readonly block?: string;
+}
+
+### .#CHANGES_MAX
+export declare const CHANGES_MAX: number;
+
+### .#EMPTY_BOARD_TITLE
+export declare const EMPTY_BOARD_TITLE = "Board";
+
+### .#FILE_ID
+export declare const FILE_ID: RegExp;
+
+### .#FIRST_LAYER
+export declare const FIRST_LAYER = "main";
+
+### .#FileCheck
+export type FileCheck = (document: unknown) => {
+  readonly tag: "ok";
+} | {
+  readonly tag: "err";
+  readonly error: readonly FileIssue[];
+};
+
+### .#FileIssue
+export interface FileIssue {
+  readonly at: string;
+  readonly message: string;
+}
+
+### .#GHOST_LIMITS
+export declare const GHOST_LIMITS: {
+  readonly gap: 64;
+  readonly tries: 50;
+};
+
+### .#GHOST_SIDES
+export declare const GHOST_SIDES: readonly GhostSide[];
+
+### .#GhostAddIds
+export interface GhostAddIds {
+  readonly box: string;
+  readonly arrow: string;
+  readonly layer: string;
+}
+
+### .#GhostSide
+export type GhostSide = "up" | "right" | "down" | "left";
+
+### .#ImageShape
+export interface ImageShape extends ShapeBase {
+  readonly kind: "image";
+  readonly rect: Rect;
+  readonly file: BoardFile;
+  readonly text?: string;
+}
+
+### .#KIND_ID
 export declare const KIND_ID: RegExp;
 
-### dist/blocks.chunk.d.ts#LinkKind
+### .#LinkKind
 export interface LinkKind {
   readonly id: string;
   readonly name: string;
@@ -182,49 +361,147 @@ export interface LinkKind {
   readonly to?: readonly string[];
 }
 
-### dist/blocks.chunk.d.ts#blockKindOf
+### .#NOTE_COLORS
+export declare const NOTE_COLORS: readonly NoteColor[];
+
+### .#NoteColor
+export type NoteColor = "yellow" | "pink" | "blue" | "green" | "orange" | "purple";
+
+### .#NoteShape
+export interface NoteShape extends ShapeBase {
+  readonly kind: "note";
+  readonly rect: Rect;
+  readonly color: NoteColor;
+  readonly text: string;
+}
+
+### .#PROBLEMS_MAX
+export declare const PROBLEMS_MAX = 20;
+
+### .#ReadBoardOptions
+export interface ReadBoardOptions {
+  readonly catalogs?: readonly BlockCatalog[] | undefined;
+  readonly files?: FileCheck | undefined;
+}
+
+### .#ReadChangesOptions
+export interface ReadChangesOptions {
+  readonly max?: number | undefined;
+}
+
+### .#SHAPE_KINDS
+export declare const SHAPE_KINDS: readonly ShapeKind[];
+
+### .#ShapeKind
+export type ShapeKind = BoardShape["kind"];
+
+### .#TEXT_SIZES
+export declare const TEXT_SIZES: readonly TextSize[];
+
+### .#TextShape
+export interface TextShape extends ShapeBase {
+  readonly kind: "text";
+  readonly at: Point;
+  readonly size: TextSize;
+  readonly text: string;
+}
+
+### .#TextSize
+export type TextSize = "small" | "medium" | "large" | "title";
+
+### .#applyChanges
+export declare function applyChanges(board: Board, changes: readonly BoardChange[]): Result<Board, readonly BoardProblem[]>;
+
+### .#arrowsOf
+export declare function arrowsOf(board: Board, shapeId: string): readonly ArrowShape[];
+
+### .#blockKindOf
 export declare function blockKindOf(catalogs: readonly BlockCatalog[], id: string | undefined): BlockKind | undefined;
 
-### dist/blocks.chunk.d.ts#blockProblems
+### .#blockProblems
 export declare function blockProblems(board: Board, catalogs: readonly BlockCatalog[]): readonly BoardProblem[];
 
-### dist/blocks.chunk.d.ts#isBlock
+### .#boardChanges
+export declare const boardChanges: BoardChanges;
+
+### .#changeText
+export declare function changeText(change: BoardChange, before: Board): string;
+
+### .#diffBoards
+export declare function diffBoards(a: Board, b: Board): readonly BoardChange[];
+
+### .#emptyBoard
+export declare function emptyBoard(title: string): Board;
+
+### .#fileProblems
+export declare function fileProblems(board: Board, check: FileCheck): readonly BoardProblem[];
+
+### .#ghostAdd
+export declare function ghostAdd(board: Board, id: string, side: GhostSide, ids: GhostAddIds): readonly BoardChange[];
+
+### .#ghostRect
+export declare function ghostRect(board: Board, rect: Rect, side: GhostSide, skip?: ReadonlySet<string>): Rect | null;
+
+### .#isBlock
 export declare function isBlock(shape: BoardShape | undefined): shape is BoxShape & {
   readonly block: string;
 };
 
-### dist/blocks.chunk.d.ts#linkKindOf
+### .#isBoardChange
+export declare function isBoardChange(value: unknown): value is BoardChange;
+
+### .#isShapeEnd
+export declare function isShapeEnd(end: ArrowEnd): end is {
+  readonly shape: string;
+};
+
+### .#linkKindOf
 export declare function linkKindOf(catalogs: readonly BlockCatalog[], id: string | undefined): LinkKind | undefined;
 
-### dist/blocks.chunk.d.ts#linksBetween
+### .#linkProblems
+export declare function linkProblems(board: Board): readonly BoardProblem[];
+
+### .#linksBetween
 export declare function linksBetween(catalogs: readonly BlockCatalog[], from: string | undefined, to: string | undefined): readonly LinkKind[];
 
-### dist/catalog.d.ts#BOARD_CSS
+### .#problemText
+export declare function problemText(p: BoardProblem): string;
+
+### .#readBoard
+export declare function readBoard(value: unknown, options?: ReadBoardOptions): Result<Board, readonly BoardProblem[]>;
+
+### .#readChanges
+export declare function readChanges(value: unknown, options?: ReadChangesOptions): Result<readonly BoardChange[], readonly BoardProblem[]>;
+
+### .#removeShapes
+export declare function removeShapes(board: Board, ids: readonly string[]): Board;
+
+### ./catalog#BOARD_CSS
 export declare const BOARD_CSS: string;
 
-### dist/catalog.d.ts#BOARD_GESTURE_ATTRIBUTES
+### ./catalog#BOARD_GESTURE_ATTRIBUTES
 export declare const BOARD_GESTURE_ATTRIBUTES: {
   readonly kind: "board.gesture.kind";
   readonly outcome: "board.gesture.outcome";
   readonly previews: "board.gesture.previews";
 };
 
-### dist/catalog.d.ts#BOARD_GESTURE_SPAN
+### ./catalog#BOARD_GESTURE_SPAN
 export declare const BOARD_GESTURE_SPAN = "board.gesture";
 
-### dist/catalog.d.ts#BOARD_LOG_ATTRIBUTES
+### ./catalog#BOARD_LOG_ATTRIBUTES
 export declare const BOARD_LOG_ATTRIBUTES: {
   readonly path: "board.problem.path";
   readonly count: "board.problem.count";
 };
 
-### dist/catalog.d.ts#BOARD_METRICS
+### ./catalog#BOARD_METRICS
 export declare const BOARD_METRICS: {
   readonly renders: "board.renders";
   readonly duration: "board.render.duration";
 };
 
-### dist/catalog.d.ts#BOARD_RECORD
+### ./catalog#BOARD_RECORD
 export declare const BOARD_RECORD: {
   readonly id: "diagram.board";
   readonly version: "1.1.0";
@@ -522,10 +799,10 @@ export declare const BOARD_RECORD: {
   };
 };
 
-### dist/catalog.d.ts#BOARD_RECORDS
+### ./catalog#BOARD_RECORDS
 export declare const BOARD_RECORDS: readonly BoardComponentRecord[];
 
-### dist/catalog.d.ts#BOARD_RENDER_ATTRIBUTES
+### ./catalog#BOARD_RENDER_ATTRIBUTES
 export declare const BOARD_RENDER_ATTRIBUTES: {
   readonly cause: "board.render.cause";
   readonly state: "board.render.state";
@@ -533,16 +810,16 @@ export declare const BOARD_RENDER_ATTRIBUTES: {
   readonly error: "error.type";
 };
 
-### dist/catalog.d.ts#BOARD_RENDER_SPAN
+### ./catalog#BOARD_RENDER_SPAN
 export declare const BOARD_RENDER_SPAN = "board.render";
 
-### dist/catalog.d.ts#BOARD_ROWS_MESSAGE
+### ./catalog#BOARD_ROWS_MESSAGE
 export declare const BOARD_ROWS_MESSAGE = "The board does not draw its rows.";
 
-### dist/catalog.d.ts#BOARD_SCOPE
+### ./catalog#BOARD_SCOPE
 export declare const BOARD_SCOPE = "@mark1russell7/board";
 
-### dist/catalog.d.ts#BOARD_SHAPE
+### ./catalog#BOARD_SHAPE
 export declare const BOARD_SHAPE: {
   readonly id: "board";
   readonly title: "Board";
@@ -586,41 +863,41 @@ export declare const BOARD_SHAPE: {
   }];
 };
 
-### dist/catalog.d.ts#BOARD_TOOLS
+### ./catalog#BOARD_TOOLS
 export declare const BOARD_TOOLS: readonly BoardTool[];
 
-### dist/catalog.d.ts#BoardAttributes
+### ./catalog#BoardAttributes
 type BoardAttributes = Readonly<Record<string, string | number>>;
 
-### dist/catalog.d.ts#BoardChanged
+### ./catalog#BoardChanged
 interface BoardChanged {
   readonly change: BoardChange;
 }
 
-### dist/catalog.d.ts#BoardComponentRecord
+### ./catalog#BoardComponentRecord
 type BoardComponentRecord = typeof BOARD_RECORD;
 
-### dist/catalog.d.ts#BoardGesture
+### ./catalog#BoardGesture
 type BoardGesture = "move" | "resize" | "arrow" | "place" | "pan" | "pinch";
 
-### dist/catalog.d.ts#BoardLogger
+### ./catalog#BoardLogger
 interface BoardLogger {
   warn(message: string, attributes: Readonly<Record<string, string>>): void;
 }
 
-### dist/catalog.d.ts#BoardMeter
+### ./catalog#BoardMeter
 interface BoardMeter {
   createCounter(name: string, options?: BoardMetricOptions): BoardCounter;
   createHistogram(name: string, options?: BoardMetricOptions): BoardHistogram;
 }
 
-### dist/catalog.d.ts#BoardMount
+### ./catalog#BoardMount
 interface BoardMount {
   update(rows: unknown, props?: BoardProps | null): void;
   destroy(): void;
 }
 
-### dist/catalog.d.ts#BoardMountInput
+### ./catalog#BoardMountInput
 interface BoardMountInput {
   readonly props?: BoardProps | null | undefined;
   readonly rows?: unknown;
@@ -631,26 +908,26 @@ interface BoardMountInput {
   readonly telemetry?: BoardTelemetry | undefined;
 }
 
-### dist/catalog.d.ts#BoardProps
+### ./catalog#BoardProps
 interface BoardProps {
   readonly label?: string | undefined;
   readonly tools?: readonly BoardTool[] | undefined;
   readonly readOnly?: boolean | undefined;
 }
 
-### dist/catalog.d.ts#BoardRender
+### ./catalog#BoardRender
 type BoardRender = (cause: BoardRenderCause, run: () => BoardRenderFacts) => void;
 
-### dist/catalog.d.ts#BoardRenderCause
+### ./catalog#BoardRenderCause
 type BoardRenderCause = "create" | "data" | "props" | "select" | "preview" | "view";
 
-### dist/catalog.d.ts#BoardRenderFacts
+### ./catalog#BoardRenderFacts
 interface BoardRenderFacts {
   readonly state: "ready" | "empty" | "fault";
   readonly marks: number;
 }
 
-### dist/catalog.d.ts#BoardSpan
+### ./catalog#BoardSpan
 interface BoardSpan {
   setAttributes(attributes: BoardAttributes): unknown;
   setStatus(status: {
@@ -661,256 +938,50 @@ interface BoardSpan {
   end(): void;
 }
 
-### dist/catalog.d.ts#BoardTelemetry
+### ./catalog#BoardTelemetry
 interface BoardTelemetry {
   readonly tracer?: BoardTracer | undefined;
   readonly meter?: BoardMeter | undefined;
 }
 
-### dist/catalog.d.ts#BoardTool
+### ./catalog#BoardTool
 type BoardTool = "select" | "box" | "note" | "text" | "arrow";
 
-### dist/catalog.d.ts#BoardTracer
+### ./catalog#BoardTracer
 interface BoardTracer {
   startSpan(name: string, options?: {
     readonly attributes?: BoardAttributes;
   }): BoardSpan;
 }
 
-### dist/catalog.d.ts#NUDGE
+### ./catalog#NUDGE
 export declare const NUDGE: {
   readonly step: 8;
   readonly big: 40;
 };
 
-### dist/catalog.d.ts#mountBoard
+### ./catalog#mountBoard
 export declare function mountBoard(element: HTMLElement, input: BoardMountInput): BoardMount;
 
-### dist/catalog.d.ts#renderTelemetry
+### ./catalog#renderTelemetry
 export declare function renderTelemetry(telemetry: BoardTelemetry | undefined): BoardRender;
 
-### dist/changes.chunk.d.ts#BOARD_CHANGE_OPS
-export declare const BOARD_CHANGE_OPS: readonly BoardChange["op"][];
-
-### dist/changes.chunk.d.ts#BoardChange
-export type BoardChange =
-{
-  readonly op: "add";
-  readonly shape: BoardShape;
-  readonly index: number;
-} |   {
-  readonly op: "remove";
-  readonly id: string;
-} |   {
-  readonly op: "update";
-  readonly shape: BoardShape;
-} |   {
-  readonly op: "order";
-  readonly ids: readonly string[];
-} |   {
-  readonly op: "title";
-  readonly title: string;
-} |   {
-  readonly op: "layers";
-  readonly layers: readonly BoardLayer[];
-};
-
-### dist/changes.chunk.d.ts#BoardChanges
-export interface BoardChanges {
-  readonly empty: () => Board;
-  readonly diff: (before: Board, after: Board) => readonly BoardChange[];
-  readonly apply: (board: Board, changes: readonly BoardChange[]) => Result<Board, readonly BoardProblem[]>;
-  readonly read: (value: unknown) => Result<Board, readonly BoardProblem[]>;
-  readonly changeText: (change: BoardChange, before: Board) => string;
-  readonly problemText: (problem: BoardProblem) => string;
-  readonly isChange: (value: unknown) => value is BoardChange;
-}
-
-### dist/changes.chunk.d.ts#EMPTY_BOARD_TITLE
-export declare const EMPTY_BOARD_TITLE = "Board";
-
-### dist/changes.chunk.d.ts#applyChanges
-export declare function applyChanges(board: Board, changes: readonly BoardChange[]): Result<Board, readonly BoardProblem[]>;
-
-### dist/changes.chunk.d.ts#boardChanges
-export declare const boardChanges: BoardChanges;
-
-### dist/changes.chunk.d.ts#changeText
-export declare function changeText(change: BoardChange, before: Board): string;
-
-### dist/changes.chunk.d.ts#diffBoards
-export declare function diffBoards(a: Board, b: Board): readonly BoardChange[];
-
-### dist/changes.chunk.d.ts#isBoardChange
-export declare function isBoardChange(value: unknown): value is BoardChange;
-
-### dist/document.chunk.d.ts#ARROW_HEADS
-export declare const ARROW_HEADS: readonly ArrowHead[];
-
-### dist/document.chunk.d.ts#ArrowEnd
-export type ArrowEnd = {
-  readonly shape: string;
-} | {
-  readonly at: Point;
-};
-
-### dist/document.chunk.d.ts#ArrowHead
-export type ArrowHead = "arrow" | "none" | "dot";
-
-### dist/document.chunk.d.ts#ArrowShape
-export interface ArrowShape extends ShapeBase {
-  readonly kind: "arrow";
-  readonly from: ArrowEnd;
-  readonly to: ArrowEnd;
-  readonly head: ArrowHead;
-  readonly text?: string;
-  readonly link?: string;
-}
-
-### dist/document.chunk.d.ts#BOARD_FORMAT
-export declare const BOARD_FORMAT = "board/1";
-
-### dist/document.chunk.d.ts#BOARD_ID
-export declare const BOARD_ID: RegExp;
-
-### dist/document.chunk.d.ts#BOARD_LIMITS
-export declare const BOARD_LIMITS: {
-  readonly title: 120;
-  readonly shapes: 2000;
-  readonly layers: 20;
-  readonly layerName: 60;
-  readonly text: 2000;
-  readonly fileText: 255;
-  readonly coordinate: 1_000_000;
-  readonly sizeMin: 4;
-  readonly sizeMax: 100_000;
-};
-
-### dist/document.chunk.d.ts#BOX_OUTLINES
-export declare const BOX_OUTLINES: readonly BoxOutline[];
-
-### dist/document.chunk.d.ts#Board
-export interface Board {
-  readonly format: typeof BOARD_FORMAT;
-  readonly title: string;
-  readonly layers: readonly BoardLayer[];
-  readonly shapes: readonly BoardShape[];
-}
-
-### dist/document.chunk.d.ts#BoardFile
-export type BoardFile = {
-  readonly $file: string;
-  readonly type?: string;
-  readonly name?: string;
-};
-
-### dist/document.chunk.d.ts#BoardLayer
-export interface BoardLayer {
-  readonly id: string;
-  readonly name: string;
-  readonly hidden?: boolean;
-  readonly locked?: boolean;
-}
-
-### dist/document.chunk.d.ts#BoardProblem
-export interface BoardProblem {
-  readonly path: readonly (string | number)[];
-  readonly problem: string;
-}
-
-### dist/document.chunk.d.ts#BoardShape
-export type BoardShape = BoxShape | NoteShape | TextShape | ArrowShape | ImageShape;
-
-### dist/document.chunk.d.ts#BoxOutline
-export type BoxOutline = "rect" | "rounded" | "ellipse" | "diamond";
-
-### dist/document.chunk.d.ts#BoxShape
-export interface BoxShape extends ShapeBase {
-  readonly kind: "box";
-  readonly rect: Rect;
-  readonly outline: BoxOutline;
-  readonly text?: string;
-  readonly block?: string;
-}
-
-### dist/document.chunk.d.ts#FILE_ID
-export declare const FILE_ID: RegExp;
-
-### dist/document.chunk.d.ts#FIRST_LAYER
-export declare const FIRST_LAYER = "main";
-
-### dist/document.chunk.d.ts#ImageShape
-export interface ImageShape extends ShapeBase {
-  readonly kind: "image";
-  readonly rect: Rect;
-  readonly file: BoardFile;
-  readonly text?: string;
-}
-
-### dist/document.chunk.d.ts#NOTE_COLORS
-export declare const NOTE_COLORS: readonly NoteColor[];
-
-### dist/document.chunk.d.ts#NoteColor
-export type NoteColor = "yellow" | "pink" | "blue" | "green" | "orange" | "purple";
-
-### dist/document.chunk.d.ts#NoteShape
-export interface NoteShape extends ShapeBase {
-  readonly kind: "note";
-  readonly rect: Rect;
-  readonly color: NoteColor;
-  readonly text: string;
-}
-
-### dist/document.chunk.d.ts#SHAPE_KINDS
-export declare const SHAPE_KINDS: readonly ShapeKind[];
-
-### dist/document.chunk.d.ts#ShapeKind
-export type ShapeKind = BoardShape["kind"];
-
-### dist/document.chunk.d.ts#TEXT_SIZES
-export declare const TEXT_SIZES: readonly TextSize[];
-
-### dist/document.chunk.d.ts#TextShape
-export interface TextShape extends ShapeBase {
-  readonly kind: "text";
-  readonly at: Point;
-  readonly size: TextSize;
-  readonly text: string;
-}
-
-### dist/document.chunk.d.ts#TextSize
-export type TextSize = "small" | "medium" | "large" | "title";
-
-### dist/document.chunk.d.ts#arrowsOf
-export declare function arrowsOf(board: Board, shapeId: string): readonly ArrowShape[];
-
-### dist/document.chunk.d.ts#emptyBoard
-export declare function emptyBoard(title: string): Board;
-
-### dist/document.chunk.d.ts#isShapeEnd
-export declare function isShapeEnd(end: ArrowEnd): end is {
-  readonly shape: string;
-};
-
-### dist/document.chunk.d.ts#removeShapes
-export declare function removeShapes(board: Board, ids: readonly string[]): Board;
-
-### dist/facts.d.ts#BLOCK_COST_UNITS
+### ./facts#BLOCK_COST_UNITS
 export declare const BLOCK_COST_UNITS: readonly string[];
 
-### dist/facts.d.ts#BLOCK_FAILURES
+### ./facts#BLOCK_FAILURES
 export declare const BLOCK_FAILURES: readonly BlockFailure[];
 
-### dist/facts.d.ts#BLOCK_TIME_UNITS
+### ./facts#BLOCK_TIME_UNITS
 export declare const BLOCK_TIME_UNITS: readonly string[];
 
-### dist/facts.d.ts#BlockAmount
+### ./facts#BlockAmount
 export interface BlockAmount {
   readonly value: number;
   readonly unit: string;
 }
 
-### dist/facts.d.ts#BlockFacts
+### ./facts#BlockFacts
 export interface BlockFacts {
   readonly cost?: BlockAmount | undefined;
   readonly time?: BlockAmount | undefined;
@@ -922,123 +993,52 @@ export interface BlockFacts {
   readonly workflow?: string | undefined;
 }
 
-### dist/facts.d.ts#BlockFailure
+### ./facts#BlockFailure
 export type BlockFailure = "stop" | "skip" | "backup";
 
-### dist/facts.d.ts#BoardFacts
+### ./facts#BoardFacts
 export type BoardFacts = Readonly<Record<string, BlockFacts>>;
 
-### dist/facts.d.ts#FACTS_LIMITS
+### ./facts#FACTS_LIMITS
 export declare const FACTS_LIMITS: {
-  readonly amount: 1_000_000_000;
+  readonly amount: 1000000000;
   readonly text: 1000;
 };
 
-### dist/facts.d.ts#FactsRules
+### ./facts#FactsRules
 export interface FactsRules {
   readonly costUnits?: readonly string[] | undefined;
   readonly workflowKey?: RegExp | undefined;
 }
 
-### dist/facts.d.ts#NO_FACTS
+### ./facts#NO_FACTS
 export declare const NO_FACTS: BoardFacts;
 
-### dist/facts.d.ts#factsOn
+### ./facts#factsOn
 export declare function factsOn(board: Board, facts: BoardFacts): BoardFacts;
 
-### dist/facts.d.ts#factsProblems
+### ./facts#factsProblems
 export declare function factsProblems(value: unknown, rules?: FactsRules): readonly BoardProblem[];
 
-### dist/facts.d.ts#readFacts
+### ./facts#readFacts
 export declare function readFacts(value: unknown, board: Board, rules?: FactsRules): Result<BoardFacts, readonly BoardProblem[]>;
 
-### dist/facts.d.ts#sameFacts
+### ./facts#sameFacts
 export declare function sameFacts(a: BoardFacts, b: BoardFacts): boolean;
 
-### dist/index.d.ts#CHANGES_MAX
-export declare const CHANGES_MAX: number;
-
-### dist/index.d.ts#FileCheck
-export type FileCheck = (document: unknown) => {
-  readonly tag: "ok";
-} | {
-  readonly tag: "err";
-  readonly error: readonly FileIssue[];
-};
-
-### dist/index.d.ts#FileIssue
-export interface FileIssue {
-  readonly at: string;
-  readonly message: string;
-}
-
-### dist/index.d.ts#GHOST_LIMITS
-export declare const GHOST_LIMITS: {
-  readonly gap: 64;
-  readonly tries: 50;
-};
-
-### dist/index.d.ts#GHOST_SIDES
-export declare const GHOST_SIDES: readonly GhostSide[];
-
-### dist/index.d.ts#GhostAddIds
-export interface GhostAddIds {
-  readonly box: string;
-  readonly arrow: string;
-  readonly layer: string;
-}
-
-### dist/index.d.ts#GhostSide
-export type GhostSide = "up" | "right" | "down" | "left";
-
-### dist/index.d.ts#PROBLEMS_MAX
-export declare const PROBLEMS_MAX = 20;
-
-### dist/index.d.ts#ReadBoardOptions
-export interface ReadBoardOptions {
-  readonly catalogs?: readonly BlockCatalog[] | undefined;
-  readonly files?: FileCheck | undefined;
-}
-
-### dist/index.d.ts#ReadChangesOptions
-export interface ReadChangesOptions {
-  readonly max?: number | undefined;
-}
-
-### dist/index.d.ts#fileProblems
-export declare function fileProblems(board: Board, check: FileCheck): readonly BoardProblem[];
-
-### dist/index.d.ts#ghostAdd
-export declare function ghostAdd(board: Board, id: string, side: GhostSide, ids: GhostAddIds): readonly BoardChange[];
-
-### dist/index.d.ts#ghostRect
-export declare function ghostRect(board: Board, rect: Rect, side: GhostSide, skip?: ReadonlySet<string>): Rect | null;
-
-### dist/index.d.ts#linkProblems
-export declare function linkProblems(board: Board): readonly BoardProblem[];
-
-### dist/index.d.ts#problemText
-export declare function problemText(p: BoardProblem): string;
-
-### dist/index.d.ts#readBoard
-export declare function readBoard(value: unknown, options?: ReadBoardOptions): Result<Board, readonly BoardProblem[]>;
-
-### dist/index.d.ts#readChanges
-export declare function readChanges(value: unknown, options?: ReadChangesOptions): Result<readonly BoardChange[], readonly BoardProblem[]>;
-
-### dist/shapes.chunk.d.ts#ArrowLine
+### ./shapes#ArrowLine
 export interface ArrowLine {
   readonly from: Point$1;
   readonly to: Point$1;
 }
 
-### dist/shapes.chunk.d.ts#SolidShape
+### ./shapes#SolidShape
 export type SolidShape = Exclude<BoardShape, ArrowShape>;
 
-### dist/shapes.chunk.d.ts#TEXT_METRIC
+### ./shapes#TEXT_METRIC
 export declare const TEXT_METRIC: TextMetric;
 
-### dist/shapes.chunk.d.ts#TextMetric
+### ./shapes#TextMetric
 export interface TextMetric {
   readonly font: Readonly<Record<TextSize, number>>;
   readonly lineHeight: number;
@@ -1046,44 +1046,44 @@ export interface TextMetric {
   readonly minWidth: number;
 }
 
-### dist/shapes.chunk.d.ts#arrowLine
+### ./shapes#arrowLine
 export declare const arrowLine: (board: Board, arrow: ArrowShape, metric?: TextMetric) => ArrowLine | null;
 
-### dist/shapes.chunk.d.ts#borderPoint
+### ./shapes#borderPoint
 export declare function borderPoint(rect: Rect$1, outline: BoxOutline, toward: Point$1): Point$1;
 
-### dist/shapes.chunk.d.ts#boundsOf
+### ./shapes#boundsOf
 export declare function boundsOf(board: Board, metric?: TextMetric): Rect$1 | null;
 
-### dist/shapes.chunk.d.ts#centerOf
+### ./shapes#centerOf
 export declare const centerOf: (rect: Rect$1) => Point$1;
 
-### dist/shapes.chunk.d.ts#endShape
+### ./shapes#endShape
 export declare const endShape: (board: Board, end: ArrowEnd) => BoardShape | undefined;
 
-### dist/shapes.chunk.d.ts#layerSets
+### ./shapes#layerSets
 export declare function layerSets(board: Board): {
   readonly hidden: ReadonlySet<string>;
   readonly locked: ReadonlySet<string>;
 };
 
-### dist/shapes.chunk.d.ts#outlineOf
+### ./shapes#outlineOf
 export declare const outlineOf: (shape: BoardShape) => BoxOutline;
 
-### dist/shapes.chunk.d.ts#roundCoordinate
+### ./shapes#roundCoordinate
 export declare const roundCoordinate: (value: number) => number;
 
-### dist/shapes.chunk.d.ts#shapeRect
+### ./shapes#shapeRect
 export declare const shapeRect: (board: Board, shape: BoardShape, metric?: TextMetric) => Rect$1 | null;
 
-### dist/shapes.chunk.d.ts#solidRect
+### ./shapes#solidRect
 export declare const solidRect: (shape: SolidShape, metric?: TextMetric) => Rect$1;
 
-### dist/shapes.chunk.d.ts#textRect
+### ./shapes#textRect
 export declare function textRect(shape: TextShape, metric?: TextMetric): Rect$1;
 
-### dist/shapes.chunk.d.ts#visibleShapes
+### ./shapes#visibleShapes
 export declare function visibleShapes(board: Board): readonly BoardShape[];
 
-### dist/systems.d.ts#SYSTEMS
+### ./systems#SYSTEMS
 export declare const SYSTEMS: BlockCatalog;
